@@ -1,0 +1,20 @@
+{
+  "watch": [
+    "server/controllers/",
+    "server/models/",
+    "server/routes/",
+    "server/services/",
+    "server/config/",
+    "server/middleware/",
+    "server/utils/",
+    "server/app.js",
+    "server/server.js"
+  ],
+  "ignore": [
+    "server/data/**",
+    "server/uploads/**",
+    "client/**",
+    "node_modules/**"
+  ],
+  "ext": "js,mjs,cjs"
+}

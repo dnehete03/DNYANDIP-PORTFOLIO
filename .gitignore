@@ -1,0 +1,13 @@
+﻿node_modules/
+**/node_modules/
+dist/
+**/dist/
+.next/
+coverage/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+server/data/contact_messages_backup.json
