@@ -21,7 +21,7 @@ export const About = ({ profile = personalInfo }) => {
           badge="About Me"
           title="Turning Raw Data Into"
           highlight="Actionable Insights"
-          subtitle="Integrated MCA graduate (CGPA 8.86/10) with hands-on experience in SQL, Python, Power BI, Tableau, and MS Excel, currently pursuing Data Science with AI and ML training."
+          subtitle="Integrated MCA graduate (CGPA 8.94/10) with hands-on experience in SQL, Python, Power BI, Tableau, and MS Excel, currently pursuing Data Science with AI and ML training."
         />
 
         {/* Bento Grid */}
@@ -38,7 +38,7 @@ export const About = ({ profile = personalInfo }) => {
               </h3>
               <p className="mt-4 text-slate-400 text-sm md:text-base leading-relaxed">
                 {profile.about ||
-                  'I am Dnyandip Subhash Nehete, an Integrated MCA graduate (CGPA 8.86/10) from the Institute of Management and Research, Jalgaon, and an aspiring Data Analyst and Data Scientist based in Pune, India. I have hands-on experience with SQL, Python, Power BI, Tableau, and MS Excel, building interactive sales dashboards using Pivot Tables, DAX-based KPIs, Map Charts, and slicers to turn raw data into clear business insights.'}
+                  'I am Dnyandip Subhash Nehete, an Integrated MCA graduate (CGPA 8.94/10) from the Institute of Management and Research, Jalgaon, and an aspiring Data Analyst and Data Scientist based in Pune, India. I have hands-on experience with SQL, Python, Power BI, Tableau, and MS Excel, building interactive sales dashboards using Pivot Tables, DAX-based KPIs, Map Charts, and slicers to turn raw data into clear business insights.'}
               </p>
               <p className="mt-3 text-slate-400 text-sm md:text-base leading-relaxed">
                 Through practical dashboard projects—including an interactive Swiggy Sales Analysis Dashboard in MS Excel covering 197,430 records and a Mobile Sales Analysis Dashboard in Power BI—I enjoy cleaning tabular datasets, tracking KPIs, and uncovering business trends. Currently pursuing Data Science with AI and ML training at Yes Infotech, Pune, I am strengthening my skills in Pandas, NumPy, Matplotlib, and Scikit-learn while seeking entry-level Data Analytics and Data Science opportunities.
@@ -47,7 +47,7 @@ export const About = ({ profile = personalInfo }) => {
 
             <div className="mt-8 pt-6 border-t border-white/5 grid grid-cols-2 sm:grid-cols-4 gap-4">
               <div>
-                <span className="text-2xl font-heading font-bold text-cyan-400">8.86 / 10</span>
+                <span className="text-2xl font-heading font-bold text-cyan-400">8.94 / 10</span>
                 <p className="text-xs text-slate-400 mt-1">IMCA CGPA (2026)</p>
               </div>
               <div>

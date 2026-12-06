@@ -106,7 +106,7 @@ export const Hero = ({ profile = personalInfo }) => {
               className="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto lg:mx-0 font-sans leading-relaxed"
             >
               {profile.bio ||
-                'Aspiring Data Analyst and Data Scientist with an Integrated MCA (CGPA 8.86/10) and hands-on experience in SQL, Python, Power BI, Tableau, and MS Excel. Currently pursuing Data Science with AI and ML training at Yes Infotech, Pune.'}
+                'Aspiring Data Analyst and Data Scientist with an Integrated MCA (CGPA 8.94/10) and hands-on experience in SQL, Python, Power BI, Tableau, and MS Excel. Currently pursuing Data Science with AI and ML training at Yes Infotech, Pune.'}
             </motion.p>
 
             {/* Floating Tech Chips */}

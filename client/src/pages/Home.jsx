@@ -112,7 +112,7 @@ export const Home = () => {
           }
         }
         if (eduData.status === 'fulfilled' && Array.isArray(eduData.value) && eduData.value.length > 0) {
-          const isSyncedEdu = eduData.value.some((e) => e.grade === 'CGPA: 8.86/10');
+          const isSyncedEdu = eduData.value.some((e) => e.grade === 'CGPA: 8.94/10');
           if (isSyncedEdu) {
             setEducation(eduData.value);
           }
