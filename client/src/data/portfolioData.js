@@ -17,7 +17,7 @@ export const personalInfo = {
   ],
   subRole: "Aspiring Data Analyst & Data Scientist • SQL, Python, Power BI, Tableau & MS Excel",
   tagline: "Turning raw data into clear business insights with SQL, Python, Power BI, Tableau, and MS Excel.",
-  bio: "Aspiring Data Analyst and Data Scientist with an Integrated MCA (CGPA 8.86/10) and hands-on experience in SQL, Python, Power BI, Tableau, and MS Excel. Built interactive sales dashboards using Pivot Tables, DAX-based KPIs, and slicers to turn raw data into clear business insights. Currently pursuing Data Science with AI and ML training at Yes Infotech, Pune, seeking entry-level Data Analytics and Data Science opportunities.",
+  bio: "Aspiring Data Analyst and Data Scientist with an Integrated MCA (CGPA 8.93/10) and hands-on experience in SQL, Python, Power BI, Tableau, and MS Excel. Built interactive sales dashboards using Pivot Tables, DAX-based KPIs, and slicers to turn raw data into clear business insights. Currently pursuing Data Science with AI and ML training at Yes Infotech, Pune, seeking entry-level Data Analytics and Data Science opportunities.",
   about: "I am Dnyandip Subhash Nehete, an Integrated MCA graduate (CGPA 8.86/10) from the Institute of Management and Research, Jalgaon, and an aspiring Data Analyst and Data Scientist based in Pune, India. I have hands-on experience with SQL, Python, Power BI, Tableau, and MS Excel, building interactive sales dashboards using Pivot Tables, DAX-based KPIs, Map Charts, and slicers to turn raw data into clear business insights.",
   location: "Pune, Maharashtra, India",
   address: "D1 403, Kul Ecoloch, Mahalunge, Pune, MH, India 411045",
