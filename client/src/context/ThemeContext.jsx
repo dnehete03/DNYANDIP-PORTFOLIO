@@ -3,38 +3,39 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 const ThemeContext = createContext();
 
 export const ACCENTS = {
-  purple: {
-    name: 'Electric Purple',
-    primary: '#8B5CF6',
-    secondary: '#06B6D4',
-    glow: 'rgba(139, 92, 246, 0.4)',
-    border: 'rgba(139, 92, 246, 0.3)',
-    badgeClass: 'text-purple-400 border-purple-500/30 bg-purple-500/10',
-    buttonGrad: 'from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500',
+  cobalt: {
+    name: 'Analytical Cobalt',
+    primary: '#0EA5E9',
+    secondary: '#14B8A6',
+    glow: 'rgba(14, 165, 233, 0.25)',
+    border: 'rgba(56, 189, 248, 0.28)',
+    badgeClass: 'text-sky-400 border-sky-500/30 bg-sky-500/10',
+    buttonGrad: 'from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500',
   },
-  cyan: {
-    name: 'Neon Cyan',
-    primary: '#06B6D4',
-    secondary: '#8B5CF6',
-    glow: 'rgba(6, 182, 212, 0.4)',
-    border: 'rgba(6, 182, 212, 0.3)',
-    badgeClass: 'text-cyan-400 border-cyan-500/30 bg-cyan-500/10',
-    buttonGrad: 'from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500',
+  teal: {
+    name: 'Emerald Teal',
+    primary: '#14B8A6',
+    secondary: '#0EA5E9',
+    glow: 'rgba(20, 184, 166, 0.25)',
+    border: 'rgba(45, 212, 191, 0.28)',
+    badgeClass: 'text-teal-400 border-teal-500/30 bg-teal-500/10',
+    buttonGrad: 'from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500',
   },
-  emerald: {
-    name: 'Cyber Emerald',
-    primary: '#10B981',
-    secondary: '#06B6D4',
-    glow: 'rgba(16, 185, 129, 0.4)',
-    border: 'rgba(16, 185, 129, 0.3)',
-    badgeClass: 'text-emerald-400 border-emerald-500/30 bg-emerald-500/10',
-    buttonGrad: 'from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500',
+  slate: {
+    name: 'Executive Indigo',
+    primary: '#6366F1',
+    secondary: '#38BDF8',
+    glow: 'rgba(99, 102, 241, 0.25)',
+    border: 'rgba(129, 140, 248, 0.28)',
+    badgeClass: 'text-indigo-400 border-indigo-500/30 bg-indigo-500/10',
+    buttonGrad: 'from-indigo-600 to-slate-700 hover:from-indigo-500 hover:to-slate-600',
   },
 };
 
 export const ThemeProvider = ({ children }) => {
   const [accent, setAccent] = useState(() => {
-    return localStorage.getItem('dn_portfolio_accent') || 'purple';
+    const stored = localStorage.getItem('dn_portfolio_accent');
+    return stored && ACCENTS[stored] ? stored : 'cobalt';
   });
 
   useEffect(() => {
@@ -46,7 +47,7 @@ export const ThemeProvider = ({ children }) => {
       value={{
         accent,
         setAccent,
-        currentAccent: ACCENTS[accent] || ACCENTS.purple,
+        currentAccent: ACCENTS[accent] || ACCENTS.cobalt,
         accents: ACCENTS,
       }}
     >

@@ -24,11 +24,11 @@ export const Button = ({
 
   const variantStyles = {
     primary:
-      'bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white shadow-lg shadow-purple-900/30 hover:shadow-purple-700/50 border border-purple-400/20',
+      'bg-sky-600 hover:bg-sky-500 text-white shadow-sm shadow-sky-950/50 border border-sky-400/20',
     secondary:
-      'bg-slate-900/80 hover:bg-slate-800 text-cyan-400 border border-cyan-500/30 hover:border-cyan-400 shadow-md shadow-cyan-950/20',
+      'bg-[#11192B] hover:bg-[#172238] text-sky-300 border border-slate-700/80 hover:border-sky-500/40 shadow-sm shadow-black/20',
     glass:
-      'backdrop-blur-md bg-white/[0.06] hover:bg-white/[0.12] text-slate-200 border border-white/10 hover:border-white/20',
+      'backdrop-blur-md bg-slate-800/50 hover:bg-slate-800/80 text-slate-200 border border-slate-700/80 hover:border-slate-500/70',
     ghost:
       'text-slate-400 hover:text-white hover:bg-white/5',
     danger:

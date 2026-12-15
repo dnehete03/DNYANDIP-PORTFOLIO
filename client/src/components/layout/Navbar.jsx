@@ -83,7 +83,7 @@ export const Navbar = () => {
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         isScrolled
-          ? 'backdrop-blur-xl bg-slate-950/80 border-b border-white/[0.08] py-3 shadow-xl shadow-black/40'
+          ? 'backdrop-blur-xl bg-[#090D16]/90 border-b border-slate-800/80 py-3 shadow-lg shadow-black/40'
           : 'bg-transparent py-4 sm:py-5'
       }`}
     >
@@ -94,25 +94,25 @@ export const Navbar = () => {
             href="#hero"
             className="flex items-center gap-3 group focus:outline-none shrink-0"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-600 to-cyan-500 p-[1.5px] transition-transform duration-300 group-hover:scale-105">
-              <div className="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
-                <span className="font-heading font-bold text-base bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-teal-400 p-[1.5px] transition-transform duration-300 group-hover:scale-105">
+              <div className="w-full h-full bg-[#090D16] rounded-[10px] flex items-center justify-center">
+                <span className="font-heading font-bold text-base bg-gradient-to-r from-sky-300 to-teal-300 bg-clip-text text-transparent">
                   DN
                 </span>
               </div>
             </div>
             <div className="hidden sm:block">
-              <span className="font-heading font-bold text-white text-base tracking-tight group-hover:text-purple-300 transition-colors">
+              <span className="font-heading font-bold text-slate-50 text-base tracking-tight group-hover:text-sky-300 transition-colors">
                 Dnyandip Nehete
               </span>
-              <span className="block text-[10px] text-cyan-400 font-medium tracking-widest uppercase">
+              <span className="block text-[10px] text-sky-400 font-medium tracking-widest uppercase">
                 Aspiring Data Analyst
               </span>
             </div>
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-1 bg-white/[0.03] backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/[0.06]">
+          <nav className="hidden lg:flex items-center gap-1 bg-slate-900/60 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-slate-800/80">
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.href.substring(1);
               return (
@@ -121,8 +121,8 @@ export const Navbar = () => {
                   href={link.href}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${
                     isActive
-                      ? 'text-white bg-purple-600/30 border border-purple-500/40 shadow-sm shadow-purple-500/20'
-                      : 'text-slate-400 hover:text-white hover:bg-white/5'
+                      ? 'text-sky-300 bg-sky-500/15 border border-sky-500/30'
+                      : 'text-slate-400 hover:text-slate-100 hover:bg-white/5'
                   }`}
                 >
                   {link.name}
@@ -139,12 +139,12 @@ export const Navbar = () => {
               onClick={toggleFullscreen}
               title={isFullscreen ? 'Exit Full Screen' : 'View Full Screen'}
               aria-label="Toggle Fullscreen"
-              className="p-2 rounded-xl bg-white/[0.04] hover:bg-purple-600/20 text-slate-300 hover:text-white border border-white/10 hover:border-purple-500/30 transition-colors cursor-pointer"
+              className="p-2 rounded-xl bg-slate-900/60 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 hover:border-sky-500/30 transition-colors cursor-pointer"
             >
               {isFullscreen ? (
-                <Minimize2 className="w-4 h-4 text-cyan-400" />
+                <Minimize2 className="w-4 h-4 text-teal-400" />
               ) : (
-                <Maximize2 className="w-4 h-4 text-purple-400" />
+                <Maximize2 className="w-4 h-4 text-sky-400" />
               )}
             </button>
 
@@ -180,7 +180,7 @@ export const Navbar = () => {
                         }}
                         className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-left transition-colors cursor-pointer ${
                           accent === key
-                            ? 'bg-purple-500/20 text-white'
+                            ? 'bg-sky-500/20 text-white'
                             : 'text-slate-300 hover:bg-white/5'
                         }`}
                       >
@@ -253,7 +253,7 @@ export const Navbar = () => {
                   onClick={toggleFullscreen}
                   className="p-3 rounded-xl bg-white/[0.06] text-slate-300 flex items-center justify-center flex-1 text-xs font-semibold gap-2 border border-white/10"
                 >
-                  <Maximize2 className="w-4 h-4 text-purple-400" />
+                  <Maximize2 className="w-4 h-4 text-sky-400" />
                   <span>Toggle Full Screen</span>
                 </button>
                 <a

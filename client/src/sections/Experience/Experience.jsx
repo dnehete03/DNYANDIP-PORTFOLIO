@@ -20,7 +20,7 @@ export const Experience = ({ experiences = [] }) => {
           subtitle="Hands-on data science and AI/ML training, SQL query practice, visualization dashboards, and real-dataset exercises."
         />
 
-        <div className="relative border-l-2 border-purple-500/20 ml-4 md:ml-32 space-y-12">
+        <div className="relative border-l-2 border-slate-800 ml-4 md:ml-32 space-y-12">
           {experiences.map((exp, idx) => (
             <motion.div
               key={exp._id || idx}
@@ -31,10 +31,10 @@ export const Experience = ({ experiences = [] }) => {
               className="relative pl-8 md:pl-10"
             >
               {/* Timeline dot */}
-              <div className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-950 border-2 border-purple-500 shadow-md shadow-purple-500/50" />
+              <div className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-[#090D16] border-2 border-sky-400 shadow-sm shadow-sky-500/30" />
 
               {/* Date pill for desktop */}
-              <div className="md:absolute md:-left-36 md:top-1 text-xs font-semibold text-purple-400 font-heading mb-2 md:mb-0">
+              <div className="md:absolute md:-left-36 md:top-1 text-xs font-semibold text-sky-400 font-heading mb-2 md:mb-0">
                 {exp.startDate} — {exp.current ? 'Present' : exp.endDate}
               </div>
 
@@ -44,14 +44,14 @@ export const Experience = ({ experiences = [] }) => {
                     <h3 className="text-xl font-heading font-bold text-white">
                       {exp.position}
                     </h3>
-                    <div className="text-sm font-medium text-cyan-400 mt-0.5">
+                    <div className="text-sm font-medium text-teal-400 mt-0.5">
                       {exp.organization}
                     </div>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-3">
                     {exp.type && (
-                      <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-purple-500/10 text-purple-300 border border-purple-500/30">
+                      <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-500/10 text-sky-300 border border-sky-500/25">
                         {exp.type}
                       </span>
                     )}
@@ -78,7 +78,7 @@ export const Experience = ({ experiences = [] }) => {
                         key={rIdx}
                         className="flex items-start gap-2 text-xs md:text-sm text-slate-300"
                       >
-                        <CheckCircle2 className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
                         <span>{resp}</span>
                       </li>
                     ))}

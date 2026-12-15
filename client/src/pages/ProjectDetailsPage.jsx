@@ -49,7 +49,7 @@ export const ProjectDetailsPage = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#050814] flex items-center justify-center text-slate-400 text-sm">
+      <div className="min-h-screen bg-[#090D16] flex items-center justify-center text-slate-400 text-sm">
         Loading case study...
       </div>
     );
@@ -57,7 +57,7 @@ export const ProjectDetailsPage = () => {
 
   if (error || !project) {
     return (
-      <div className="min-h-screen bg-[#050814] flex flex-col items-center justify-center p-4">
+      <div className="min-h-screen bg-[#090D16] flex flex-col items-center justify-center p-4">
         <h2 className="text-2xl font-heading font-bold text-white mb-3">
           Case Study Not Found
         </h2>
@@ -79,7 +79,7 @@ export const ProjectDetailsPage = () => {
   const excelFeatures = project.excelFeatures || project.excelTechniques || [];
 
   return (
-    <div className="min-h-screen bg-[#050814] text-slate-100">
+    <div className="min-h-screen bg-[#090D16] text-slate-200">
       <CustomCursor />
       <Navbar />
 
@@ -87,7 +87,7 @@ export const ProjectDetailsPage = () => {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link
             to="/#dashboards"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-purple-400 hover:text-cyan-300 transition-colors mb-8"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-sky-400 hover:text-teal-300 transition-colors mb-8"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Portfolio Dashboards</span>
@@ -99,8 +99,8 @@ export const ProjectDetailsPage = () => {
               <span
                 className={`px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider ${
                   isAnalytics
-                    ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30'
-                    : 'bg-purple-500/10 text-purple-400 border border-purple-500/30'
+                    ? 'bg-teal-500/10 text-teal-300 border border-teal-500/30'
+                    : 'bg-sky-500/10 text-sky-300 border border-sky-500/30'
                 }`}
               >
                 {project.category.replace('-', ' ')}
@@ -188,8 +188,8 @@ export const ProjectDetailsPage = () => {
 
             {/* Problem Statement */}
             {project.problemStatement && (
-              <GlassCard className="p-7 md:p-9 border-purple-500/20">
-                <div className="flex items-center gap-2 text-purple-400 font-semibold text-sm mb-2 font-heading">
+              <GlassCard className="p-7 md:p-9 border-sky-500/20">
+                <div className="flex items-center gap-2 text-sky-300 font-semibold text-sm mb-2 font-heading">
                   <Lightbulb className="w-4 h-4" />
                   <span>Problem Statement &amp; Business Context</span>
                 </div>
@@ -312,7 +312,7 @@ export const ProjectDetailsPage = () => {
             {/* Slicers & Interactive Features */}
             {project.interactiveFeatures && (
               <GlassCard className="p-7 md:p-9">
-                <div className="flex items-center gap-2 text-purple-400 font-semibold text-xs uppercase tracking-wider mb-4">
+                <div className="flex items-center gap-2 text-sky-400 font-semibold text-xs uppercase tracking-wider mb-4">
                   <SlidersHorizontal className="w-4 h-4" />
                   <span>Slicers &amp; Interactive Filtering</span>
                 </div>
@@ -320,9 +320,9 @@ export const ProjectDetailsPage = () => {
                   {project.interactiveFeatures.map((feat, idx) => (
                     <div
                       key={idx}
-                      className="flex items-start gap-2.5 p-3 rounded-xl bg-purple-500/5 border border-purple-500/15 text-xs text-slate-300"
+                      className="flex items-start gap-2.5 p-3 rounded-xl bg-sky-500/5 border border-sky-500/15 text-xs text-slate-300"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </div>
                   ))}
@@ -379,7 +379,7 @@ export const ProjectDetailsPage = () => {
             {/* Key Features & System Implementations */}
             {project.keyFeatures && project.keyFeatures.length > 0 && (
               <GlassCard className="p-7 md:p-9">
-                <div className="flex items-center gap-2 text-purple-400 font-semibold text-xs uppercase tracking-wider mb-4 font-heading">
+                <div className="flex items-center gap-2 text-sky-400 font-semibold text-xs uppercase tracking-wider mb-4 font-heading">
                   <Cpu className="w-4 h-4" />
                   <span>Key Features &amp; System Capabilities</span>
                 </div>
@@ -387,9 +387,9 @@ export const ProjectDetailsPage = () => {
                   {project.keyFeatures.map((feat, idx) => (
                     <div
                       key={idx}
-                      className="flex items-start gap-2.5 p-3.5 rounded-xl bg-purple-500/5 border border-purple-500/15 text-xs text-slate-300"
+                      className="flex items-start gap-2.5 p-3.5 rounded-xl bg-sky-500/5 border border-sky-500/15 text-xs text-slate-300"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </div>
                   ))}
@@ -447,7 +447,7 @@ export const ProjectDetailsPage = () => {
                   {project.techStack.map((tech, idx) => (
                     <span
                       key={idx}
-                      className="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-purple-500/10 text-purple-300 border border-purple-500/20"
+                      className="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-sky-500/10 text-sky-300 border border-sky-500/20"
                     >
                       {tech}
                     </span>

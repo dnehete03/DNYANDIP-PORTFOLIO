@@ -11,7 +11,7 @@ export const Education = ({ educations = [] }) => {
   }
 
   return (
-    <section id="education" className="py-24 relative overflow-hidden bg-slate-950/40">
+    <section id="education" className="py-24 relative overflow-hidden bg-[#0C1220]/70 border-y border-slate-800/60">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionTitle
           badge="Academic Background"
@@ -32,7 +32,7 @@ export const Education = ({ educations = [] }) => {
               <GlassCard className="p-6 md:p-8 flex flex-col justify-between h-full">
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-purple-400 font-heading">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-sky-400 font-heading">
                       {edu.degree}
                     </span>
                     <div className="flex items-center gap-1.5 text-xs text-slate-400">
@@ -48,7 +48,7 @@ export const Education = ({ educations = [] }) => {
                   <h3 className="text-xl font-heading font-bold text-white">
                     {edu.fieldOfStudy ? `${edu.degree} in ${edu.fieldOfStudy}` : edu.degree}
                   </h3>
-                  <div className="text-sm font-medium text-cyan-400 mt-1">
+                  <div className="text-sm font-medium text-teal-400 mt-1">
                     {edu.institution}
                   </div>
 

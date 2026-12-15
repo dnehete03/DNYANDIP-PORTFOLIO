@@ -33,9 +33,9 @@ export const Skills = ({ skills = verifiedSkills }) => {
   };
 
   return (
-    <section id="skills" className="py-24 relative overflow-hidden bg-slate-950/40">
-      {/* Background glow */}
-      <div className="absolute top-1/3 left-10 w-80 h-80 bg-cyan-600/10 rounded-full blur-[130px] pointer-events-none" />
+    <section id="skills" className="py-24 relative overflow-hidden bg-[#0C1220]/70 border-y border-slate-800/60">
+      {/* Subtle background depth */}
+      <div className="absolute top-1/3 left-10 w-80 h-80 bg-sky-500/[0.04] rounded-full blur-[130px] pointer-events-none" />
 
       <div className="max-w-[1440px] xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
         <SectionTitle
@@ -65,8 +65,8 @@ export const Skills = ({ skills = verifiedSkills }) => {
                       onClick={() => setSelectedCategory(cat.id)}
                       className={`px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer ${
                         isSelected
-                          ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg shadow-purple-900/40 border border-purple-400/40'
-                          : 'bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/[0.08] border border-white/5'
+                          ? 'bg-sky-600 text-white shadow-sm shadow-sky-950/50 border border-sky-400/40'
+                          : 'bg-slate-900/70 text-slate-400 hover:text-slate-100 hover:bg-slate-800/80 border border-slate-800'
                       }`}
                     >
                       {cat.label}

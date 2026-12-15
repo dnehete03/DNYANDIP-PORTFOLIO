@@ -35,8 +35,8 @@ export const Projects = ({ projects = verifiedProjects }) => {
 
   return (
     <section id="projects" className="py-24 relative overflow-hidden">
-      {/* Background radial glow */}
-      <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-purple-600/10 rounded-full blur-[140px] pointer-events-none" />
+      {/* Subtle background depth */}
+      <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-sky-500/[0.04] rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-[1440px] xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
         <SectionTitle
@@ -59,8 +59,8 @@ export const Projects = ({ projects = verifiedProjects }) => {
                   onClick={() => setSelectedCategory(cat.id)}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold tracking-wide transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-purple-600 text-white shadow-md shadow-purple-900/40 border border-purple-400/40'
-                      : 'bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/[0.08] border border-white/5'
+                      ? 'bg-sky-600 text-white shadow-sm shadow-sky-950/40 border border-sky-400/40'
+                      : 'bg-slate-900/70 text-slate-400 hover:text-slate-100 hover:bg-slate-800/80 border border-slate-800'
                   }`}
                 >
                   {cat.label}
@@ -77,7 +77,7 @@ export const Projects = ({ projects = verifiedProjects }) => {
               placeholder="Filter by tech or keyword..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-slate-900/60 border border-white/10 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-purple-500/50"
+              className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-slate-900/80 border border-slate-800 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-sky-500/50"
             />
           </div>
         </div>

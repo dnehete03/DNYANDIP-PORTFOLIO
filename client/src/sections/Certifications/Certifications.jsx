@@ -33,7 +33,7 @@ export const Certifications = ({ certifications = [] }) => {
               <GlassCard className="p-6 flex flex-col justify-between h-full">
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <div className="w-9 h-9 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+                    <div className="w-9 h-9 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400">
                       <Award className="w-5 h-5" />
                     </div>
                     {cert.issueDate && (
@@ -47,7 +47,7 @@ export const Certifications = ({ certifications = [] }) => {
                   <h3 className="text-base font-heading font-bold text-white leading-snug">
                     {cert.title}
                   </h3>
-                  <div className="text-xs font-medium text-cyan-400 mt-1">
+                  <div className="text-xs font-medium text-teal-400 mt-1">
                     {cert.issuer}
                   </div>
 
@@ -64,7 +64,7 @@ export const Certifications = ({ certifications = [] }) => {
                       href={cert.credentialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs text-purple-400 hover:text-cyan-300 font-medium transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs text-sky-400 hover:text-teal-300 font-medium transition-colors"
                     >
                       <span>Verify Credential</span>
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -79,7 +79,7 @@ export const Certifications = ({ certifications = [] }) => {
         {/* Languages & Interests from Resume */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
           <GlassCard className="p-6">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cyan-400 mb-3">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-400 mb-3">
               <Languages className="w-4 h-4" />
               <span>Languages</span>
             </div>
@@ -87,7 +87,7 @@ export const Certifications = ({ certifications = [] }) => {
               {personalInfo.languages.map((lang) => (
                 <span
                   key={lang}
-                  className="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-white/[0.04] text-slate-200 border border-white/10"
+                  className="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-slate-900/80 text-slate-200 border border-slate-800"
                 >
                   {lang}
                 </span>
@@ -96,7 +96,7 @@ export const Certifications = ({ certifications = [] }) => {
           </GlassCard>
 
           <GlassCard className="p-6">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-purple-400 mb-3">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sky-400 mb-3">
               <Compass className="w-4 h-4" />
               <span>Interests</span>
             </div>
@@ -104,7 +104,7 @@ export const Certifications = ({ certifications = [] }) => {
               {personalInfo.interests.map((interest) => (
                 <span
                   key={interest}
-                  className="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-white/[0.04] text-slate-200 border border-white/10"
+                  className="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-slate-900/80 text-slate-200 border border-slate-800"
                 >
                   {interest}
                 </span>

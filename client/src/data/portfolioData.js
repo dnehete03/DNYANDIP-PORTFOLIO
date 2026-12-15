@@ -23,7 +23,7 @@ export const personalInfo = {
   address: "D1 403, Kul Ecoloch, Mahalunge, Pune, MH, India 411045",
   email: "dnyandip40@gmail.com",
   phone: "+91 7558385525",
-  availability: "Seeking Entry-Level Data Analyst & Data Science Roles",
+  availability: "Open to Work • Actively Looking for Opportunities",
   isAvailable: true,
   avatar: "/images/dnyandip-profile.png",
   resumeUrl: "/resume/Dnyandip_Nehete_Resume.pdf",

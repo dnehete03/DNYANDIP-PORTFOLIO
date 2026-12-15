@@ -73,9 +73,9 @@ export const Contact = ({ profile = personalInfo }) => {
   };
 
   return (
-    <section id="contact" className="py-24 relative overflow-hidden bg-slate-950/70">
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/2 left-1/3 -translate-y-1/2 w-96 h-96 bg-purple-600/10 rounded-full blur-[140px] pointer-events-none" />
+    <section id="contact" className="py-24 relative overflow-hidden bg-[#0C1220]/70 border-t border-slate-800/60">
+      {/* Subtle ambient background depth */}
+      <div className="absolute top-1/2 left-1/3 -translate-y-1/2 w-96 h-96 bg-sky-500/[0.04] rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-[1440px] xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
         <SectionTitle
@@ -90,7 +90,7 @@ export const Contact = ({ profile = personalInfo }) => {
           <div className="lg:col-span-5 space-y-4">
             <GlassCard className="p-6 md:p-8 space-y-6">
               <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-cyan-400 font-heading">
+                <span className="text-xs font-semibold uppercase tracking-wider text-sky-400 font-heading">
                   Get In Touch
                 </span>
                 <h3 className="text-2xl font-heading font-bold text-white mt-1">
@@ -105,41 +105,44 @@ export const Contact = ({ profile = personalInfo }) => {
                 {/* Email card */}
                 <a
                   href={`mailto:${profile.email}`}
-                  className="flex items-center gap-4 p-4 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/5 hover:border-purple-500/30 transition-all group"
+                  className="flex items-center gap-4 p-4 rounded-xl bg-slate-900/60 hover:bg-slate-900/90 border border-slate-800 hover:border-sky-500/35 transition-all group"
                 >
-                  <div className="w-11 h-11 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 group-hover:scale-105 transition-transform">
+                  <div className="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 group-hover:scale-105 transition-transform">
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
                     <span className="text-xs text-slate-400 block">Verified Email</span>
-                    <span className="text-sm font-semibold text-white group-hover:text-purple-300 transition-colors">
+                    <span className="text-sm font-semibold text-slate-100 group-hover:text-sky-300 transition-colors">
                       {profile.email}
                     </span>
                   </div>
                 </a>
 
                 {/* Location card */}
-                <div className="flex items-center gap-4 p-4 rounded-xl bg-white/[0.03] border border-white/5">
-                  <div className="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
+                <div className="flex items-center gap-4 p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+                  <div className="w-11 h-11 rounded-xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-400">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
                     <span className="text-xs text-slate-400 block">Location</span>
-                    <span className="text-sm font-semibold text-white">
+                    <span className="text-sm font-semibold text-slate-100">
                       {profile.location || 'Maharashtra, India'}
                     </span>
                   </div>
                 </div>
 
                 {/* Status card */}
-                <div className="flex items-center gap-4 p-4 rounded-xl bg-white/[0.03] border border-white/5">
+                <div className="flex items-center gap-4 p-4 rounded-xl bg-slate-900/60 border border-slate-800">
                   <div className="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
                     <Clock className="w-5 h-5" />
                   </div>
                   <div>
                     <span className="text-xs text-slate-400 block">Availability</span>
-                    <span className="text-sm font-semibold text-emerald-400">
-                      {profile.availability || 'Available for Opportunities'}
+                    <span className="text-sm font-semibold text-emerald-400 block">
+                      {profile.availability || 'Open to Work • Actively Looking for Opportunities'}
+                    </span>
+                    <span className="text-xs text-slate-400 block mt-0.5">
+                      Available for Immediate Joining
                     </span>
                   </div>
                 </div>
@@ -155,7 +158,7 @@ export const Contact = ({ profile = personalInfo }) => {
                     href={profile.github || profile.socials?.github || 'https://github.com/dnehete03'}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium bg-white/[0.04] hover:bg-purple-600/20 text-slate-300 hover:text-white border border-white/10 transition-all"
+                    className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900/70 hover:bg-sky-500/15 text-slate-300 hover:text-white border border-slate-800 hover:border-sky-500/40 transition-all"
                   >
                     <Github className="w-4 h-4" />
                     <span>GitHub</span>
@@ -164,7 +167,7 @@ export const Contact = ({ profile = personalInfo }) => {
                     href={profile.linkedin || profile.socials?.linkedin || 'https://www.linkedin.com/in/dnyandip-nehete-229a76360'}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium bg-white/[0.04] hover:bg-cyan-600/20 text-slate-300 hover:text-white border border-white/10 transition-all"
+                    className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900/70 hover:bg-teal-500/15 text-slate-300 hover:text-white border border-slate-800 hover:border-teal-500/40 transition-all"
                   >
                     <Linkedin className="w-4 h-4" />
                     <span>LinkedIn</span>
@@ -176,7 +179,7 @@ export const Contact = ({ profile = personalInfo }) => {
 
           {/* Right Column: Contact Form */}
           <div className="lg:col-span-7">
-            <GlassCard className="p-7 md:p-10 border-purple-500/20">
+            <GlassCard className="p-7 md:p-10 border-slate-800">
               <h3 className="text-2xl font-heading font-bold text-white mb-2">
                 Send a Message
               </h3>
@@ -219,7 +222,7 @@ export const Contact = ({ profile = personalInfo }) => {
                   {/* Name field */}
                   <div>
                     <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5 font-heading">
-                      Your Name <span className="text-purple-400">*</span>
+                      Your Name <span className="text-sky-400">*</span>
                     </label>
                     <input
                       type="text"
@@ -232,7 +235,7 @@ export const Contact = ({ profile = personalInfo }) => {
                       className={`w-full px-4 py-3 rounded-xl bg-slate-900/60 border text-sm text-slate-200 placeholder-slate-500 focus:outline-none transition-colors ${
                         errors.name
                           ? 'border-red-500/50 focus:border-red-500'
-                          : 'border-white/10 focus:border-purple-500/50'
+                          : 'border-slate-800 focus:border-sky-500/60'
                       }`}
                     />
                     {errors.name && (
@@ -243,7 +246,7 @@ export const Contact = ({ profile = personalInfo }) => {
                   {/* Email field */}
                   <div>
                     <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5 font-heading">
-                      Your Email <span className="text-purple-400">*</span>
+                      Your Email <span className="text-sky-400">*</span>
                     </label>
                     <input
                       type="email"
@@ -258,7 +261,7 @@ export const Contact = ({ profile = personalInfo }) => {
                       className={`w-full px-4 py-3 rounded-xl bg-slate-900/60 border text-sm text-slate-200 placeholder-slate-500 focus:outline-none transition-colors ${
                         errors.email
                           ? 'border-red-500/50 focus:border-red-500'
-                          : 'border-white/10 focus:border-purple-500/50'
+                          : 'border-slate-800 focus:border-sky-500/60'
                       }`}
                     />
                     {errors.email && (
@@ -279,7 +282,7 @@ export const Contact = ({ profile = personalInfo }) => {
                       {...register('company', {
                         maxLength: { value: 120, message: 'Maximum 120 characters' },
                       })}
-                      className="w-full px-4 py-3 rounded-xl bg-slate-900/60 border border-white/10 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-purple-500/50 transition-colors"
+                      className="w-full px-4 py-3 rounded-xl bg-slate-900/60 border border-slate-800 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-sky-500/60 transition-colors"
                     />
                     {errors.company && (
                       <p className="mt-1 text-xs text-red-400">{errors.company.message}</p>
@@ -289,7 +292,7 @@ export const Contact = ({ profile = personalInfo }) => {
                   {/* Subject field */}
                   <div>
                     <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5 font-heading">
-                      Subject <span className="text-purple-400">*</span>
+                      Subject <span className="text-sky-400">*</span>
                     </label>
                     <input
                       type="text"
@@ -302,7 +305,7 @@ export const Contact = ({ profile = personalInfo }) => {
                       className={`w-full px-4 py-3 rounded-xl bg-slate-900/60 border text-sm text-slate-200 placeholder-slate-500 focus:outline-none transition-colors ${
                         errors.subject
                           ? 'border-red-500/50 focus:border-red-500'
-                          : 'border-white/10 focus:border-purple-500/50'
+                          : 'border-slate-800 focus:border-sky-500/60'
                       }`}
                     />
                     {errors.subject && (
@@ -314,7 +317,7 @@ export const Contact = ({ profile = personalInfo }) => {
                 {/* Message field */}
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5 font-heading">
-                    Message <span className="text-purple-400">*</span>
+                    Message <span className="text-sky-400">*</span>
                   </label>
                   <textarea
                     rows="5"
@@ -326,7 +329,7 @@ export const Contact = ({ profile = personalInfo }) => {
                     className={`w-full px-4 py-3 rounded-xl bg-slate-900/60 border text-sm text-slate-200 placeholder-slate-500 focus:outline-none transition-colors resize-none ${
                       errors.message
                         ? 'border-red-500/50 focus:border-red-500'
-                        : 'border-white/10 focus:border-purple-500/50'
+                        : 'border-slate-800 focus:border-sky-500/60'
                     }`}
                   />
                   {errors.message && (

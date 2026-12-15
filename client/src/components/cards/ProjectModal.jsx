@@ -61,25 +61,23 @@ export const ProjectModal = ({ project, onClose }) => {
           transition={{ duration: 0.3 }}
           className={`relative w-full ${
             isAnalytics ? 'max-w-4xl' : 'max-w-3xl'
-          } my-6 bg-slate-900/95 border ${
-            isAnalytics ? 'border-emerald-500/30' : 'border-purple-500/30'
-          } rounded-2xl shadow-2xl ${
-            isAnalytics ? 'shadow-emerald-950/50' : 'shadow-purple-950/50'
-          } overflow-hidden z-10 flex flex-col max-h-[90vh]`}
+          } my-6 bg-[#0E1525]/95 border ${
+            isAnalytics ? 'border-teal-500/30' : 'border-sky-500/30'
+          } rounded-2xl shadow-2xl shadow-black/70 overflow-hidden z-10 flex flex-col max-h-[90vh]`}
         >
           {/* Header Bar */}
-          <div className="flex items-start justify-between p-5 md:p-6 border-b border-white/10 bg-slate-950/60 shrink-0">
+          <div className="flex items-start justify-between p-5 md:p-6 border-b border-slate-800 bg-[#090D16]/80 shrink-0">
             <div>
               <div className="flex items-center gap-2">
                 <span
                   className={`text-xs uppercase tracking-wider font-semibold ${
-                    isAnalytics ? 'text-emerald-400' : 'text-purple-400'
+                    isAnalytics ? 'text-teal-400' : 'text-sky-400'
                   }`}
                 >
                   {project.projectType || project.category.replace('-', ' ')}
                 </span>
                 {isAnalytics && (
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-teal-500/15 text-teal-300 border border-teal-500/30">
                     {isExcel ? 'Interactive Excel Model' : `${project.primaryTool || 'Power BI & DAX'} Dashboard`}
                   </span>
                 )}
@@ -128,16 +126,16 @@ export const ProjectModal = ({ project, onClose }) => {
             {project.metrics && project.metrics.length > 0 && (
               <div>
                 <div className="flex items-center gap-2 text-slate-300 text-xs font-semibold uppercase tracking-wider mb-3">
-                  <BarChart3 className="w-4 h-4 text-emerald-400" />
+                  <BarChart3 className="w-4 h-4 text-teal-400" />
                   <span>Key Performance Indicators (KPIs)</span>
                 </div>
                 <div className={`grid grid-cols-2 sm:grid-cols-3 ${project.metrics.length <= 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-6'} gap-2.5`}>
                   {project.metrics.map((m, idx) => (
                     <div
                       key={idx}
-                      className="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-center hover:border-emerald-500/30 transition-colors"
+                      className="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 text-center hover:border-teal-500/30 transition-colors"
                     >
-                      <div className="text-base sm:text-lg font-heading font-bold text-emerald-400">
+                      <div className="text-base sm:text-lg font-heading font-bold text-teal-300">
                         {m.value}
                       </div>
                       <div className="text-[11px] text-slate-400 mt-1 line-clamp-1">
@@ -161,8 +159,8 @@ export const ProjectModal = ({ project, onClose }) => {
 
             {/* Business Objective */}
             {project.businessObjective && (
-              <div className="p-4 md:p-5 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
-                <div className="flex items-center gap-2 text-emerald-400 font-semibold text-sm mb-1.5 font-heading">
+              <div className="p-4 md:p-5 rounded-xl bg-teal-500/10 border border-teal-500/20">
+                <div className="flex items-center gap-2 text-teal-300 font-semibold text-sm mb-1.5 font-heading">
                   <Award className="w-4 h-4" />
                   <span>Project Objective</span>
                 </div>
@@ -174,8 +172,8 @@ export const ProjectModal = ({ project, onClose }) => {
 
             {/* Problem Statement */}
             {project.problemStatement && (
-              <div className="p-4 md:p-5 rounded-xl bg-purple-500/10 border border-purple-500/20">
-                <div className="flex items-center gap-2 text-purple-400 font-semibold text-sm mb-1.5 font-heading">
+              <div className="p-4 md:p-5 rounded-xl bg-sky-500/10 border border-sky-500/20">
+                <div className="flex items-center gap-2 text-sky-300 font-semibold text-sm mb-1.5 font-heading">
                   <Lightbulb className="w-4 h-4" />
                   <span>Problem Statement &amp; Business Context</span>
                 </div>
@@ -293,7 +291,7 @@ export const ProjectModal = ({ project, onClose }) => {
             {/* Slicers and Interactive Features */}
             {project.interactiveFeatures && (
               <div>
-                <div className="flex items-center gap-2 text-purple-400 font-semibold text-xs uppercase tracking-wider mb-3">
+                <div className="flex items-center gap-2 text-sky-400 font-semibold text-xs uppercase tracking-wider mb-3">
                   <SlidersHorizontal className="w-4 h-4" />
                   <span>Slicers &amp; Interactive Filters</span>
                 </div>
@@ -301,9 +299,9 @@ export const ProjectModal = ({ project, onClose }) => {
                   {project.interactiveFeatures.map((feat, idx) => (
                     <div
                       key={idx}
-                      className="flex items-start gap-2.5 p-3 rounded-xl bg-purple-500/5 border border-purple-500/15 text-xs text-slate-300"
+                      className="flex items-start gap-2.5 p-3 rounded-xl bg-sky-500/5 border border-sky-500/15 text-xs text-slate-300"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </div>
                   ))}
@@ -360,7 +358,7 @@ export const ProjectModal = ({ project, onClose }) => {
             {/* Key Features & System Implementations */}
             {project.keyFeatures && project.keyFeatures.length > 0 && (
               <div>
-                <div className="flex items-center gap-2 text-purple-400 font-semibold text-xs uppercase tracking-wider mb-3 font-heading">
+                <div className="flex items-center gap-2 text-sky-400 font-semibold text-xs uppercase tracking-wider mb-3 font-heading">
                   <Cpu className="w-4 h-4" />
                   <span>Key Features &amp; System Capabilities</span>
                 </div>
@@ -368,9 +366,9 @@ export const ProjectModal = ({ project, onClose }) => {
                   {project.keyFeatures.map((feat, idx) => (
                     <div
                       key={idx}
-                      className="flex items-start gap-2.5 p-3 rounded-xl bg-purple-500/5 border border-purple-500/15 text-xs text-slate-300"
+                      className="flex items-start gap-2.5 p-3 rounded-xl bg-sky-500/5 border border-sky-500/15 text-xs text-slate-300"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </div>
                   ))}

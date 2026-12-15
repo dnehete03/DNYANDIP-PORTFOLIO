@@ -5,12 +5,12 @@ import Button from '../components/ui/Button';
 
 export const NotFound = () => {
   return (
-    <div className="min-h-screen bg-[#050814] flex items-center justify-center p-4 relative overflow-hidden text-center">
+    <div className="min-h-screen bg-[#090D16] flex items-center justify-center p-4 relative overflow-hidden text-center">
       {/* Background radial glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-purple-600/15 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-sky-500/10 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="relative z-10 max-w-md mx-auto space-y-6">
-        <div className="text-7xl md:text-9xl font-heading font-extrabold bg-gradient-to-r from-purple-400 via-indigo-400 to-cyan-400 bg-clip-text text-transparent">
+        <div className="text-7xl md:text-9xl font-heading font-extrabold bg-gradient-to-r from-sky-300 to-teal-300 bg-clip-text text-transparent">
           404
         </div>
         <h1 className="text-2xl font-heading font-bold text-white">

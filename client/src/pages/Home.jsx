@@ -132,7 +132,7 @@ export const Home = () => {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#050814] text-slate-100 selection:bg-purple-500 selection:text-white">
+    <div className="relative min-h-screen bg-[#090D16] text-slate-200 selection:bg-sky-500 selection:text-white">
       <CustomCursor />
       <Navbar />
 

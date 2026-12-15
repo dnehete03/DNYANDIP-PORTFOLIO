@@ -13,8 +13,8 @@ import { personalInfo } from '../../data/portfolioData';
 export const About = ({ profile = personalInfo }) => {
   return (
     <section id="about" className="py-24 relative overflow-hidden">
-      {/* Background radial soft light */}
-      <div className="absolute top-1/2 right-0 w-96 h-96 bg-purple-600/10 rounded-full blur-[120px] pointer-events-none" />
+      {/* Background subtle depth */}
+      <div className="absolute top-1/2 right-0 w-96 h-96 bg-sky-500/[0.05] rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-[1440px] xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
         <SectionTitle
@@ -29,7 +29,7 @@ export const About = ({ profile = personalInfo }) => {
           {/* Bento Card 1: Core Summary (Spans 8 cols) */}
           <GlassCard className="md:col-span-8 p-7 md:p-9 flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-wider text-purple-400 mb-3">
+              <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-wider text-sky-400 mb-3">
                 <Code2 className="w-4 h-4" />
                 <span>Professional Summary</span>
               </div>
@@ -45,13 +45,13 @@ export const About = ({ profile = personalInfo }) => {
               </p>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-white/5 grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div className="mt-8 pt-6 border-t border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 gap-4">
               <div>
-                <span className="text-2xl font-heading font-bold text-cyan-400">8.94 / 10</span>
+                <span className="text-2xl font-heading font-bold text-sky-400">8.94 / 10</span>
                 <p className="text-xs text-slate-400 mt-1">IMCA CGPA (2026)</p>
               </div>
               <div>
-                <span className="text-2xl font-heading font-bold text-purple-400">BI &amp; Excel</span>
+                <span className="text-2xl font-heading font-bold text-teal-400">BI &amp; Excel</span>
                 <p className="text-xs text-slate-400 mt-1">Power BI, Tableau &amp; Excel</p>
               </div>
               <div>
@@ -59,7 +59,7 @@ export const About = ({ profile = personalInfo }) => {
                 <p className="text-xs text-slate-400 mt-1">MySQL, PostgreSQL &amp; Basics</p>
               </div>
               <div>
-                <span className="text-2xl font-heading font-bold text-indigo-400">AI &amp; ML Trainee</span>
+                <span className="text-2xl font-heading font-bold text-slate-100">AI &amp; ML Trainee</span>
                 <p className="text-xs text-slate-400 mt-1">Yes Infotech, Pune</p>
               </div>
             </div>
@@ -69,8 +69,8 @@ export const About = ({ profile = personalInfo }) => {
           <GlassCard className="md:col-span-4 p-7 flex flex-col justify-between">
             <div>
               {/* Compact Author Profile Card */}
-              <div className="flex items-center gap-3.5 mb-5 pb-5 border-b border-white/5">
-                <div className="relative w-14 h-14 rounded-2xl overflow-hidden border border-purple-500/30 shadow-lg shadow-purple-950/40 shrink-0 bg-slate-950 p-0.5 bg-gradient-to-tr from-purple-500/30 to-cyan-400/30">
+              <div className="flex items-center gap-3.5 mb-5 pb-5 border-b border-slate-800/80">
+                <div className="relative w-14 h-14 rounded-2xl overflow-hidden border border-sky-500/30 shadow-md shadow-black/40 shrink-0 bg-[#0B111E] p-0.5 bg-gradient-to-tr from-sky-500/30 to-teal-400/30">
                   <img
                     src={profile.avatar || '/images/dnyandip-profile.png'}
                     alt={profile.name || 'Dnyandip Subhash Nehete'}
@@ -79,15 +79,15 @@ export const About = ({ profile = personalInfo }) => {
                   />
                 </div>
                 <div>
-                  <h4 className="text-sm font-heading font-bold text-white leading-tight">
+                  <h4 className="text-sm font-heading font-bold text-slate-50 leading-tight">
                     {profile.shortName || profile.name}
                   </h4>
-                  <p className="text-xs text-purple-400 font-medium mt-0.5">Aspiring Data Analyst &amp; Scientist</p>
+                  <p className="text-xs text-sky-400 font-medium mt-0.5">Aspiring Data Analyst &amp; Scientist</p>
                   <p className="text-[11px] text-slate-400">{profile.location || 'Pune, India'}</p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cyan-400 mb-3">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-400 mb-3">
                 <Layers className="w-4 h-4" />
                 <span>Specialized Focus</span>
               </div>
@@ -107,21 +107,21 @@ export const About = ({ profile = personalInfo }) => {
                   'Python, Pandas, NumPy & Scikit-learn (Training)',
                 ].map((item, idx) => (
                   <div key={idx} className="flex items-center gap-2 text-xs text-slate-300">
-                    <CheckCircle className="w-3.5 h-3.5 text-purple-400 shrink-0" />
+                    <CheckCircle className="w-3.5 h-3.5 text-sky-400 shrink-0" />
                     <span>{item}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="mt-6 p-3.5 rounded-xl bg-purple-500/10 border border-purple-500/20 text-xs text-purple-300">
-              ⚡ Applying analytical thinking and visual storytelling to solve real data problems.
+            <div className="mt-6 p-3.5 rounded-xl bg-sky-500/10 border border-sky-500/20 text-xs text-sky-200">
+              Applying analytical thinking and visual storytelling to solve real data problems.
             </div>
           </GlassCard>
 
           {/* Bento Card 3: Analytical Philosophy (Spans 6 cols) */}
           <GlassCard className="md:col-span-6 p-7">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-purple-400 mb-2">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sky-400 mb-2">
               <Zap className="w-4 h-4" />
               <span>Approach</span>
             </div>
@@ -140,10 +140,10 @@ export const About = ({ profile = personalInfo }) => {
               <span>Status</span>
             </div>
             <h4 className="text-lg font-heading font-bold text-white">
-              Seeking Entry-Level Data Roles
+              Open to Work • Available for Immediate Joining
             </h4>
             <p className="mt-2 text-slate-400 text-sm leading-relaxed">
-              Based in {profile.location || 'Pune, India'} and seeking entry-level Data Analytics and Data Science opportunities to apply analytical and problem-solving skills.
+              Based in {profile.location || 'Pune, India'} and actively looking for entry-level Data Analytics and Data Science opportunities to apply analytical and problem-solving skills.
             </p>
           </GlassCard>
         </div>

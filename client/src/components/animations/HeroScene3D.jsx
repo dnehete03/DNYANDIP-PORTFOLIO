@@ -31,23 +31,23 @@ function CenteredHoloAura() {
 
   return (
     <group position={[0, 0, 0]}>
-      {/* Outer Cyan Orbital Ring */}
+      {/* Outer Slate-Blue Orbital Ring */}
       <mesh ref={outerRingRef} position={[0, 0, 0]}>
-        <torusGeometry args={[2.55, 0.018, 16, 120]} />
+        <torusGeometry args={[2.55, 0.014, 16, 120]} />
         <meshBasicMaterial
-          color="#06B6D4"
+          color="#38BDF8"
           transparent
-          opacity={0.45}
+          opacity={0.28}
         />
       </mesh>
 
-      {/* Inner Purple Tilted Orbital Ring */}
+      {/* Inner Teal Tilted Orbital Ring */}
       <mesh ref={innerRingRef} position={[0, 0, 0]} rotation={[Math.PI / 4, 0, 0]}>
-        <torusGeometry args={[2.75, 0.015, 16, 120]} />
+        <torusGeometry args={[2.75, 0.012, 16, 120]} />
         <meshBasicMaterial
-          color="#A855F7"
+          color="#2DD4BF"
           transparent
-          opacity={0.5}
+          opacity={0.26}
         />
       </mesh>
 
@@ -55,10 +55,10 @@ function CenteredHoloAura() {
       <mesh ref={wireframeCageRef} position={[0, 0, 0]}>
         <icosahedronGeometry args={[2.25, 1]} />
         <meshBasicMaterial
-          color="#818CF8"
+          color="#64748B"
           wireframe
           transparent
-          opacity={0.3}
+          opacity={0.22}
         />
       </mesh>
 
@@ -66,10 +66,10 @@ function CenteredHoloAura() {
       <mesh ref={octahedronRef} position={[0, 0, -0.4]}>
         <octahedronGeometry args={[1.6, 0]} />
         <meshBasicMaterial
-          color="#C084FC"
+          color="#0EA5E9"
           wireframe
           transparent
-          opacity={0.22}
+          opacity={0.14}
         />
       </mesh>
     </group>
@@ -113,11 +113,11 @@ function FloatingParticles({ count = 65 }) {
         />
       </bufferGeometry>
       <pointsMaterial
-        size={0.065}
-        color="#38BDF8"
+        size={0.055}
+        color="#7DD3FC"
         sizeAttenuation
         transparent
-        opacity={0.75}
+        opacity={0.5}
       />
     </points>
   );
@@ -128,12 +128,12 @@ function FallbackVisual() {
   return (
     <div className="relative w-full h-full flex items-center justify-center pointer-events-none">
       {/* Ambient Radial Glow */}
-      <div className="absolute w-72 h-72 rounded-full bg-purple-600/25 blur-3xl animate-pulse" />
-      <div className="absolute w-56 h-56 rounded-full bg-cyan-500/25 blur-2xl animate-pulse" />
+      <div className="absolute w-72 h-72 rounded-full bg-sky-600/15 blur-3xl animate-pulse" />
+      <div className="absolute w-56 h-56 rounded-full bg-teal-500/15 blur-2xl animate-pulse" />
 
-      {/* Cyber geometric ring */}
-      <div className="relative w-64 h-64 border border-purple-500/30 rounded-full animate-spin [animation-duration:24s] flex items-center justify-center">
-        <div className="w-52 h-52 border border-cyan-400/35 rounded-full animate-spin [animation-duration:14s] [animation-direction:reverse] flex items-center justify-center" />
+      {/* Analytical geometric ring */}
+      <div className="relative w-64 h-64 border border-sky-500/25 rounded-full animate-spin [animation-duration:28s] flex items-center justify-center">
+        <div className="w-52 h-52 border border-teal-400/25 rounded-full animate-spin [animation-duration:18s] [animation-direction:reverse] flex items-center justify-center" />
       </div>
     </div>
   );
@@ -165,9 +165,9 @@ export const HeroScene3D = () => {
           gl={{ alpha: true, antialias: true }}
           className="w-full h-full"
         >
-          <ambientLight intensity={0.9} />
-          <directionalLight position={[4, 4, 4]} intensity={1.2} color="#C084FC" />
-          <pointLight position={[-4, -3, 3]} intensity={1.5} color="#06B6D4" />
+          <ambientLight intensity={0.85} />
+          <directionalLight position={[4, 4, 4]} intensity={1.1} color="#38BDF8" />
+          <pointLight position={[-4, -3, 3]} intensity={1.2} color="#14B8A6" />
           <CenteredHoloAura />
           <FloatingParticles count={65} />
         </Canvas>

@@ -57,21 +57,21 @@ export const CustomCursor = () => {
     <>
       {/* Outer Ring */}
       <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-50 rounded-full border border-purple-400/60 transition-transform duration-100 ease-out"
+        className="fixed top-0 left-0 pointer-events-none z-50 rounded-full border border-sky-400/40 transition-transform duration-100 ease-out"
         style={{
           x: cursorX,
           y: cursorY,
           translateX: '-50%',
           translateY: '-50%',
-          width: isHovered ? 48 : 28,
-          height: isHovered ? 48 : 28,
-          backgroundColor: isHovered ? 'rgba(139, 92, 246, 0.15)' : 'transparent',
-          boxShadow: isHovered ? '0 0 20px rgba(139, 92, 246, 0.4)' : 'none',
+          width: isHovered ? 42 : 24,
+          height: isHovered ? 42 : 24,
+          backgroundColor: isHovered ? 'rgba(56, 189, 248, 0.1)' : 'transparent',
+          boxShadow: isHovered ? '0 0 12px rgba(56, 189, 248, 0.2)' : 'none',
         }}
       />
-      {/* Center Cyan Dot */}
+      {/* Center Analytical Dot */}
       <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-50 w-1.5 h-1.5 bg-cyan-400 rounded-full shadow-[0_0_8px_#22d3ee]"
+        className="fixed top-0 left-0 pointer-events-none z-50 w-1.5 h-1.5 bg-sky-400 rounded-full"
         style={{
           x: cursorX,
           y: cursorY,
