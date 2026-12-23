@@ -82,7 +82,7 @@ export const Contact = ({ profile = personalInfo }) => {
           badge="Contact"
           title="Let's Build Something"
           highlight="Extraordinary"
-          subtitle="Have a question, data analytics or data science opportunity, or project inquiry? Drop a direct message below."
+          subtitle="Have a question, MERN Stack or Data Analytics opportunity, or project inquiry? Drop a direct message below."
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">

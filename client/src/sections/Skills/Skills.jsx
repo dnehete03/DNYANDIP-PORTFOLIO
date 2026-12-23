@@ -15,7 +15,19 @@ export const Skills = ({ skills = verifiedSkills }) => {
   const filteredSkills =
     !showAll || selectedCategory === 'all'
       ? skills
-      : skills.filter((s) => s.category === selectedCategory);
+      : skills.filter((s) => {
+          if (selectedCategory === 'mern') {
+            return s.category === 'mern' || s.name === 'MongoDB';
+          }
+          if (selectedCategory === 'programming') {
+            return (
+              s.category === 'programming' ||
+              s.name === 'JavaScript (ES6+)' ||
+              s.name === 'TypeScript'
+            );
+          }
+          return s.category === selectedCategory;
+        });
 
   const visibleSkills = showAll
     ? filteredSkills
@@ -42,7 +54,7 @@ export const Skills = ({ skills = verifiedSkills }) => {
           badge="Technical Skills"
           title="Verified Technical"
           highlight="Stack & Tooling"
-          subtitle="Organized across Data Analysis & Visualization, MS Excel, Databases & Querying, Programming, Data Science & AI (including Pandas, NumPy, Matplotlib, and Scikit-learn in training), and Tools."
+          subtitle="Combining full-stack MERN Stack development (MongoDB, Express.js, React.js, Node.js, TypeScript, REST APIs) with Data Analysis & Visualization, MS Excel, SQL Databases, and Data Science & AI training."
         />
 
         {/* Category Filter Pills (revealed cleanly when expanded) */}

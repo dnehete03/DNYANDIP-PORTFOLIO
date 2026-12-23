@@ -28,13 +28,13 @@ export const Footer = () => {
                   Dnyandip Nehete
                 </span>
                 <span className="block text-xs text-sky-400 font-medium">
-                  Aspiring Data Analyst &amp; Data Scientist
+                  MERN Stack Developer &amp; Data Analyst
                 </span>
               </div>
             </div>
 
             <p className="text-slate-400 text-sm max-w-md leading-relaxed">
-              Turning raw data into clear business insights with SQL, Python, Power BI, Tableau, and MS Excel dashboards.
+              Building full-stack MERN web applications and turning raw data into clear business insights with SQL, Python, Power BI, Tableau, and MS Excel dashboards.
             </p>
 
             {/* Social Icons */}

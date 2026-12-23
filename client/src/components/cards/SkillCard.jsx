@@ -7,6 +7,7 @@ export const SkillCard = ({ skill, compact = false }) => {
   const IconComponent = Icons[skill.icon] || Icons.Code;
 
   const categoryLabels = {
+    mern: 'MERN Stack',
     'data-analysis': 'Data Analysis & Visualization',
     'ms-excel': 'MS Excel',
     databases: 'Databases & Querying',

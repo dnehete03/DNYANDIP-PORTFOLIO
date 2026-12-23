@@ -19,9 +19,9 @@ export const About = ({ profile = personalInfo }) => {
       <div className="max-w-[1440px] xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
         <SectionTitle
           badge="About Me"
-          title="Turning Raw Data Into"
+          title="Engineering Web Apps &"
           highlight="Actionable Insights"
-          subtitle="Integrated MCA graduate (CGPA 8.94/10) with hands-on experience in SQL, Python, Power BI, Tableau, and MS Excel, currently pursuing Data Science with AI and ML training."
+          subtitle="Integrated MCA graduate (CGPA 8.94/10) combining full-stack MERN Stack development (MongoDB, Express.js, React.js, Node.js) with Data Analytics and Data Science (SQL, Python, Power BI, Tableau, MS Excel)."
         />
 
         {/* Bento Grid */}
@@ -34,14 +34,14 @@ export const About = ({ profile = personalInfo }) => {
                 <span>Professional Summary</span>
               </div>
               <h3 className="text-2xl md:text-3xl font-heading font-bold text-white tracking-tight leading-snug">
-                Aspiring Data Analyst &amp; Data Scientist With Practical Dashboard Experience
+                MERN Stack Development &amp; Data-Driven Analytics
               </h3>
               <p className="mt-4 text-slate-400 text-sm md:text-base leading-relaxed">
                 {profile.about ||
-                  'I am Dnyandip Subhash Nehete, an Integrated MCA graduate (CGPA 8.94/10) from the Institute of Management and Research, Jalgaon, and an aspiring Data Analyst and Data Scientist based in Pune, India. I have hands-on experience with SQL, Python, Power BI, Tableau, and MS Excel, building interactive sales dashboards using Pivot Tables, DAX-based KPIs, Map Charts, and slicers to turn raw data into clear business insights.'}
+                  'I am Dnyandip Subhash Nehete, an Integrated MCA graduate (CGPA 8.94/10) from the Institute of Management and Research, Jalgaon, based in Pune, India. I combine full-stack MERN Stack development skills (MongoDB, Express.js, React.js, Node.js, REST APIs, and responsive UI engineering) with practical Data Analytics and Data Science experience across SQL, Python, Power BI, Tableau, and MS Excel.'}
               </p>
               <p className="mt-3 text-slate-400 text-sm md:text-base leading-relaxed">
-                Through practical dashboard projects—including an interactive Swiggy Sales Analysis Dashboard in MS Excel covering 197,430 records and a Mobile Sales Analysis Dashboard in Power BI—I enjoy cleaning tabular datasets, tracking KPIs, and uncovering business trends. Currently pursuing Data Science with AI and ML training at Yes Infotech, Pune, I am strengthening my skills in Pandas, NumPy, Matplotlib, and Scikit-learn while seeking entry-level Data Analytics and Data Science opportunities.
+                On the software engineering side, I completed a Gen AI &amp; Frontend Internship at DigitalSpring, Pune and built full-stack applications including CodeCraft Projects (MERN + TypeScript marketplace with JWT auth) and the 3PL Supply Chain Control Tower (React, TypeScript, FastAPI, PostgreSQL &amp; RAG chatbot). On the analytics side, I engineered the Swiggy Sales Analysis Dashboard (197,430 records in Excel) and Mobile Sales Analysis Dashboard (Power BI &amp; DAX), while continuing Data Science with AI &amp; ML training at Yes Infotech, Pune.
               </p>
             </div>
 
@@ -51,12 +51,12 @@ export const About = ({ profile = personalInfo }) => {
                 <p className="text-xs text-slate-400 mt-1">IMCA CGPA (2026)</p>
               </div>
               <div>
-                <span className="text-2xl font-heading font-bold text-teal-400">BI &amp; Excel</span>
-                <p className="text-xs text-slate-400 mt-1">Power BI, Tableau &amp; Excel</p>
+                <span className="text-2xl font-heading font-bold text-teal-400">MERN Stack</span>
+                <p className="text-xs text-slate-400 mt-1">MongoDB, Express, React, Node</p>
               </div>
               <div>
-                <span className="text-2xl font-heading font-bold text-emerald-400">SQL &amp; Python</span>
-                <p className="text-xs text-slate-400 mt-1">MySQL, PostgreSQL &amp; Basics</p>
+                <span className="text-2xl font-heading font-bold text-emerald-400">BI &amp; Excel</span>
+                <p className="text-xs text-slate-400 mt-1">Power BI, Tableau &amp; Excel</p>
               </div>
               <div>
                 <span className="text-2xl font-heading font-bold text-slate-100">AI &amp; ML Trainee</span>
@@ -82,7 +82,7 @@ export const About = ({ profile = personalInfo }) => {
                   <h4 className="text-sm font-heading font-bold text-slate-50 leading-tight">
                     {profile.shortName || profile.name}
                   </h4>
-                  <p className="text-xs text-sky-400 font-medium mt-0.5">Aspiring Data Analyst &amp; Scientist</p>
+                  <p className="text-xs text-sky-400 font-medium mt-0.5">MERN Stack &amp; Data Analyst</p>
                   <p className="text-[11px] text-slate-400">{profile.location || 'Pune, India'}</p>
                 </div>
               </div>
@@ -92,17 +92,18 @@ export const About = ({ profile = personalInfo }) => {
                 <span>Specialized Focus</span>
               </div>
               <h4 className="text-xl font-heading font-bold text-white">
-                Analytics &amp; Data Learning
+                Full Stack &amp; Analytics Synergy
               </h4>
               <p className="mt-3 text-slate-400 text-sm leading-relaxed">
-                Transforming raw datasets into structured visual reports while building practical foundations in Python data science and machine learning.
+                Building responsive MERN web applications and REST APIs alongside interactive BI dashboards, SQL querying, and Python data science learning.
               </p>
 
               <div className="mt-6 space-y-2.5">
                 {[
+                  'MERN Stack (MongoDB, Express, React, Node.js)',
+                  'REST APIs, TypeScript & JWT Authentication',
                   'MS Excel Dashboards (Pivot Tables & Slicers)',
-                  'Power BI & DAX-Based KPI Reporting',
-                  'Interactive Dashboarding with Tableau',
+                  'Power BI, DAX & Tableau Visual Analytics',
                   'SQL Querying (MySQL & PostgreSQL)',
                   'Python, Pandas, NumPy & Scikit-learn (Training)',
                 ].map((item, idx) => (
@@ -126,10 +127,10 @@ export const About = ({ profile = personalInfo }) => {
               <span>Approach</span>
             </div>
             <h4 className="text-lg font-heading font-bold text-white">
-              Data Cleaning, KPIs &amp; Visual Storytelling
+              Clean Code, REST APIs &amp; Data Storytelling
             </h4>
             <p className="mt-2 text-slate-400 text-sm leading-relaxed">
-              Focused on accurate data preparation, clear KPI reporting, trend analysis, and hands-on exercises with real datasets across Excel, Power BI, SQL, and Python.
+              Combining responsive React UI development, clean REST API &amp; database architecture, and accurate data cleaning, KPI reporting, and visual analysis.
             </p>
           </GlassCard>
 
@@ -143,7 +144,7 @@ export const About = ({ profile = personalInfo }) => {
               Open to Work • Available for Immediate Joining
             </h4>
             <p className="mt-2 text-slate-400 text-sm leading-relaxed">
-              Based in {profile.location || 'Pune, India'} and actively looking for entry-level Data Analytics and Data Science opportunities to apply analytical and problem-solving skills.
+              Based in {profile.location || 'Pune, India'} and actively looking for entry-level opportunities across MERN Stack / Full Stack Development, Data Analytics, and Data Science.
             </p>
           </GlassCard>
         </div>

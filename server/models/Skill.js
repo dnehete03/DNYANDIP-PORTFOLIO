@@ -11,6 +11,7 @@ const skillSchema = new mongoose.Schema(
       type: String,
       required: [true, 'Category is required'],
       enum: [
+        'mern',
         'data-analysis',
         'ms-excel',
         'databases',
@@ -36,6 +37,7 @@ const skillSchema = new mongoose.Schema(
       default: 'Hands-On',
       enum: [
         'Hands-On',
+        'Applied',
         'Workshop',
         'Basic',
         'Learning',

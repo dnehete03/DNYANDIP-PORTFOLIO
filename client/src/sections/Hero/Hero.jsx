@@ -13,10 +13,10 @@ import HeroScene3D from '../../components/animations/HeroScene3D';
 import { personalInfo } from '../../data/portfolioData';
 
 const rotatingSubtitles = [
+  'MERN Stack Developer',
   'Aspiring Data Analyst',
   'Data Science with AI & ML Trainee',
-  'Power BI & Excel Dashboard Developer',
-  'SQL & Python Data Learner',
+  'React, Node.js, Power BI & SQL',
 ];
 
 export const Hero = ({ profile = personalInfo }) => {
@@ -69,9 +69,9 @@ export const Hero = ({ profile = personalInfo }) => {
                 Hi, I'm {profile.name}
               </p>
               <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-heading font-extrabold text-slate-50 tracking-tight leading-[1.08]">
-                Aspiring Data <br />
+                MERN Stack &amp; <br />
                 <span className="bg-gradient-to-r from-sky-300 to-teal-300 bg-clip-text text-transparent">
-                  Analyst &amp; Scientist
+                  Data Analytics
                 </span>
               </h1>
 
@@ -103,7 +103,7 @@ export const Hero = ({ profile = personalInfo }) => {
               className="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto lg:mx-0 font-sans leading-relaxed"
             >
               {profile.bio ||
-                'Aspiring Data Analyst and Data Scientist with an Integrated MCA (CGPA 8.94/10) and hands-on experience in SQL, Python, Power BI, Tableau, and MS Excel. Currently pursuing Data Science with AI and ML training at Yes Infotech, Pune.'}
+                'Integrated MCA graduate (CGPA 8.94/10) and aspiring MERN Stack Developer & Data Analyst with hands-on experience in MongoDB, Express.js, React.js, Node.js, SQL, Python, Power BI, Tableau, and MS Excel.'}
             </motion.p>
 
             {/* Floating Tech Chips */}
@@ -114,15 +114,15 @@ export const Hero = ({ profile = personalInfo }) => {
               className="flex flex-wrap items-center justify-center lg:justify-start gap-1.5 pt-1"
             >
               {[
-                'SQL',
+                'React.js',
+                'Node.js',
+                'Express.js',
+                'MongoDB',
+                'TypeScript',
+                'SQL & MySQL',
+                'Power BI & Excel',
                 'Python (Basic)',
-                'Power BI & DAX',
-                'Tableau',
-                'MS Excel',
-                'Pivot Tables & Slicers',
-                'MySQL & PostgreSQL',
-                'Pandas & NumPy',
-                'Scikit-learn (Basics)',
+                'Tailwind CSS',
               ].map((tech, idx) => (
                 <span
                   key={idx}
@@ -241,7 +241,7 @@ export const Hero = ({ profile = personalInfo }) => {
                   className="absolute -top-3.5 left-3 sm:-top-4 sm:left-4 z-30 px-3.5 py-1.5 rounded-full bg-[#101827]/95 border border-slate-700 backdrop-blur-md shadow-lg shadow-black/50 flex items-center gap-2 text-xs font-semibold text-sky-300"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-teal-400" />
-                  <span>Aspiring Data Analyst</span>
+                  <span>MERN &amp; Data Analyst</span>
                 </motion.div>
 
                 {/* Floating Bottom Status Badge */}

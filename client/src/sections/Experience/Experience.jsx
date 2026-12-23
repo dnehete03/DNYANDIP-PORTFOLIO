@@ -14,10 +14,10 @@ export const Experience = ({ experiences = [] }) => {
     <section id="experience" className="py-24 relative overflow-hidden">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionTitle
-          badge="Internship / Training"
+          badge="Training & Internships"
           title="Training &"
-          highlight="Learning Journey"
-          subtitle="Hands-on data science and AI/ML training, SQL query practice, visualization dashboards, and real-dataset exercises."
+          highlight="Internship Experience"
+          subtitle="Hands-on Data Science with AI & ML training alongside Generative AI and Frontend React.js internship experience."
         />
 
         <div className="relative border-l-2 border-slate-800 ml-4 md:ml-32 space-y-12">

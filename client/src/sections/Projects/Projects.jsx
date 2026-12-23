@@ -43,7 +43,7 @@ export const Projects = ({ projects = verifiedProjects }) => {
           badge="Featured Projects"
           title="Engineered Work &"
           highlight="Case Studies"
-          subtitle="Explore full-stack web applications and data analytics dashboard projects organized in separate categories."
+          subtitle="Explore full-stack MERN & web applications alongside Data Analytics & BI dashboard projects."
         />
 
         {/* Filter Controls Bar */}

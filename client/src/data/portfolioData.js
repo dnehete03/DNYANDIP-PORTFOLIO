@@ -1,24 +1,24 @@
 /**
  * Verified Portfolio Data for Dnyandip Subhash Nehete
- * Extracted directly from official verified Resume.
- * All details, dates, institutions, projects, and skills are 100% verified.
+ * Combined Data Analytics / Data Science & MERN Stack Developer profile
+ * verified strictly from official resumes.
  */
 
 export const personalInfo = {
   name: "Dnyandip Subhash Nehete",
   shortName: "Dnyandip Nehete",
   initials: "DN",
-  role: "Aspiring Data Analyst & Data Scientist",
+  role: "MERN Stack Developer & Aspiring Data Analyst",
   rotatingSubtitles: [
+    "MERN Stack Developer",
     "Aspiring Data Analyst",
     "Data Science with AI & ML Trainee",
-    "Power BI & Excel Dashboard Developer",
-    "SQL & Python Data Learner",
+    "React, Node.js, Power BI & SQL",
   ],
-  subRole: "Aspiring Data Analyst & Data Scientist • SQL, Python, Power BI, Tableau & MS Excel",
-  tagline: "Turning raw data into clear business insights with SQL, Python, Power BI, Tableau, and MS Excel.",
-  bio: "Aspiring Data Analyst and Data Scientist with an Integrated MCA (CGPA 8.94/10) and hands-on experience in SQL, Python, Power BI, Tableau, and MS Excel. Built interactive sales dashboards using Pivot Tables, DAX-based KPIs, and slicers to turn raw data into clear business insights. Currently pursuing Data Science with AI and ML training at Yes Infotech, Pune, seeking entry-level Data Analytics and Data Science opportunities.",
-  about: "I am Dnyandip Subhash Nehete, an Integrated MCA graduate (CGPA 8.94/10) from the Institute of Management and Research, Jalgaon, and an aspiring Data Analyst and Data Scientist based in Pune, India. I have hands-on experience with SQL, Python, Power BI, Tableau, and MS Excel, building interactive sales dashboards using Pivot Tables, DAX-based KPIs, Map Charts, and slicers to turn raw data into clear business insights.",
+  subRole: "MERN Stack Developer & Aspiring Data Analyst • MongoDB, Express, React, Node.js, SQL, Python, Power BI & Excel",
+  tagline: "Building full-stack MERN web applications and turning raw data into clear business insights with SQL, Python, Power BI, Tableau, and MS Excel.",
+  bio: "Integrated MCA graduate (CGPA 8.94/10) and aspiring MERN Stack Developer & Data Analyst with hands-on experience in MongoDB, Express.js, React.js, Node.js, SQL, Python, Power BI, Tableau, and MS Excel. Built full-stack web applications and interactive sales dashboards, and currently pursuing Data Science with AI and ML training at Yes Infotech, Pune.",
+  about: "I am Dnyandip Subhash Nehete, an Integrated MCA graduate (CGPA 8.94/10) from the Institute of Management and Research, Jalgaon, based in Pune, India. I combine full-stack MERN Stack development skills (MongoDB, Express.js, React.js, Node.js, REST APIs, and responsive UI engineering) with practical Data Analytics and Data Science experience across SQL, Python, Power BI, Tableau, and MS Excel.",
   location: "Pune, Maharashtra, India",
   address: "D1 403, Kul Ecoloch, Mahalunge, Pune, MH, India 411045",
   email: "dnyandip40@gmail.com",
@@ -37,38 +37,52 @@ export const personalInfo = {
   },
   highlights: [
     { label: "IMCA Graduate", value: "8.94 / 10 CGPA" },
-    { label: "BI & Excel", value: "Power BI & Tableau" },
-    { label: "Databases", value: "SQL, MySQL, PostgreSQL" },
+    { label: "MERN Stack", value: "MongoDB, Express, React, Node" },
+    { label: "BI & Excel", value: "Power BI, Tableau & Excel" },
     { label: "Yes Infotech", value: "AI & ML Trainee" },
   ]
 };
 
 export const verifiedSkills = [
-  // 1. Data Analysis and Visualization
+  // Featured initial row (showcases both MERN Stack & Data Analytics)
+  { id: 'ms1', name: 'React.js', category: 'mern', level: 'Hands-On', icon: 'Atom', featured: true },
+  { id: 'ms2', name: 'Node.js', category: 'mern', level: 'Hands-On', icon: 'Server', featured: true },
+  { id: 'db4', name: 'MongoDB', category: 'databases', level: 'Hands-On', icon: 'Database', featured: true },
+  { id: 'da6', name: 'Power BI', category: 'data-analysis', level: 'Hands-On', icon: 'BarChart3', featured: true },
+  { id: 'db1', name: 'SQL', category: 'databases', level: 'Hands-On', icon: 'Database', featured: true },
   { id: 'da1', name: 'Data Cleaning', category: 'data-analysis', level: 'Hands-On', icon: 'Filter', featured: true },
+
+  // 1. MERN Stack Development (Frontend & Backend)
+  { id: 'ms3', name: 'Express.js', category: 'mern', level: 'Hands-On', icon: 'Cpu', featured: true },
+  { id: 'ms4', name: 'JavaScript (ES6+)', category: 'mern', level: 'Hands-On', icon: 'Code', featured: true },
+  { id: 'ms5', name: 'TypeScript', category: 'mern', level: 'Applied', icon: 'FileCode', featured: true },
+  { id: 'ms6', name: 'HTML5 & CSS3', category: 'mern', level: 'Hands-On', icon: 'Layout', featured: true },
+  { id: 'ms7', name: 'Tailwind CSS', category: 'mern', level: 'Hands-On', icon: 'Palette', featured: true },
+  { id: 'ms8', name: 'REST APIs', category: 'mern', level: 'Hands-On', icon: 'Network', featured: true },
+  { id: 'ms9', name: 'JWT Authentication', category: 'mern', level: 'Applied', icon: 'ShieldCheck', featured: true },
+
+  // 2. Data Analysis and Visualization (Existing preserved)
   { id: 'da2', name: 'Data Preparation', category: 'data-analysis', level: 'Hands-On', icon: 'Layers', featured: true },
   { id: 'da3', name: 'KPI Reporting', category: 'data-analysis', level: 'Hands-On', icon: 'TrendingUp', featured: true },
   { id: 'da4', name: 'Trend Analysis', category: 'data-analysis', level: 'Hands-On', icon: 'Activity', featured: true },
   { id: 'da5', name: 'Dashboard Design', category: 'data-analysis', level: 'Hands-On', icon: 'Layout', featured: true },
-  { id: 'da6', name: 'Power BI', category: 'data-analysis', level: 'Hands-On', icon: 'BarChart3', featured: true },
   { id: 'da7', name: 'Tableau', category: 'data-analysis', level: 'Workshop', icon: 'PieChart', featured: true },
 
-  // 2. MS Excel
+  // 3. MS Excel (Existing preserved)
   { id: 'ex1', name: 'Pivot Tables', category: 'ms-excel', level: 'Hands-On', icon: 'Table', featured: true },
   { id: 'ex2', name: 'Pivot Charts', category: 'ms-excel', level: 'Hands-On', icon: 'BarChart2', featured: true },
   { id: 'ex3', name: 'Slicers', category: 'ms-excel', level: 'Hands-On', icon: 'SlidersHorizontal', featured: true },
   { id: 'ex4', name: 'Map Charts', category: 'ms-excel', level: 'Hands-On', icon: 'MapPin', featured: true },
   { id: 'ex5', name: 'Dashboards', category: 'ms-excel', level: 'Hands-On', icon: 'Layout', featured: true },
 
-  // 3. Databases and Querying
-  { id: 'db1', name: 'SQL', category: 'databases', level: 'Hands-On', icon: 'Database', featured: true },
+  // 4. Databases and Querying (SQL, MySQL, PostgreSQL, MongoDB)
   { id: 'db2', name: 'MySQL', category: 'databases', level: 'Hands-On', icon: 'Database', featured: true },
   { id: 'db3', name: 'PostgreSQL', category: 'databases', level: 'Hands-On', icon: 'Database', featured: true },
 
-  // 4. Programming
+  // 5. Programming
   { id: 'pr1', name: 'Python (Basic)', category: 'programming', level: 'Basic', icon: 'Terminal', featured: true },
 
-  // 5. Data Science and AI (including libraries from current training)
+  // 6. Data Science and AI (Existing preserved)
   { id: 'ai1', name: 'Machine Learning (Basics)', category: 'data-science-ai', level: 'Learning', icon: 'Brain', featured: true },
   { id: 'ai2', name: 'Generative AI', category: 'data-science-ai', level: 'Learning', icon: 'Sparkles', featured: true },
   { id: 'ai3', name: 'Pandas', category: 'data-science-ai', level: 'In Training', icon: 'Table', featured: true },
@@ -76,15 +90,18 @@ export const verifiedSkills = [
   { id: 'ai5', name: 'Matplotlib', category: 'data-science-ai', level: 'In Training', icon: 'LineChart', featured: true },
   { id: 'ai6', name: 'Scikit-learn', category: 'data-science-ai', level: 'In Training', icon: 'Bot', featured: true },
 
-  // 6. Tools
+  // 7. Tools (Existing preserved + Postman & npm)
   { id: 'tl1', name: 'Git', category: 'tools', level: 'Tooling', icon: 'GitBranch', featured: true },
   { id: 'tl2', name: 'GitHub', category: 'tools', level: 'Tooling', icon: 'Github', featured: true },
   { id: 'tl3', name: 'Jupyter Notebook', category: 'tools', level: 'Tooling', icon: 'BookOpen', featured: true },
   { id: 'tl4', name: 'VS Code', category: 'tools', level: 'Tooling', icon: 'Code2', featured: true },
+  { id: 'tl5', name: 'Postman', category: 'tools', level: 'Tooling', icon: 'Send', featured: true },
+  { id: 'tl6', name: 'npm', category: 'tools', level: 'Tooling', icon: 'Package', featured: true },
 ];
 
 export const skillCategories = [
   { id: 'all', label: 'All Skills' },
+  { id: 'mern', label: 'MERN Stack' },
   { id: 'data-analysis', label: 'Data Analysis & Visualization' },
   { id: 'ms-excel', label: 'MS Excel' },
   { id: 'databases', label: 'Databases & Querying' },
@@ -96,10 +113,10 @@ export const skillCategories = [
 export const projectCategories = [
   { id: 'all', label: 'All Projects' },
   { id: 'data-analytics', label: 'Data Analytics & Dashboards' },
-  { id: 'web-dev', label: 'Web Development Projects' },
+  { id: 'web-dev', label: 'MERN & Web Development' },
 ];
 
-// Verified Projects from Dnyandip's Resume & Portfolio Assets
+// Verified Projects from Dnyandip's Resumes & Portfolio Assets
 export const verifiedProjects = [
   {
     id: 'proj-swiggy-sales-excel-dashboard',
@@ -250,6 +267,87 @@ export const verifiedProjects = [
     order: 2,
   },
   {
+    id: 'proj-codecraft-marketplace',
+    slug: 'codecraft-projects-academic-marketplace',
+    title: 'CodeCraft Projects – Academic Project Marketplace',
+    subtitle: 'Full-Stack MERN Marketplace with JWT Auth, Role-Based Access & AI Recommendations',
+    category: 'web-dev',
+    projectType: 'MERN Stack / Full Stack',
+    description: 'Full-stack academic project marketplace built with MongoDB, Express.js, React.js, Node.js, and TypeScript featuring Student/Admin JWT auth, purchases, wishlist, orders, ZIP downloads, and AI-based recommendations.',
+    longDescription: 'Developed a full-stack academic project marketplace using MongoDB, Express.js, React.js, Node.js, and TypeScript. Implemented Student and Admin authentication using JWT, role-based access control, and project management workflows. Integrated project purchases, wishlist, order tracking, ZIP downloads, AI-based recommendations, and REST APIs deployed across Vercel, Render, and MongoDB Atlas.',
+    businessObjective: 'Provide a centralized, role-gated academic project marketplace where students can discover, wishlist, purchase, and download verified project ZIP archives with AI-guided recommendations while administrators manage listings and orders.',
+    techStack: ['MongoDB', 'Express.js', 'React.js', 'Node.js', 'TypeScript', 'JWT', 'REST API'],
+    frontendTech: ['React.js', 'TypeScript', 'Responsive Marketplace UI'],
+    backendTech: ['Node.js', 'Express.js', 'REST APIs', 'JWT Authentication & RBAC'],
+    databaseTech: ['MongoDB', 'MongoDB Atlas'],
+    securityFeatures: [
+      'Student and Admin JWT-based authentication',
+      'Role-based access control for Student vs Admin operations'
+    ],
+    keyFeatures: [
+      'Full-stack academic project marketplace engineered with the MERN stack and TypeScript',
+      'Student/Admin JWT authentication, role-based access control, and project management',
+      'Integrated project purchases, wishlist management, order tracking, and ZIP downloads',
+      'AI-based project recommendations to help students discover relevant work',
+      'REST APIs built with Express.js & Node.js and deployed on Vercel, Render, and MongoDB Atlas'
+    ],
+    metrics: [
+      { label: 'Architecture', value: 'MERN + TS' },
+      { label: 'Auth & Security', value: 'JWT RBAC' },
+      { label: 'Deployment', value: 'Vercel & Render' },
+      { label: 'Database', value: 'MongoDB Atlas' }
+    ],
+    skillsDemonstrated: [
+      'Full-stack MERN development (MongoDB, Express.js, React.js, Node.js)',
+      'TypeScript integration in web applications',
+      'JWT authentication and role-based access control',
+      'REST API design and cloud deployment (Vercel, Render, MongoDB Atlas)'
+    ],
+    githubUrl: 'https://github.com/dnehete03/CodeCraftProjects.git',
+    liveUrl: '',
+    image: '/images/codecraft-marketplace.jpg',
+    featured: true,
+    order: 3,
+  },
+  {
+    id: 'proj-3pl-control-tower',
+    slug: '3pl-supply-chain-control-tower',
+    title: '3PL Supply Chain Control Tower',
+    subtitle: 'Frontend Developer • React.js, TypeScript, FastAPI, PostgreSQL & RAG Chatbot',
+    category: 'web-dev',
+    projectType: 'Frontend / Full Stack & AI Integration',
+    description: 'Responsive supply chain control tower dashboards built with React.js and TypeScript, integrating REST APIs (FastAPI & PostgreSQL) for real-time order fulfillment, revenue recovery, 9+ user roles, and an AI RAG chatbot.',
+    longDescription: 'Developed responsive dashboards and interactive UI components for a 3PL Supply Chain Control Tower using React.js and TypeScript. Integrated backend REST APIs built with FastAPI and PostgreSQL to display real-time order fulfillment and revenue recovery data, implemented role-based UI access for 9+ specialized user roles, and integrated an AI-powered RAG chatbot interface (LLM & ChromaDB) for operational queries.',
+    businessObjective: 'Provide real-time operational visibility into 3PL order fulfillment and revenue recovery metrics across 9+ specialized user roles with an interactive RAG chatbot for operational queries.',
+    techStack: ['React.js', 'TypeScript', 'FastAPI', 'PostgreSQL', 'LLM', 'ChromaDB', 'REST APIs'],
+    frontendTech: ['React.js', 'TypeScript', 'Responsive Dashboard Components'],
+    backendTech: ['FastAPI', 'REST APIs'],
+    databaseTech: ['PostgreSQL', 'ChromaDB (Vector Store)'],
+    keyFeatures: [
+      'Developed responsive dashboards and interactive UI components using React.js and TypeScript',
+      'Integrated REST APIs to display real-time order fulfillment and revenue recovery data',
+      'Implemented role-based UI access supporting 9+ specialized user roles',
+      'Integrated an AI-powered RAG chatbot interface (LLM & ChromaDB) for operational queries'
+    ],
+    metrics: [
+      { label: 'Frontend', value: 'React + TS' },
+      { label: 'Role Access', value: '9+ User Roles' },
+      { label: 'Backend / DB', value: 'FastAPI + Postgres' },
+      { label: 'AI Feature', value: 'RAG Chatbot' }
+    ],
+    skillsDemonstrated: [
+      'Frontend dashboard engineering with React.js and TypeScript',
+      'REST API integration for real-time operational metrics',
+      'Multi-role UI access control design (9+ roles)',
+      'Integrating AI-powered RAG chatbot interfaces'
+    ],
+    githubUrl: 'https://github.com/dnehete03/dnehete03-3PL-Supply-Chain-Control-Towe.git',
+    liveUrl: '',
+    image: '/images/3pl-control-tower.jpg',
+    featured: true,
+    order: 4,
+  },
+  {
     id: 'proj-ecommerce-bookstore',
     slug: 'ecommerce-bookstore-website',
     title: 'E-Commerce Bookstore Platform',
@@ -304,11 +402,11 @@ export const verifiedProjects = [
     liveUrl: '',
     image: '/images/bookstore-ecommerce.jpg',
     featured: true,
-    order: 3,
+    order: 5,
   }
 ];
 
-// Verified Internship / Training from Resume
+// Verified Training & Internship from Resumes
 export const verifiedExperience = [
   {
     organization: "Yes Infotech, Pune",
@@ -318,16 +416,32 @@ export const verifiedExperience = [
     startDate: "2026",
     endDate: "Present (6 months)",
     current: false,
-    description: "6-month Data Science with AI and ML training program focused on Python data analysis, SQL querying, visualization dashboards, and machine learning fundamentals.",
+    description: "Data Science with AI and ML training program focused on Python data analysis, SQL querying, visualization dashboards, and machine learning fundamentals.",
     responsibilities: [
-      "Learning data analysis and data cleaning with Python.",
-      "Learning libraries such as Pandas, NumPy and Matplotlib.",
+      "Learning data analysis and data cleaning with Python (Pandas, NumPy, Matplotlib).",
       "Practising SQL queries and building dashboards for data visualization.",
       "Studying machine learning basics, including regression, classification and model evaluation using Scikit-learn.",
       "Working on hands-on projects and exercises based on real datasets."
     ],
     technologies: ["Python (Basic)", "Pandas", "NumPy", "Matplotlib", "SQL", "Dashboards", "Scikit-learn", "Machine Learning (Basics)"],
     order: 1,
+  },
+  {
+    organization: "DigitalSpring, Pune",
+    position: "Gen AI & Frontend Intern",
+    location: "Pune, Maharashtra, India",
+    type: "Internship",
+    startDate: "Jan 2026",
+    endDate: "Jun 2026",
+    current: false,
+    description: "Frontend and Generative AI development internship building responsive React.js web applications integrated with backend APIs.",
+    responsibilities: [
+      "Worked on Generative AI based applications using React and Vite.",
+      "Developed responsive and user-friendly web applications using React.js, JavaScript, HTML, & CSS.",
+      "Integrated frontend with backend APIs and optimized application performance."
+    ],
+    technologies: ["React.js", "Vite", "JavaScript (ES6+)", "HTML5", "CSS3", "REST APIs", "Generative AI"],
+    order: 2,
   }
 ];
 
@@ -342,7 +456,7 @@ export const verifiedEducation = [
     endDate: "2026",
     current: false,
     grade: "CGPA: 8.94/10",
-    description: "Integrated Master of Computer Application graduate with strong academic foundation in databases, programming, and analytical problem-solving.",
+    description: "Integrated Master of Computer Application graduate with strong academic foundation in databases, web engineering, programming, and analytical problem-solving.",
     order: 1,
   },
   {

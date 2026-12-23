@@ -83,7 +83,10 @@ export const Home = () => {
           const hasSwiggy = projectsData.value.some(
             (p) => p.slug === 'swiggy-sales-analysis-excel-dashboard'
           );
-          if (hasSwiggy) {
+          const hasCodeCraft = projectsData.value.some(
+            (p) => p.slug === 'codecraft-projects-academic-marketplace'
+          );
+          if (hasSwiggy && hasCodeCraft) {
             const enriched = projectsData.value.map((dbProj) => {
               const staticMatch = verifiedProjects.find((vp) => vp.slug === dbProj.slug);
               if (!staticMatch) return dbProj;
@@ -98,16 +101,18 @@ export const Home = () => {
           }
         }
         if (skillsData.status === 'fulfilled' && Array.isArray(skillsData.value) && skillsData.value.length > 0) {
-          const hasResumeCategories = skillsData.value.some((s) => s.category === 'data-analysis');
-          if (hasResumeCategories) {
+          const hasCombinedSkills =
+            skillsData.value.some((s) => s.category === 'data-analysis') &&
+            skillsData.value.some((s) => s.category === 'mern');
+          if (hasCombinedSkills) {
             setSkills(skillsData.value);
           }
         }
         if (expData.status === 'fulfilled' && Array.isArray(expData.value) && expData.value.length > 0) {
-          const hasYesInfotech = expData.value.some((e) =>
-            e.organization?.toLowerCase().includes('yes infotech')
-          );
-          if (hasYesInfotech) {
+          const hasCombinedExp =
+            expData.value.some((e) => e.organization?.toLowerCase().includes('yes infotech')) &&
+            expData.value.some((e) => e.organization?.toLowerCase().includes('digitalspring'));
+          if (hasCombinedExp) {
             setExperience(expData.value);
           }
         }
