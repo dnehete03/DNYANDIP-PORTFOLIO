@@ -6,7 +6,9 @@ export const ACCENTS = {
   cobalt: {
     name: 'Analytical Cobalt',
     primary: '#0EA5E9',
+    primaryLight: '#38BDF8',
     secondary: '#14B8A6',
+    secondaryLight: '#2DD4BF',
     glow: 'rgba(14, 165, 233, 0.25)',
     border: 'rgba(56, 189, 248, 0.28)',
     badgeClass: 'text-sky-400 border-sky-500/30 bg-sky-500/10',
@@ -15,7 +17,9 @@ export const ACCENTS = {
   teal: {
     name: 'Emerald Teal',
     primary: '#14B8A6',
-    secondary: '#0EA5E9',
+    primaryLight: '#2DD4BF',
+    secondary: '#10B981',
+    secondaryLight: '#34D399',
     glow: 'rgba(20, 184, 166, 0.25)',
     border: 'rgba(45, 212, 191, 0.28)',
     badgeClass: 'text-teal-400 border-teal-500/30 bg-teal-500/10',
@@ -24,7 +28,9 @@ export const ACCENTS = {
   slate: {
     name: 'Executive Indigo',
     primary: '#6366F1',
-    secondary: '#38BDF8',
+    primaryLight: '#818CF8',
+    secondary: '#0EA5E9',
+    secondaryLight: '#38BDF8',
     glow: 'rgba(99, 102, 241, 0.25)',
     border: 'rgba(129, 140, 248, 0.28)',
     badgeClass: 'text-indigo-400 border-indigo-500/30 bg-indigo-500/10',
@@ -35,11 +41,17 @@ export const ACCENTS = {
 export const ThemeProvider = ({ children }) => {
   const [accent, setAccent] = useState(() => {
     const stored = localStorage.getItem('dn_portfolio_accent');
-    return stored && ACCENTS[stored] ? stored : 'cobalt';
+    const resolved = stored && ACCENTS[stored] ? stored : 'cobalt';
+    if (typeof document !== 'undefined') {
+      document.documentElement.setAttribute('data-accent', resolved);
+    }
+    return resolved;
   });
 
   useEffect(() => {
-    localStorage.setItem('dn_portfolio_accent', accent);
+    const resolved = ACCENTS[accent] ? accent : 'cobalt';
+    localStorage.setItem('dn_portfolio_accent', resolved);
+    document.documentElement.setAttribute('data-accent', resolved);
   }, [accent]);
 
   return (

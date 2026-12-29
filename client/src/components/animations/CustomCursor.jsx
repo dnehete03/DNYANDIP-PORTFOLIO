@@ -1,7 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { motion, useSpring } from 'framer-motion';
 
+import { useTheme } from '../../context/ThemeContext';
+
 export const CustomCursor = () => {
+  const { currentAccent } = useTheme();
   const [isPointer, setIsPointer] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
@@ -65,8 +68,8 @@ export const CustomCursor = () => {
           translateY: '-50%',
           width: isHovered ? 42 : 24,
           height: isHovered ? 42 : 24,
-          backgroundColor: isHovered ? 'rgba(56, 189, 248, 0.1)' : 'transparent',
-          boxShadow: isHovered ? '0 0 12px rgba(56, 189, 248, 0.2)' : 'none',
+          backgroundColor: isHovered ? 'rgb(var(--accent-400) / 0.1)' : 'transparent',
+          boxShadow: isHovered ? `0 0 12px ${currentAccent.glow}` : 'none',
         }}
       />
       {/* Center Analytical Dot */}

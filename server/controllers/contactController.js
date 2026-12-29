@@ -152,12 +152,15 @@ export const submitContactMessage = async (req, res, next) => {
       message: message.trim(),
     };
 
-    const notificationResult = await sendContactNotification(cleanPayload);
+    const notificationResult = await sendContactNotification({
+      ...cleanPayload,
+      contactId: savedId,
+    });
 
-    // Trigger optional confirmation email asynchronously only after notification attempt finishes
+    // Trigger optional confirmation email asynchronously only after notification succeeds
     if (notificationResult?.success) {
       sendSenderConfirmation(cleanPayload).catch((err) => {
-        console.error('⚠️ [SMTP Confirmation Error]:', err.message);
+        console.error('⚠️ [Gmail API Confirmation Error]:', err.message);
       });
     }
 

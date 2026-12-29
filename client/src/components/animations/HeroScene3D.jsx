@@ -1,9 +1,10 @@
 import React, { useRef, useState, useEffect, Suspense } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { useTheme } from '../../context/ThemeContext';
 
 // Centered rotating holographic aura with orbital wireframe rings and central geometry
-function CenteredHoloAura() {
+function CenteredHoloAura({ accent }) {
   const outerRingRef = useRef();
   const innerRingRef = useRef();
   const wireframeCageRef = useRef();
@@ -35,7 +36,7 @@ function CenteredHoloAura() {
       <mesh ref={outerRingRef} position={[0, 0, 0]}>
         <torusGeometry args={[2.55, 0.014, 16, 120]} />
         <meshBasicMaterial
-          color="#38BDF8"
+          color={accent.primaryLight}
           transparent
           opacity={0.28}
         />
@@ -45,7 +46,7 @@ function CenteredHoloAura() {
       <mesh ref={innerRingRef} position={[0, 0, 0]} rotation={[Math.PI / 4, 0, 0]}>
         <torusGeometry args={[2.75, 0.012, 16, 120]} />
         <meshBasicMaterial
-          color="#2DD4BF"
+          color={accent.secondaryLight}
           transparent
           opacity={0.26}
         />
@@ -66,7 +67,7 @@ function CenteredHoloAura() {
       <mesh ref={octahedronRef} position={[0, 0, -0.4]}>
         <octahedronGeometry args={[1.6, 0]} />
         <meshBasicMaterial
-          color="#0EA5E9"
+          color={accent.primary}
           wireframe
           transparent
           opacity={0.14}
@@ -77,7 +78,7 @@ function CenteredHoloAura() {
 }
 
 // Particle constellation symmetrically distributed around origin
-function FloatingParticles({ count = 65 }) {
+function FloatingParticles({ count = 65, color = '#7DD3FC' }) {
   const points = useRef();
 
   const particlesPosition = React.useMemo(() => {
@@ -114,7 +115,7 @@ function FloatingParticles({ count = 65 }) {
       </bufferGeometry>
       <pointsMaterial
         size={0.055}
-        color="#7DD3FC"
+        color={color}
         sizeAttenuation
         transparent
         opacity={0.5}
@@ -153,6 +154,8 @@ export const HeroScene3D = () => {
     }
   }, []);
 
+  const { currentAccent } = useTheme();
+
   if (!hasWebGL) {
     return <FallbackVisual />;
   }
@@ -166,10 +169,10 @@ export const HeroScene3D = () => {
           className="w-full h-full"
         >
           <ambientLight intensity={0.85} />
-          <directionalLight position={[4, 4, 4]} intensity={1.1} color="#38BDF8" />
-          <pointLight position={[-4, -3, 3]} intensity={1.2} color="#14B8A6" />
-          <CenteredHoloAura />
-          <FloatingParticles count={65} />
+          <directionalLight position={[4, 4, 4]} intensity={1.1} color={currentAccent.primaryLight} />
+          <pointLight position={[-4, -3, 3]} intensity={1.2} color={currentAccent.secondary} />
+          <CenteredHoloAura accent={currentAccent} />
+          <FloatingParticles count={65} color={currentAccent.primaryLight} />
         </Canvas>
       </Suspense>
     </div>

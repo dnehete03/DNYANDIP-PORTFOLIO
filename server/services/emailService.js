@@ -1,14 +1,30 @@
-import nodemailer from 'nodemailer';
+import { google } from 'googleapis';
 import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-if (!process.env.EMAIL_USER) {
+if (!process.env.GOOGLE_CLIENT_ID && !process.env.GMAIL_SENDER_EMAIL) {
   dotenv.config({ path: path.resolve(__dirname, '../.env') });
 }
 
+const GMAIL_SEND_SCOPE = 'https://www.googleapis.com/auth/gmail.send';
+const OAUTH_REDIRECT_URI = 'https://developers.google.com/oauthplayground';
+const DEFAULT_SENDER_EMAIL = 'dnyandip40@gmail.com';
+
 const stripQuotes = (val = '') => String(val).trim().replace(/^['"]|['"]$/g, '').trim();
+
+const sanitizeHeaderValue = (val = '') =>
+  String(val).replace(/[\r\n]+/g, ' ').trim();
+
+const encodeSubjectUtf8 = (subject = '') => {
+  const clean = sanitizeHeaderValue(subject);
+  // Use RFC 2047 UTF-8 Base64 encoding when non-ASCII characters are present
+  if (/[^\x20-\x7E]/.test(clean)) {
+    return `=?UTF-8?B?${Buffer.from(clean, 'utf8').toString('base64')}?=`;
+  }
+  return clean;
+};
 
 const escapeHtml = (str = '') =>
   String(str)
@@ -18,564 +34,436 @@ const escapeHtml = (str = '') =>
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 
-const getSmtpCredentials = () => {
-  const user = stripQuotes(process.env.EMAIL_USER || '');
-  const pass = stripQuotes(process.env.EMAIL_PASS || '').replace(/\s+/g, '');
-  return { user, pass };
+const getGmailApiConfig = () => {
+  const clientId = stripQuotes(process.env.GOOGLE_CLIENT_ID || '');
+  const clientSecret = stripQuotes(process.env.GOOGLE_CLIENT_SECRET || '');
+  const refreshToken = stripQuotes(process.env.GOOGLE_REFRESH_TOKEN || '');
+  const senderEmail = stripQuotes(process.env.GMAIL_SENDER_EMAIL || DEFAULT_SENDER_EMAIL) || DEFAULT_SENDER_EMAIL;
+  const receiverEmail = stripQuotes(process.env.NOTIFICATION_RECEIVER || senderEmail || DEFAULT_SENDER_EMAIL) || DEFAULT_SENDER_EMAIL;
+
+  return {
+    clientId,
+    clientSecret,
+    refreshToken,
+    senderEmail,
+    receiverEmail,
+  };
 };
 
-const getHttpEmailConfig = () => ({
-  resendApiKey: stripQuotes(process.env.RESEND_API_KEY || ''),
-  brevoApiKey: stripQuotes(process.env.BREVO_API_KEY || ''),
-  googleScriptUrl: stripQuotes(process.env.GOOGLE_SCRIPT_EMAIL_URL || ''),
-});
+// Track dispatched notification IDs to guarantee retries never send duplicate notifications
+const dispatchedNotificationIds = new Map();
+const inFlightNotificationIds = new Set();
+const DEDUPE_TTL_MS = 15 * 60 * 1000;
 
-let lastSmtpStatus = {
+const pruneDispatchedCache = () => {
+  const cutoff = Date.now() - DEDUPE_TTL_MS;
+  for (const [key, ts] of dispatchedNotificationIds.entries()) {
+    if (ts < cutoff) {
+      dispatchedNotificationIds.delete(key);
+    }
+  }
+};
+
+let lastEmailStatus = {
   checkedAt: null,
-  provider: null,
+  provider: 'gmail-api-https',
+  transport: 'HTTPS (port 443)',
+  endpoint: 'https://gmail.googleapis.com/gmail/v1/users/me/messages/send',
+  scope: GMAIL_SEND_SCOPE,
   configured: false,
   authenticated: false,
-  port: null,
-  code: null,
-  responseCode: null,
+  errorCode: null,
 };
 
 export const isEmailConfigured = () => {
-  const { resendApiKey, brevoApiKey, googleScriptUrl } = getHttpEmailConfig();
-  if (resendApiKey || brevoApiKey || googleScriptUrl) return true;
-  const { user, pass } = getSmtpCredentials();
-  return Boolean(user && pass);
+  const { clientId, clientSecret, refreshToken, senderEmail } = getGmailApiConfig();
+  return Boolean(clientId && clientSecret && refreshToken && senderEmail);
 };
 
-export const getLastSmtpStatus = () => ({
-  ...lastSmtpStatus,
+export const getEmailStatus = () => ({
+  ...lastEmailStatus,
   configured: isEmailConfigured(),
 });
 
-const resolveFromAddress = (user, label = 'Portfolio Inquiries') => {
-  const configuredFrom = stripQuotes(process.env.EMAIL_FROM || '');
-  if (configuredFrom && user && configuredFrom.toLowerCase().includes(user.toLowerCase())) {
-    return configuredFrom;
+const getMissingEnvVars = () => {
+  const { clientId, clientSecret, refreshToken, senderEmail, receiverEmail } = getGmailApiConfig();
+  const missing = [];
+  if (!clientId) missing.push('GOOGLE_CLIENT_ID');
+  if (!clientSecret) missing.push('GOOGLE_CLIENT_SECRET');
+  if (!refreshToken) missing.push('GOOGLE_REFRESH_TOKEN');
+  if (!senderEmail) missing.push('GMAIL_SENDER_EMAIL');
+  if (!receiverEmail) missing.push('NOTIFICATION_RECEIVER');
+  return missing;
+};
+
+const createOAuthClient = () => {
+  const { clientId, clientSecret, refreshToken } = getGmailApiConfig();
+  if (!clientId || !clientSecret || !refreshToken) {
+    return null;
   }
-  return `"${label}" <${user}>`;
+
+  const oauth2Client = new google.auth.OAuth2(clientId, clientSecret, OAUTH_REDIRECT_URI);
+  oauth2Client.setCredentials({ refresh_token: refreshToken });
+  return oauth2Client;
 };
 
-const createSmtpTransporter = ({ port = 587, secure = false } = {}) => {
-  const { user, pass } = getSmtpCredentials();
-  if (!user || !pass) return null;
+const extractSafeGoogleError = (error) => {
+  const status = error?.code || error?.status || error?.response?.status || null;
+  const apiError = error?.response?.data?.error;
+  const apiDescription =
+    error?.response?.data?.error_description ||
+    (typeof apiError === 'object' ? apiError?.message : null) ||
+    error?.errors?.[0]?.message ||
+    error?.message ||
+    'Gmail API request failed';
 
-  return nodemailer.createTransport({
-    host: 'smtp.gmail.com',
-    port,
-    secure, // false = STARTTLS (587), true = implicit TLS (465)
-    family: 4, // Force IPv4 so cloud containers do not hit IPv6 ENETUNREACH
-    auth: {
-      user,
-      pass,
-    },
-    connectionTimeout: 10000,
-    greetingTimeout: 10000,
-    socketTimeout: 15000,
-    tls: {
-      rejectUnauthorized: true,
-    },
-  });
-};
+  const errorCode =
+    (typeof apiError === 'string' ? apiError : apiError?.status || error?.errors?.[0]?.reason) ||
+    (status ? `HTTP_${status}` : 'GMAIL_API_ERROR');
 
-export const getTransporter = () => createSmtpTransporter({ port: 587, secure: false });
-
-const SMTP_TRANSIENT_CODES = new Set([
-  'ETIMEDOUT',
-  'ESOCKET',
-  'ECONNRESET',
-  'ECONNREFUSED',
-  'EHOSTUNREACH',
-  'ENETUNREACH',
-  'EAI_AGAIN',
-  'EPIPE',
-]);
-
-const isTransientSmtpError = (error) => {
-  if (!error) return false;
-  if (error.code && SMTP_TRANSIENT_CODES.has(error.code)) return true;
-  const msg = (error.message || '').toLowerCase();
-  return (
-    msg.includes('timeout') ||
-    msg.includes('greeting never received') ||
-    msg.includes('connection closed')
-  );
+  return {
+    status: typeof status === 'number' ? status : null,
+    errorCode: String(errorCode),
+    message: String(apiDescription),
+  };
 };
 
 /**
- * Send email over HTTPS (port 443) when an HTTP email API is configured.
- * Bypasses cloud PaaS (e.g. Render Free Tier) outbound TCP SMTP port blocks (25/465/587).
+ * Builds an RFC 2822 multipart/alternative MIME message and encodes it as base64url for Gmail API.
  */
-const sendViaHttpsProvider = async ({ to, replyTo, subject, html, text }, contextLabel) => {
-  const { resendApiKey, brevoApiKey, googleScriptUrl } = getHttpEmailConfig();
-  const { user } = getSmtpCredentials();
-  const senderEmail = user || 'dnyandip40@gmail.com';
-
-  // 1. Brevo Transactional Email API (free 300/day over HTTPS 443)
-  if (brevoApiKey) {
-    try {
-      console.log(`📤 [HTTPS Email - ${contextLabel}] Dispatching via Brevo API (port 443)...`);
-      const resp = await fetch('https://api.brevo.com/v3/smtp/email', {
-        method: 'POST',
-        headers: {
-          accept: 'application/json',
-          'content-type': 'application/json',
-          'api-key': brevoApiKey,
-        },
-        body: JSON.stringify({
-          sender: { name: 'Dnyandip Portfolio', email: stripQuotes(process.env.BREVO_SENDER_EMAIL || senderEmail) },
-          to: [{ email: to }],
-          ...(replyTo ? { replyTo: { email: replyTo } } : {}),
-          subject,
-          htmlContent: html,
-        }),
-        signal: AbortSignal.timeout(15000),
-      });
-
-      const body = await resp.json().catch(() => ({}));
-      if (!resp.ok) {
-        console.error(`❌ [HTTPS Email FAILED - Brevo] HTTP ${resp.status}: ${body?.message || resp.statusText}`);
-        return { success: false, provider: 'brevo', code: `HTTP_${resp.status}`, error: body?.message || resp.statusText };
-      }
-
-      lastSmtpStatus = {
-        checkedAt: new Date().toISOString(),
-        provider: 'brevo-https',
-        configured: true,
-        authenticated: true,
-        port: 443,
-        code: null,
-        responseCode: resp.status,
-      };
-      console.log(`✅ [HTTPS Email Delivered - Brevo] Accepted for ${to} (messageId: ${body?.messageId || 'ok'})`);
-      return { success: true, provider: 'brevo', messageId: body?.messageId || null, accepted: [to] };
-    } catch (error) {
-      console.error(`❌ [HTTPS Email FAILED - Brevo] ${error.message}`);
-      return { success: false, provider: 'brevo', code: error.code || 'HTTPS_ERROR', error: error.message };
-    }
-  }
-
-  // 2. Resend Email API (free 3,000/month over HTTPS 443)
-  if (resendApiKey) {
-    try {
-      console.log(`📤 [HTTPS Email - ${contextLabel}] Dispatching via Resend API (port 443)...`);
-      const fromAddress = stripQuotes(process.env.RESEND_FROM || '') || 'Dnyandip Portfolio <onboarding@resend.dev>';
-      const resp = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: {
-          'content-type': 'application/json',
-          authorization: `Bearer ${resendApiKey}`,
-        },
-        body: JSON.stringify({
-          from: fromAddress,
-          to: [to],
-          ...(replyTo ? { reply_to: replyTo } : {}),
-          subject,
-          html,
-        }),
-        signal: AbortSignal.timeout(15000),
-      });
-
-      const body = await resp.json().catch(() => ({}));
-      if (!resp.ok) {
-        console.error(`❌ [HTTPS Email FAILED - Resend] HTTP ${resp.status}: ${body?.message || resp.statusText}`);
-        return { success: false, provider: 'resend', code: `HTTP_${resp.status}`, error: body?.message || resp.statusText };
-      }
-
-      lastSmtpStatus = {
-        checkedAt: new Date().toISOString(),
-        provider: 'resend-https',
-        configured: true,
-        authenticated: true,
-        port: 443,
-        code: null,
-        responseCode: resp.status,
-      };
-      console.log(`✅ [HTTPS Email Delivered - Resend] Accepted for ${to} (id: ${body?.id || 'ok'})`);
-      return { success: true, provider: 'resend', messageId: body?.id || null, accepted: [to] };
-    } catch (error) {
-      console.error(`❌ [HTTPS Email FAILED - Resend] ${error.message}`);
-      return { success: false, provider: 'resend', code: error.code || 'HTTPS_ERROR', error: error.message };
-    }
-  }
-
-  // 3. Google Apps Script Gmail Webhook (HTTPS 443 -> Gmail MailApp)
-  if (googleScriptUrl) {
-    try {
-      console.log(`📤 [HTTPS Email - ${contextLabel}] Dispatching via Google Apps Script Webhook...`);
-      const resp = await fetch(googleScriptUrl, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ to, replyTo, subject, html, text }),
-        signal: AbortSignal.timeout(15000),
-      });
-
-      if (!resp.ok) {
-        console.error(`❌ [HTTPS Email FAILED - Google Script] HTTP ${resp.status}: ${resp.statusText}`);
-        return { success: false, provider: 'google-script', code: `HTTP_${resp.status}`, error: resp.statusText };
-      }
-
-      lastSmtpStatus = {
-        checkedAt: new Date().toISOString(),
-        provider: 'google-script-https',
-        configured: true,
-        authenticated: true,
-        port: 443,
-        code: null,
-        responseCode: resp.status,
-      };
-      console.log(`✅ [HTTPS Email Delivered - Google Script] Dispatched to ${to}`);
-      return { success: true, provider: 'google-script', accepted: [to] };
-    } catch (error) {
-      console.error(`❌ [HTTPS Email FAILED - Google Script] ${error.message}`);
-      return { success: false, provider: 'google-script', code: error.code || 'HTTPS_ERROR', error: error.message };
-    }
-  }
-
-  return null;
-};
-
-/**
- * Verifies email transport readiness (HTTPS API if configured, otherwise Gmail SMTP 587/465).
- */
-export const verifyTransporter = async () => {
-  const { resendApiKey, brevoApiKey, googleScriptUrl } = getHttpEmailConfig();
-  if (brevoApiKey || resendApiKey || googleScriptUrl) {
-    const provider = brevoApiKey ? 'brevo-https' : resendApiKey ? 'resend-https' : 'google-script-https';
-    lastSmtpStatus = {
-      checkedAt: new Date().toISOString(),
-      provider,
-      configured: true,
-      authenticated: true,
-      port: 443,
-      code: null,
-      responseCode: 200,
-    };
-    console.log(`✅ [Email Check] HTTPS email provider active (${provider}, port 443).`);
-    return {
-      configured: true,
-      authenticated: true,
-      provider,
-      port: 443,
-      message: `HTTPS email transport configured (${provider}).`,
-    };
-  }
-
-  const { user, pass } = getSmtpCredentials();
-  if (!user || !pass) {
-    lastSmtpStatus = {
-      checkedAt: new Date().toISOString(),
-      provider: null,
-      configured: false,
-      authenticated: false,
-      port: null,
-      code: 'MISSING_CREDENTIALS',
-      responseCode: null,
-    };
-    console.warn('⚠️ [SMTP Check] EMAIL_USER or EMAIL_PASS is not set in environment variables.');
-    return {
-      configured: false,
-      authenticated: false,
-      message: 'No email transport credentials configured in environment.',
-    };
-  }
-
-  const attempts = [
-    { port: 587, secure: false },
-    { port: 465, secure: true },
+const buildRawMimeMessage = ({ from, to, replyTo, subject, text, html }) => {
+  const boundary = `dn_boundary_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+  const headers = [
+    `From: ${sanitizeHeaderValue(from)}`,
+    `To: ${sanitizeHeaderValue(to)}`,
+    ...(replyTo ? [`Reply-To: ${sanitizeHeaderValue(replyTo)}`] : []),
+    `Subject: ${encodeSubjectUtf8(subject)}`,
+    'MIME-Version: 1.0',
+    `Content-Type: multipart/alternative; boundary="${boundary}"`,
   ];
 
-  let lastError = null;
-  for (const cfg of attempts) {
-    const transporter = createSmtpTransporter(cfg);
-    try {
-      await transporter.verify();
-      const maskedUser = user.replace(/(.{2}).*(@.*)/, '$1***$2');
-      lastSmtpStatus = {
-        checkedAt: new Date().toISOString(),
-        provider: 'gmail-smtp',
-        configured: true,
-        authenticated: true,
-        port: cfg.port,
-        code: null,
-        responseCode: 235,
-      };
-      console.log(
-        `✅ [SMTP Check] Verified Gmail SMTP (smtp.gmail.com:${cfg.port}, secure=${cfg.secure}) for ${maskedUser}`
-      );
-      return {
-        configured: true,
-        authenticated: true,
-        provider: 'gmail-smtp',
-        port: cfg.port,
-        message: `SMTP Transporter verified successfully with Gmail (smtp.gmail.com:${cfg.port}).`,
-      };
-    } catch (error) {
-      lastError = error;
-      console.warn(
-        `⚠️ [SMTP Check] Port ${cfg.port} verification failed | Code: ${error.code || 'UNKNOWN'} | Status: ${error.responseCode || 'N/A'} | Error: ${error.message}`
-      );
-      if (error.code === 'EAUTH' || error.responseCode === 535 || error.responseCode === 534) {
-        break;
-      }
-    }
-  }
+  const bodyParts = [
+    `--${boundary}`,
+    'Content-Type: text/plain; charset="UTF-8"',
+    'Content-Transfer-Encoding: 8bit',
+    '',
+    text || '',
+    `--${boundary}`,
+    'Content-Type: text/html; charset="UTF-8"',
+    'Content-Transfer-Encoding: 8bit',
+    '',
+    html || '',
+    `--${boundary}--`,
+  ];
 
-  lastSmtpStatus = {
-    checkedAt: new Date().toISOString(),
-    provider: 'gmail-smtp',
-    configured: true,
-    authenticated: false,
-    port: attempts[attempts.length - 1].port,
-    code: lastError?.code || 'VERIFY_FAILED',
-    responseCode: lastError?.responseCode || null,
-  };
-
-  console.error(
-    `❌ [SMTP Verification Failed] Code: ${lastError?.code || 'UNKNOWN'} | Status: ${lastError?.responseCode || 'N/A'} | Error: ${lastError?.message}`
-  );
-  return {
-    configured: true,
-    authenticated: false,
-    code: lastError?.code || null,
-    responseCode: lastError?.responseCode || null,
-    error: lastError?.message || 'SMTP verification failed',
-  };
+  const rawEmail = [...headers, '', ...bodyParts].join('\r\n');
+  return Buffer.from(rawEmail, 'utf8').toString('base64url');
 };
 
-const sendMailWithSafeFallback = async (mailOptions, contextLabel) => {
-  // Prefer HTTPS email provider if configured (required on Render Free Tier where ports 25/465/587 are blocked)
-  const httpsAttempt = await sendViaHttpsProvider(
-    {
-      to: mailOptions.to,
-      replyTo: mailOptions.replyTo,
-      subject: mailOptions.subject,
-      html: mailOptions.html,
-      text: mailOptions.text,
-    },
-    contextLabel
-  );
-  if (httpsAttempt !== null) {
-    return httpsAttempt;
+/**
+ * Verifies OAuth 2.0 HTTPS authentication with Google using the stored refresh token.
+ * Safe: never exposes client secret, refresh token, or access token.
+ */
+export const verifyEmailService = async () => {
+  const missing = getMissingEnvVars();
+  if (missing.length > 0) {
+    lastEmailStatus = {
+      ...lastEmailStatus,
+      checkedAt: new Date().toISOString(),
+      configured: false,
+      authenticated: false,
+      errorCode: 'MISSING_OAUTH_ENV',
+    };
+    console.warn(`⚠️ [Gmail API Check] Missing required environment variables: ${missing.join(', ')}`);
+    return {
+      configured: false,
+      authenticated: false,
+      missing,
+      message: `Missing Gmail API environment variables: ${missing.join(', ')}`,
+    };
   }
 
-  const attempts =
-    lastSmtpStatus.authenticated && lastSmtpStatus.port === 465
-      ? [
-          { port: 465, secure: true },
-          { port: 587, secure: false },
-        ]
-      : [
-          { port: 587, secure: false },
-          { port: 465, secure: true },
-        ];
+  try {
+    const oauth2Client = createOAuthClient();
+    const tokenResult = await oauth2Client.getAccessToken();
+    const accessTokenPresent = Boolean(tokenResult?.token);
 
-  let lastError = null;
-  for (let i = 0; i < attempts.length; i++) {
-    const cfg = attempts[i];
-    const transporter = createSmtpTransporter(cfg);
-    if (!transporter) {
-      return {
-        success: false,
-        skipped: true,
-        reason: 'Email transport credentials are not configured.',
-      };
-    }
-
-    try {
-      console.log(
-        `📤 [SMTP Dispatch - ${contextLabel}] Connecting to smtp.gmail.com:${cfg.port} (attempt ${i + 1}/${attempts.length})...`
-      );
-      const info = await transporter.sendMail(mailOptions);
-      const accepted = Array.isArray(info?.accepted) ? info.accepted : [];
-      const rejected = Array.isArray(info?.rejected) ? info.rejected : [];
-
-      if (accepted.length === 0 || rejected.length > 0) {
-        const rejectionMsg = `Mail provider did not accept recipient (accepted=${accepted.length}, rejected=${rejected.join(',')})`;
-        console.error(`❌ [SMTP Rejected - ${contextLabel}] ${rejectionMsg}`);
-        return {
-          success: false,
-          code: 'RECIPIENT_REJECTED',
-          error: rejectionMsg,
-        };
-      }
-
-      lastSmtpStatus = {
+    if (!accessTokenPresent) {
+      lastEmailStatus = {
+        ...lastEmailStatus,
         checkedAt: new Date().toISOString(),
-        provider: 'gmail-smtp',
-        configured: true,
-        authenticated: true,
-        port: cfg.port,
-        code: null,
-        responseCode: 250,
-      };
-
-      console.log(
-        `✅ [SMTP Delivered - ${contextLabel}] Port ${cfg.port} | Accepted: ${accepted.join(',')} | MessageId: ${info.messageId}`
-      );
-      return {
-        success: true,
-        provider: 'gmail-smtp',
-        port: cfg.port,
-        messageId: info.messageId,
-        accepted,
-      };
-    } catch (error) {
-      lastError = error;
-      lastSmtpStatus = {
-        checkedAt: new Date().toISOString(),
-        provider: 'gmail-smtp',
         configured: true,
         authenticated: false,
-        port: cfg.port,
-        code: error.code || 'SEND_FAILED',
-        responseCode: error.responseCode || null,
+        errorCode: 'EMPTY_ACCESS_TOKEN',
       };
-      console.error(
-        `❌ [SMTP Failed - ${contextLabel}] Port ${cfg.port} | Code: ${error.code || 'UNKNOWN'} | Status: ${error.responseCode || 'N/A'} | Error: ${error.message}`
-      );
+      console.error('❌ [Gmail API Check] OAuth2 token exchange did not return an access token.');
+      return {
+        configured: true,
+        authenticated: false,
+        errorCode: 'EMPTY_ACCESS_TOKEN',
+        message: 'Google OAuth2 token exchange returned an empty token.',
+      };
+    }
 
-      if (
-        error.code === 'EAUTH' ||
-        error.responseCode === 535 ||
-        error.responseCode === 534 ||
-        !isTransientSmtpError(error)
-      ) {
-        break;
-      }
+    const { senderEmail } = getGmailApiConfig();
+    const maskedSender = senderEmail.replace(/(.{2}).*(@.*)/, '$1***$2');
+    lastEmailStatus = {
+      ...lastEmailStatus,
+      checkedAt: new Date().toISOString(),
+      configured: true,
+      authenticated: true,
+      errorCode: null,
+    };
+    console.log(`✅ [Gmail API Check] OAuth 2.0 authenticated over HTTPS for ${maskedSender} (scope: ${GMAIL_SEND_SCOPE})`);
+
+    return {
+      configured: true,
+      authenticated: true,
+      provider: 'gmail-api-https',
+      scope: GMAIL_SEND_SCOPE,
+      message: 'Gmail API OAuth 2.0 HTTPS transport verified.',
+    };
+  } catch (error) {
+    const safeErr = extractSafeGoogleError(error);
+    lastEmailStatus = {
+      ...lastEmailStatus,
+      checkedAt: new Date().toISOString(),
+      configured: true,
+      authenticated: false,
+      errorCode: safeErr.errorCode,
+    };
+    console.error(
+      `❌ [Gmail API Check Failed] Code: ${safeErr.errorCode} | Status: ${safeErr.status || 'N/A'} | Error: ${safeErr.message}`
+    );
+    return {
+      configured: true,
+      authenticated: false,
+      errorCode: safeErr.errorCode,
+      status: safeErr.status,
+      error: safeErr.message,
+    };
+  }
+};
+
+const sendViaGmailApi = async (mimePayload, contextLabel) => {
+  const missing = getMissingEnvVars();
+  if (missing.length > 0) {
+    const reason = `Missing Gmail API environment variables: ${missing.join(', ')}`;
+    console.error(`❌ [Gmail API Failed - ${contextLabel}] ${reason}`);
+    return {
+      success: false,
+      skipped: true,
+      errorCode: 'MISSING_OAUTH_ENV',
+      error: reason,
+    };
+  }
+
+  try {
+    const oauth2Client = createOAuthClient();
+    const gmail = google.gmail({ version: 'v1', auth: oauth2Client });
+    const raw = buildRawMimeMessage(mimePayload);
+
+    console.log(`📤 [Gmail API - ${contextLabel}] Sending via HTTPS POST users/me/messages/send...`);
+
+    const response = await gmail.users.messages.send({
+      userId: 'me',
+      requestBody: { raw },
+    });
+
+    const messageId = response?.data?.id || null;
+    const threadId = response?.data?.threadId || null;
+
+    if (!messageId) {
+      lastEmailStatus = {
+        ...lastEmailStatus,
+        checkedAt: new Date().toISOString(),
+        configured: true,
+        authenticated: false,
+        errorCode: 'NO_MESSAGE_ID_RETURNED',
+      };
+      console.error(`❌ [Gmail API Failed - ${contextLabel}] API response did not include a message ID.`);
+      return {
+        success: false,
+        errorCode: 'NO_MESSAGE_ID_RETURNED',
+        error: 'Gmail API did not confirm message creation.',
+      };
+    }
+
+    lastEmailStatus = {
+      ...lastEmailStatus,
+      checkedAt: new Date().toISOString(),
+      configured: true,
+      authenticated: true,
+      errorCode: null,
+    };
+
+    console.log(
+      `✅ [Gmail API Delivered - ${contextLabel}] MessageId: ${messageId} | ThreadId: ${threadId || 'N/A'}`
+    );
+
+    return {
+      success: true,
+      provider: 'gmail-api-https',
+      messageId,
+      threadId,
+      accepted: [mimePayload.to],
+    };
+  } catch (error) {
+    const safeErr = extractSafeGoogleError(error);
+    lastEmailStatus = {
+      ...lastEmailStatus,
+      checkedAt: new Date().toISOString(),
+      configured: true,
+      authenticated: false,
+      errorCode: safeErr.errorCode,
+    };
+    console.error(
+      `❌ [Gmail API Failed - ${contextLabel}] Code: ${safeErr.errorCode} | Status: ${safeErr.status || 'N/A'} | Error: ${safeErr.message}`
+    );
+    return {
+      success: false,
+      provider: 'gmail-api-https',
+      errorCode: safeErr.errorCode,
+      status: safeErr.status,
+      error: safeErr.message,
+    };
+  }
+};
+
+/**
+ * Sends contact inquiry notification to Dnyandip's Gmail inbox via Gmail API over HTTPS.
+ * Prevents duplicate notifications for the same contactId during retries.
+ */
+export const sendContactNotification = async ({ contactId, name, email, company, subject, message }) => {
+  pruneDispatchedCache();
+
+  if (contactId) {
+    if (dispatchedNotificationIds.has(contactId) || inFlightNotificationIds.has(contactId)) {
+      console.log(`ℹ️ [Gmail API Dedupe] Notification already dispatched for contactId: ${contactId}`);
+      return { success: true, deduplicated: true };
+    }
+    inFlightNotificationIds.add(contactId);
+  }
+
+  try {
+    const { senderEmail, receiverEmail } = getGmailApiConfig();
+    const safeName = escapeHtml(name);
+    const safeEmail = escapeHtml(email);
+    const safeCompany = escapeHtml(company);
+    const safeSubject = escapeHtml(subject);
+    const safeMessage = escapeHtml(message);
+
+    const result = await sendViaGmailApi(
+      {
+        from: `"Dnyandip Portfolio" <${senderEmail}>`,
+        to: receiverEmail,
+        replyTo: email,
+        subject: `[Portfolio Inquiry] ${subject} — from ${name}`,
+        text: `New Portfolio Contact Message\nSender: ${name} (${email})${company ? `\nCompany: ${company}` : ''}\nSubject: ${subject}\n\n${message}`,
+        html: `
+          <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #050814; color: #f8fafc; padding: 32px; border-radius: 12px; max-width: 600px; margin: 0 auto; border: 1px solid rgba(56, 189, 248, 0.22);">
+            <div style="border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 16px; margin-bottom: 20px;">
+              <h2 style="color: #38bdf8; margin: 0; font-size: 20px; font-weight: 700;">New Portfolio Contact Message</h2>
+              <p style="color: #94a3b8; font-size: 13px; margin: 4px 0 0 0;">Received via portfolio contact form</p>
+            </div>
+
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+              <tr>
+                <td style="padding: 6px 0; color: #94a3b8; font-size: 13px; width: 120px;"><strong>Sender:</strong></td>
+                <td style="padding: 6px 0; color: #ffffff; font-size: 14px; font-weight: 600;">${safeName}</td>
+              </tr>
+              <tr>
+                <td style="padding: 6px 0; color: #94a3b8; font-size: 13px;"><strong>Email:</strong></td>
+                <td style="padding: 6px 0;"><a href="mailto:${safeEmail}" style="color: #38bdf8; text-decoration: none; font-size: 14px;">${safeEmail}</a></td>
+              </tr>
+              ${safeCompany ? `
+              <tr>
+                <td style="padding: 6px 0; color: #94a3b8; font-size: 13px;"><strong>Company:</strong></td>
+                <td style="padding: 6px 0; color: #e2e8f0; font-size: 14px;">${safeCompany}</td>
+              </tr>
+              ` : ''}
+              <tr>
+                <td style="padding: 6px 0; color: #94a3b8; font-size: 13px;"><strong>Subject:</strong></td>
+                <td style="padding: 6px 0; color: #e2e8f0; font-size: 14px; font-weight: 600;">${safeSubject}</td>
+              </tr>
+            </table>
+
+            <div style="background-color: #0d1527; padding: 20px; border-radius: 8px; border-left: 4px solid #14b8a6; margin-bottom: 24px;">
+              <p style="color: #94a3b8; font-size: 12px; margin: 0 0 8px 0; text-transform: uppercase; letter-spacing: 0.5px;">Message Body</p>
+              <p style="color: #f1f5f9; font-size: 14px; line-height: 1.6; white-space: pre-wrap; margin: 0;">${safeMessage}</p>
+            </div>
+
+            <div style="border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 16px; font-size: 12px; color: #64748b; text-align: center;">
+              <p style="margin: 0;">Dnyandip Subhash Nehete • Portfolio Contact Notification</p>
+            </div>
+          </div>
+        `,
+      },
+      'Notification'
+    );
+
+    if (result.success && contactId) {
+      dispatchedNotificationIds.set(contactId, Date.now());
+    }
+
+    return result;
+  } finally {
+    if (contactId) {
+      inFlightNotificationIds.delete(contactId);
     }
   }
-
-  return {
-    success: false,
-    code: lastError?.code || null,
-    responseCode: lastError?.responseCode || null,
-    error: lastError?.message || 'Email delivery failed',
-  };
 };
 
 /**
- * Sends notification email to Dnyandip's personal inbox.
+ * Sends an optional confirmation receipt email to external senders via Gmail API over HTTPS.
  */
-export const sendContactNotification = async ({ name, email, company, subject, message }) => {
-  const { user } = getSmtpCredentials();
-  if (!isEmailConfigured()) {
-    const reason = 'Email transport credentials are not configured.';
-    console.error(`❌ [Email Failed - Notification] ${reason}`);
-    return { success: false, skipped: true, reason };
-  }
-
-  const receiverEmail =
-    stripQuotes(process.env.NOTIFICATION_RECEIVER || '') || 'dnyandip40@gmail.com';
-
-  const safeName = escapeHtml(name);
-  const safeEmail = escapeHtml(email);
-  const safeCompany = escapeHtml(company);
-  const safeSubject = escapeHtml(subject);
-  const safeMessage = escapeHtml(message);
-
-  const mailOptions = {
-    from: resolveFromAddress(user || receiverEmail, 'Portfolio Inquiries'),
-    to: receiverEmail,
-    replyTo: email,
-    subject: `[Portfolio Inquiry] ${subject} — from ${name}`,
-    text: `New Portfolio Contact Message\nSender: ${name} (${email})${company ? `\nCompany: ${company}` : ''}\nSubject: ${subject}\n\n${message}`,
-    html: `
-      <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #050814; color: #f8fafc; padding: 32px; border-radius: 12px; max-width: 600px; margin: 0 auto; border: 1px solid rgba(139, 92, 246, 0.2);">
-        <div style="border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 16px; margin-bottom: 20px;">
-          <h2 style="color: #a78bfa; margin: 0; font-size: 20px; font-weight: 700;">New Portfolio Contact Message</h2>
-          <p style="color: #94a3b8; font-size: 13px; margin: 4px 0 0 0;">Received via portfolio contact form</p>
-        </div>
-
-        <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
-          <tr>
-            <td style="padding: 6px 0; color: #94a3b8; font-size: 13px; width: 120px;"><strong>Sender:</strong></td>
-            <td style="padding: 6px 0; color: #ffffff; font-size: 14px; font-weight: 600;">${safeName}</td>
-          </tr>
-          <tr>
-            <td style="padding: 6px 0; color: #94a3b8; font-size: 13px;"><strong>Email:</strong></td>
-            <td style="padding: 6px 0;"><a href="mailto:${safeEmail}" style="color: #38bdf8; text-decoration: none; font-size: 14px;">${safeEmail}</a></td>
-          </tr>
-          ${safeCompany ? `
-          <tr>
-            <td style="padding: 6px 0; color: #94a3b8; font-size: 13px;"><strong>Company:</strong></td>
-            <td style="padding: 6px 0; color: #e2e8f0; font-size: 14px;">${safeCompany}</td>
-          </tr>
-          ` : ''}
-          <tr>
-            <td style="padding: 6px 0; color: #94a3b8; font-size: 13px;"><strong>Subject:</strong></td>
-            <td style="padding: 6px 0; color: #e2e8f0; font-size: 14px; font-weight: 600;">${safeSubject}</td>
-          </tr>
-        </table>
-
-        <div style="background-color: #0d1527; padding: 20px; border-radius: 8px; border-left: 4px solid #8b5cf6; margin-bottom: 24px;">
-          <p style="color: #94a3b8; font-size: 12px; margin: 0 0 8px 0; text-transform: uppercase; letter-spacing: 0.5px;">Message Body</p>
-          <p style="color: #f1f5f9; font-size: 14px; line-height: 1.6; white-space: pre-wrap; margin: 0;">${safeMessage}</p>
-        </div>
-
-        <div style="border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 16px; font-size: 12px; color: #64748b; text-align: center;">
-          <p style="margin: 0;">Dnyandip Subhash Nehete • Portfolio Contact Notification</p>
-        </div>
-      </div>
-    `,
-  };
-
-  return sendMailWithSafeFallback(mailOptions, 'Notification');
-};
-
-/**
- * Sends an optional confirmation receipt email to the sender.
- */
-export const sendSenderConfirmation = async ({ name, email, company, subject, message }) => {
-  const { user } = getSmtpCredentials();
-  if (!isEmailConfigured()) {
-    return { success: false, skipped: true, reason: 'Email transport not configured.' };
+export const sendSenderConfirmation = async ({ name, email, subject, message }) => {
+  const { senderEmail, receiverEmail } = getGmailApiConfig();
+  if (!email || email.trim().toLowerCase() === receiverEmail.toLowerCase()) {
+    return { success: false, skipped: true, reason: 'Confirmation skipped for self-addressed submission.' };
   }
 
   const safeName = escapeHtml(name);
   const safeSubject = escapeHtml(subject);
   const safeMessage = escapeHtml(message);
 
-  const mailOptions = {
-    from: resolveFromAddress(user || 'dnyandip40@gmail.com', 'Dnyandip Nehete'),
-    to: email,
-    subject: `Thank you for reaching out, ${name} | Dnyandip Nehete`,
-    text: `Hi ${name},\n\nThank you for getting in touch through my portfolio regarding "${subject}". I have received your message and will review your note promptly.\n\nRegards,\nDnyandip Subhash Nehete`,
-    html: `
-      <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #050814; color: #f8fafc; padding: 32px; border-radius: 12px; max-width: 600px; margin: 0 auto; border: 1px solid rgba(139, 92, 246, 0.2);">
-        <div style="border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 16px; margin-bottom: 20px;">
-          <h2 style="color: #a78bfa; margin: 0; font-size: 20px; font-weight: 700;">Thank You for Your Message</h2>
-          <p style="color: #94a3b8; font-size: 13px; margin: 4px 0 0 0;">Dnyandip Nehete — MERN Stack &amp; Data Analytics</p>
+  return sendViaGmailApi(
+    {
+      from: `"Dnyandip Nehete" <${senderEmail}>`,
+      to: email,
+      subject: `Thank you for reaching out, ${name} | Dnyandip Nehete`,
+      text: `Hi ${name},\n\nThank you for getting in touch through my portfolio regarding "${subject}". I have received your message and will review your note promptly.\n\nRegards,\nDnyandip Subhash Nehete`,
+      html: `
+        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #050814; color: #f8fafc; padding: 32px; border-radius: 12px; max-width: 600px; margin: 0 auto; border: 1px solid rgba(56, 189, 248, 0.22);">
+          <div style="border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 16px; margin-bottom: 20px;">
+            <h2 style="color: #38bdf8; margin: 0; font-size: 20px; font-weight: 700;">Thank You for Your Message</h2>
+            <p style="color: #94a3b8; font-size: 13px; margin: 4px 0 0 0;">Dnyandip Nehete — MERN Stack &amp; Data Analytics</p>
+          </div>
+
+          <p style="color: #e2e8f0; font-size: 14px; line-height: 1.6;">
+            Hi <strong>${safeName}</strong>,
+          </p>
+          <p style="color: #cbd5e1; font-size: 14px; line-height: 1.6;">
+            Thank you for getting in touch through my portfolio. I have received your message regarding <strong>"${safeSubject}"</strong> and will review your note promptly.
+          </p>
+
+          <div style="background-color: #0d1527; padding: 16px; border-radius: 8px; border-left: 3px solid #14b8a6; margin: 20px 0;">
+            <p style="color: #94a3b8; font-size: 12px; margin: 0 0 6px 0; text-transform: uppercase;">Your Message Summary</p>
+            <p style="color: #cbd5e1; font-size: 13px; line-height: 1.5; white-space: pre-wrap; margin: 0;">${safeMessage}</p>
+          </div>
+
+          <p style="color: #94a3b8; font-size: 13px; line-height: 1.6;">
+            In the meantime, feel free to connect with me on <a href="https://www.linkedin.com/in/dnyandip-nehete-229a76360" style="color: #38bdf8; text-decoration: none;">LinkedIn</a> or check out my work on <a href="https://github.com/dnehete03" style="color: #2dd4bf; text-decoration: none;">GitHub</a>.
+          </p>
+
+          <div style="border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 16px; margin-top: 24px;">
+            <p style="color: #f1f5f9; font-size: 13px; font-weight: 600; margin: 0;">Warm regards,</p>
+            <p style="color: #38bdf8; font-size: 14px; font-weight: 700; margin: 4px 0 2px 0;">Dnyandip Subhash Nehete</p>
+            <p style="color: #64748b; font-size: 12px; margin: 0;">MERN Stack &amp; Data Analytics • Pune, Maharashtra, India</p>
+          </div>
         </div>
-
-        <p style="color: #e2e8f0; font-size: 14px; line-height: 1.6;">
-          Hi <strong>${safeName}</strong>,
-        </p>
-        <p style="color: #cbd5e1; font-size: 14px; line-height: 1.6;">
-          Thank you for getting in touch through my portfolio. I have received your message regarding <strong>"${safeSubject}"</strong> and will review your note promptly.
-        </p>
-
-        <div style="background-color: #0d1527; padding: 16px; border-radius: 8px; border-left: 3px solid #06b6d4; margin: 20px 0;">
-          <p style="color: #94a3b8; font-size: 12px; margin: 0 0 6px 0; text-transform: uppercase;">Your Message Summary</p>
-          <p style="color: #cbd5e1; font-size: 13px; line-height: 1.5; white-space: pre-wrap; margin: 0;">${safeMessage}</p>
-        </div>
-
-        <p style="color: #94a3b8; font-size: 13px; line-height: 1.6;">
-          In the meantime, feel free to connect with me on <a href="https://www.linkedin.com/in/dnyandip-nehete-229a76360" style="color: #38bdf8; text-decoration: none;">LinkedIn</a> or check out my work on <a href="https://github.com/dnehete03" style="color: #a78bfa; text-decoration: none;">GitHub</a>.
-        </p>
-
-        <div style="border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 16px; margin-top: 24px;">
-          <p style="color: #f1f5f9; font-size: 13px; font-weight: 600; margin: 0;">Warm regards,</p>
-          <p style="color: #a78bfa; font-size: 14px; font-weight: 700; margin: 4px 0 2px 0;">Dnyandip Subhash Nehete</p>
-          <p style="color: #64748b; font-size: 12px; margin: 0;">MERN Stack &amp; Data Analytics • Pune, Maharashtra, India</p>
-        </div>
-      </div>
-    `,
-  };
-
-  return sendMailWithSafeFallback(mailOptions, 'Confirmation');
+      `,
+    },
+    'Confirmation'
+  );
 };
