@@ -9,6 +9,7 @@ import {
   FolderOpen,
   ChevronLeft,
   ChevronRight,
+  Search,
 } from 'lucide-react';
 import SectionTitle from '../../components/ui/SectionTitle';
 import GlassCard from '../../components/ui/GlassCard';
@@ -33,6 +34,7 @@ const VALID_BI_CATEGORY_IDS = new Set(
 
 export const Dashboards = ({ projects = verifiedProjects }) => {
   const [selectedBiCategory, setSelectedBiCategory] = useState('all');
+  const [searchQuery, setSearchQuery] = useState('');
   const [selectedDashboard, setSelectedDashboard] = useState(null);
   const rowRef = useRef(null);
 
@@ -48,10 +50,23 @@ export const Dashboards = ({ projects = verifiedProjects }) => {
     (cat) => cat.id === selectedBiCategory
   );
 
-  const visibleProjects =
+  const baseProjects =
     selectedBiCategory === 'all'
       ? allBiProjects
       : getProjectsForCategory(selectedBiCategory);
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const visibleProjects = !normalizedQuery
+    ? baseProjects
+    : baseProjects.filter(
+        (project) =>
+          project.title?.toLowerCase().includes(normalizedQuery) ||
+          project.description?.toLowerCase().includes(normalizedQuery) ||
+          (project.techStack &&
+            project.techStack.some((t) =>
+              t.toLowerCase().includes(normalizedQuery)
+            ))
+      );
 
   const ActiveIcon =
     (activeCategoryMeta && CATEGORY_ICONS[activeCategoryMeta.icon]) || BarChart3;
@@ -82,7 +97,7 @@ export const Dashboards = ({ projects = verifiedProjects }) => {
         />
 
         {/* Category Filter Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-8">
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-6">
           <button
             type="button"
             onClick={() => setSelectedBiCategory('all')}
@@ -133,6 +148,20 @@ export const Dashboards = ({ projects = verifiedProjects }) => {
           })}
         </div>
 
+        {/* Right-aligned search bar directly above the < > carousel arrows */}
+        <div className="flex justify-end mb-4">
+          <div className="relative w-full md:w-64">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              placeholder="Filter by tech or keyword..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-slate-900/80 border border-slate-800 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-sky-500/50"
+            />
+          </div>
+        </div>
+
         {/* Category Context & Horizontal Scroll Controls */}
         <div className="flex items-center justify-between gap-4 mb-4">
           {activeCategoryMeta ? (
@@ -151,8 +180,8 @@ export const Dashboards = ({ projects = verifiedProjects }) => {
             </div>
           ) : (
             <p className="text-xs sm:text-sm text-slate-400">
-              Showing all {allBiProjects.length} Business Intelligence{' '}
-              {allBiProjects.length === 1 ? 'project' : 'projects'}
+              Showing {visibleProjects.length} Business Intelligence{' '}
+              {visibleProjects.length === 1 ? 'project' : 'projects'}
             </p>
           )}
 
@@ -205,6 +234,21 @@ export const Dashboards = ({ projects = verifiedProjects }) => {
                   </div>
                 ))}
               </div>
+            ) : baseProjects.length > 0 && normalizedQuery ? (
+              <GlassCard
+                hoverEffect={false}
+                className="p-7 md:p-8 text-center border-slate-800/80"
+              >
+                <div className="w-11 h-11 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center mx-auto mb-3 text-slate-400">
+                  <Search className="w-5 h-5" />
+                </div>
+                <h4 className="text-base md:text-lg font-heading font-semibold text-slate-200">
+                  No projects found matching criteria
+                </h4>
+                <p className="mt-1.5 text-slate-400 text-xs sm:text-sm max-w-md mx-auto leading-relaxed">
+                  Try adjusting your search query or switching categories.
+                </p>
+              </GlassCard>
             ) : (
               <GlassCard
                 hoverEffect={false}
