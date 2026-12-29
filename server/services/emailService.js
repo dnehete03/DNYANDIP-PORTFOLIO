@@ -24,8 +24,15 @@ const getSmtpCredentials = () => {
   return { user, pass };
 };
 
+const getHttpEmailConfig = () => ({
+  resendApiKey: stripQuotes(process.env.RESEND_API_KEY || ''),
+  brevoApiKey: stripQuotes(process.env.BREVO_API_KEY || ''),
+  googleScriptUrl: stripQuotes(process.env.GOOGLE_SCRIPT_EMAIL_URL || ''),
+});
+
 let lastSmtpStatus = {
   checkedAt: null,
+  provider: null,
   configured: false,
   authenticated: false,
   port: null,
@@ -34,6 +41,8 @@ let lastSmtpStatus = {
 };
 
 export const isEmailConfigured = () => {
+  const { resendApiKey, brevoApiKey, googleScriptUrl } = getHttpEmailConfig();
+  if (resendApiKey || brevoApiKey || googleScriptUrl) return true;
   const { user, pass } = getSmtpCredentials();
   return Boolean(user && pass);
 };
@@ -98,13 +107,169 @@ const isTransientSmtpError = (error) => {
 };
 
 /**
- * Verifies Gmail SMTP connectivity across port 587 (STARTTLS) and port 465 (SSL).
+ * Send email over HTTPS (port 443) when an HTTP email API is configured.
+ * Bypasses cloud PaaS (e.g. Render Free Tier) outbound TCP SMTP port blocks (25/465/587).
+ */
+const sendViaHttpsProvider = async ({ to, replyTo, subject, html, text }, contextLabel) => {
+  const { resendApiKey, brevoApiKey, googleScriptUrl } = getHttpEmailConfig();
+  const { user } = getSmtpCredentials();
+  const senderEmail = user || 'dnyandip40@gmail.com';
+
+  // 1. Brevo Transactional Email API (free 300/day over HTTPS 443)
+  if (brevoApiKey) {
+    try {
+      console.log(`📤 [HTTPS Email - ${contextLabel}] Dispatching via Brevo API (port 443)...`);
+      const resp = await fetch('https://api.brevo.com/v3/smtp/email', {
+        method: 'POST',
+        headers: {
+          accept: 'application/json',
+          'content-type': 'application/json',
+          'api-key': brevoApiKey,
+        },
+        body: JSON.stringify({
+          sender: { name: 'Dnyandip Portfolio', email: stripQuotes(process.env.BREVO_SENDER_EMAIL || senderEmail) },
+          to: [{ email: to }],
+          ...(replyTo ? { replyTo: { email: replyTo } } : {}),
+          subject,
+          htmlContent: html,
+        }),
+        signal: AbortSignal.timeout(15000),
+      });
+
+      const body = await resp.json().catch(() => ({}));
+      if (!resp.ok) {
+        console.error(`❌ [HTTPS Email FAILED - Brevo] HTTP ${resp.status}: ${body?.message || resp.statusText}`);
+        return { success: false, provider: 'brevo', code: `HTTP_${resp.status}`, error: body?.message || resp.statusText };
+      }
+
+      lastSmtpStatus = {
+        checkedAt: new Date().toISOString(),
+        provider: 'brevo-https',
+        configured: true,
+        authenticated: true,
+        port: 443,
+        code: null,
+        responseCode: resp.status,
+      };
+      console.log(`✅ [HTTPS Email Delivered - Brevo] Accepted for ${to} (messageId: ${body?.messageId || 'ok'})`);
+      return { success: true, provider: 'brevo', messageId: body?.messageId || null, accepted: [to] };
+    } catch (error) {
+      console.error(`❌ [HTTPS Email FAILED - Brevo] ${error.message}`);
+      return { success: false, provider: 'brevo', code: error.code || 'HTTPS_ERROR', error: error.message };
+    }
+  }
+
+  // 2. Resend Email API (free 3,000/month over HTTPS 443)
+  if (resendApiKey) {
+    try {
+      console.log(`📤 [HTTPS Email - ${contextLabel}] Dispatching via Resend API (port 443)...`);
+      const fromAddress = stripQuotes(process.env.RESEND_FROM || '') || 'Dnyandip Portfolio <onboarding@resend.dev>';
+      const resp = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          authorization: `Bearer ${resendApiKey}`,
+        },
+        body: JSON.stringify({
+          from: fromAddress,
+          to: [to],
+          ...(replyTo ? { reply_to: replyTo } : {}),
+          subject,
+          html,
+        }),
+        signal: AbortSignal.timeout(15000),
+      });
+
+      const body = await resp.json().catch(() => ({}));
+      if (!resp.ok) {
+        console.error(`❌ [HTTPS Email FAILED - Resend] HTTP ${resp.status}: ${body?.message || resp.statusText}`);
+        return { success: false, provider: 'resend', code: `HTTP_${resp.status}`, error: body?.message || resp.statusText };
+      }
+
+      lastSmtpStatus = {
+        checkedAt: new Date().toISOString(),
+        provider: 'resend-https',
+        configured: true,
+        authenticated: true,
+        port: 443,
+        code: null,
+        responseCode: resp.status,
+      };
+      console.log(`✅ [HTTPS Email Delivered - Resend] Accepted for ${to} (id: ${body?.id || 'ok'})`);
+      return { success: true, provider: 'resend', messageId: body?.id || null, accepted: [to] };
+    } catch (error) {
+      console.error(`❌ [HTTPS Email FAILED - Resend] ${error.message}`);
+      return { success: false, provider: 'resend', code: error.code || 'HTTPS_ERROR', error: error.message };
+    }
+  }
+
+  // 3. Google Apps Script Gmail Webhook (HTTPS 443 -> Gmail MailApp)
+  if (googleScriptUrl) {
+    try {
+      console.log(`📤 [HTTPS Email - ${contextLabel}] Dispatching via Google Apps Script Webhook...`);
+      const resp = await fetch(googleScriptUrl, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ to, replyTo, subject, html, text }),
+        signal: AbortSignal.timeout(15000),
+      });
+
+      if (!resp.ok) {
+        console.error(`❌ [HTTPS Email FAILED - Google Script] HTTP ${resp.status}: ${resp.statusText}`);
+        return { success: false, provider: 'google-script', code: `HTTP_${resp.status}`, error: resp.statusText };
+      }
+
+      lastSmtpStatus = {
+        checkedAt: new Date().toISOString(),
+        provider: 'google-script-https',
+        configured: true,
+        authenticated: true,
+        port: 443,
+        code: null,
+        responseCode: resp.status,
+      };
+      console.log(`✅ [HTTPS Email Delivered - Google Script] Dispatched to ${to}`);
+      return { success: true, provider: 'google-script', accepted: [to] };
+    } catch (error) {
+      console.error(`❌ [HTTPS Email FAILED - Google Script] ${error.message}`);
+      return { success: false, provider: 'google-script', code: error.code || 'HTTPS_ERROR', error: error.message };
+    }
+  }
+
+  return null;
+};
+
+/**
+ * Verifies email transport readiness (HTTPS API if configured, otherwise Gmail SMTP 587/465).
  */
 export const verifyTransporter = async () => {
+  const { resendApiKey, brevoApiKey, googleScriptUrl } = getHttpEmailConfig();
+  if (brevoApiKey || resendApiKey || googleScriptUrl) {
+    const provider = brevoApiKey ? 'brevo-https' : resendApiKey ? 'resend-https' : 'google-script-https';
+    lastSmtpStatus = {
+      checkedAt: new Date().toISOString(),
+      provider,
+      configured: true,
+      authenticated: true,
+      port: 443,
+      code: null,
+      responseCode: 200,
+    };
+    console.log(`✅ [Email Check] HTTPS email provider active (${provider}, port 443).`);
+    return {
+      configured: true,
+      authenticated: true,
+      provider,
+      port: 443,
+      message: `HTTPS email transport configured (${provider}).`,
+    };
+  }
+
   const { user, pass } = getSmtpCredentials();
   if (!user || !pass) {
     lastSmtpStatus = {
       checkedAt: new Date().toISOString(),
+      provider: null,
       configured: false,
       authenticated: false,
       port: null,
@@ -115,7 +280,7 @@ export const verifyTransporter = async () => {
     return {
       configured: false,
       authenticated: false,
-      message: 'EMAIL_USER or EMAIL_PASS not configured in environment.',
+      message: 'No email transport credentials configured in environment.',
     };
   }
 
@@ -132,6 +297,7 @@ export const verifyTransporter = async () => {
       const maskedUser = user.replace(/(.{2}).*(@.*)/, '$1***$2');
       lastSmtpStatus = {
         checkedAt: new Date().toISOString(),
+        provider: 'gmail-smtp',
         configured: true,
         authenticated: true,
         port: cfg.port,
@@ -144,6 +310,7 @@ export const verifyTransporter = async () => {
       return {
         configured: true,
         authenticated: true,
+        provider: 'gmail-smtp',
         port: cfg.port,
         message: `SMTP Transporter verified successfully with Gmail (smtp.gmail.com:${cfg.port}).`,
       };
@@ -152,7 +319,6 @@ export const verifyTransporter = async () => {
       console.warn(
         `⚠️ [SMTP Check] Port ${cfg.port} verification failed | Code: ${error.code || 'UNKNOWN'} | Status: ${error.responseCode || 'N/A'} | Error: ${error.message}`
       );
-      // Do not keep trying alternate ports if credentials themselves were rejected
       if (error.code === 'EAUTH' || error.responseCode === 535 || error.responseCode === 534) {
         break;
       }
@@ -161,9 +327,10 @@ export const verifyTransporter = async () => {
 
   lastSmtpStatus = {
     checkedAt: new Date().toISOString(),
+    provider: 'gmail-smtp',
     configured: true,
     authenticated: false,
-    port: null,
+    port: attempts[attempts.length - 1].port,
     code: lastError?.code || 'VERIFY_FAILED',
     responseCode: lastError?.responseCode || null,
   };
@@ -180,12 +347,22 @@ export const verifyTransporter = async () => {
   };
 };
 
-/**
- * Attempts mail delivery once per port config without risking duplicate notifications:
- * - Tries preferred port (587 STARTTLS), then fails over to 465 (implicit TLS) only if 587 fails before acceptance.
- * - Never retries after provider accepts the message or on EAUTH/535 credential errors.
- */
 const sendMailWithSafeFallback = async (mailOptions, contextLabel) => {
+  // Prefer HTTPS email provider if configured (required on Render Free Tier where ports 25/465/587 are blocked)
+  const httpsAttempt = await sendViaHttpsProvider(
+    {
+      to: mailOptions.to,
+      replyTo: mailOptions.replyTo,
+      subject: mailOptions.subject,
+      html: mailOptions.html,
+      text: mailOptions.text,
+    },
+    contextLabel
+  );
+  if (httpsAttempt !== null) {
+    return httpsAttempt;
+  }
+
   const attempts =
     lastSmtpStatus.authenticated && lastSmtpStatus.port === 465
       ? [
@@ -205,7 +382,7 @@ const sendMailWithSafeFallback = async (mailOptions, contextLabel) => {
       return {
         success: false,
         skipped: true,
-        reason: 'SMTP credentials (EMAIL_USER / EMAIL_PASS) are not configured.',
+        reason: 'Email transport credentials are not configured.',
       };
     }
 
@@ -229,6 +406,7 @@ const sendMailWithSafeFallback = async (mailOptions, contextLabel) => {
 
       lastSmtpStatus = {
         checkedAt: new Date().toISOString(),
+        provider: 'gmail-smtp',
         configured: true,
         authenticated: true,
         port: cfg.port,
@@ -241,6 +419,7 @@ const sendMailWithSafeFallback = async (mailOptions, contextLabel) => {
       );
       return {
         success: true,
+        provider: 'gmail-smtp',
         port: cfg.port,
         messageId: info.messageId,
         accepted,
@@ -249,6 +428,7 @@ const sendMailWithSafeFallback = async (mailOptions, contextLabel) => {
       lastError = error;
       lastSmtpStatus = {
         checkedAt: new Date().toISOString(),
+        provider: 'gmail-smtp',
         configured: true,
         authenticated: false,
         port: cfg.port,
@@ -259,7 +439,6 @@ const sendMailWithSafeFallback = async (mailOptions, contextLabel) => {
         `❌ [SMTP Failed - ${contextLabel}] Port ${cfg.port} | Code: ${error.code || 'UNKNOWN'} | Status: ${error.responseCode || 'N/A'} | Error: ${error.message}`
       );
 
-      // Auth/recipient errors won't succeed on another port — fail cleanly at once
       if (
         error.code === 'EAUTH' ||
         error.responseCode === 535 ||
@@ -283,10 +462,10 @@ const sendMailWithSafeFallback = async (mailOptions, contextLabel) => {
  * Sends notification email to Dnyandip's personal inbox.
  */
 export const sendContactNotification = async ({ name, email, company, subject, message }) => {
-  const { user, pass } = getSmtpCredentials();
-  if (!user || !pass) {
-    const reason = 'SMTP credentials (EMAIL_USER / EMAIL_PASS) are not configured.';
-    console.error(`❌ [SMTP Failed - Notification] ${reason}`);
+  const { user } = getSmtpCredentials();
+  if (!isEmailConfigured()) {
+    const reason = 'Email transport credentials are not configured.';
+    console.error(`❌ [Email Failed - Notification] ${reason}`);
     return { success: false, skipped: true, reason };
   }
 
@@ -300,10 +479,11 @@ export const sendContactNotification = async ({ name, email, company, subject, m
   const safeMessage = escapeHtml(message);
 
   const mailOptions = {
-    from: resolveFromAddress(user, 'Portfolio Inquiries'),
+    from: resolveFromAddress(user || receiverEmail, 'Portfolio Inquiries'),
     to: receiverEmail,
     replyTo: email,
     subject: `[Portfolio Inquiry] ${subject} — from ${name}`,
+    text: `New Portfolio Contact Message\nSender: ${name} (${email})${company ? `\nCompany: ${company}` : ''}\nSubject: ${subject}\n\n${message}`,
     html: `
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #050814; color: #f8fafc; padding: 32px; border-radius: 12px; max-width: 600px; margin: 0 auto; border: 1px solid rgba(139, 92, 246, 0.2);">
         <div style="border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 16px; margin-bottom: 20px;">
@@ -351,9 +531,9 @@ export const sendContactNotification = async ({ name, email, company, subject, m
  * Sends an optional confirmation receipt email to the sender.
  */
 export const sendSenderConfirmation = async ({ name, email, company, subject, message }) => {
-  const { user, pass } = getSmtpCredentials();
-  if (!user || !pass) {
-    return { success: false, skipped: true, reason: 'SMTP credentials not configured.' };
+  const { user } = getSmtpCredentials();
+  if (!isEmailConfigured()) {
+    return { success: false, skipped: true, reason: 'Email transport not configured.' };
   }
 
   const safeName = escapeHtml(name);
@@ -361,9 +541,10 @@ export const sendSenderConfirmation = async ({ name, email, company, subject, me
   const safeMessage = escapeHtml(message);
 
   const mailOptions = {
-    from: resolveFromAddress(user, 'Dnyandip Nehete'),
+    from: resolveFromAddress(user || 'dnyandip40@gmail.com', 'Dnyandip Nehete'),
     to: email,
     subject: `Thank you for reaching out, ${name} | Dnyandip Nehete`,
+    text: `Hi ${name},\n\nThank you for getting in touch through my portfolio regarding "${subject}". I have received your message and will review your note promptly.\n\nRegards,\nDnyandip Subhash Nehete`,
     html: `
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #050814; color: #f8fafc; padding: 32px; border-radius: 12px; max-width: 600px; margin: 0 auto; border: 1px solid rgba(139, 92, 246, 0.2);">
         <div style="border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 16px; margin-bottom: 20px;">

@@ -67,40 +67,15 @@ export const Projects = ({ projects = verifiedProjects }) => {
       <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-sky-500/[0.04] rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-[1440px] xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
-        {/* Heading & Horizontal Carousel Navigation Arrows */}
-        <div className="relative mb-10 md:mb-12">
-          <SectionTitle
-            badge="Selected Showcase"
-            title="Featured"
-            highlight="Projects"
-            subtitle="Selected Showcase of Engineered Work & Case Studies"
-            className="!mb-0"
-          />
-
-          {filteredProjects.length > 0 && (
-            <div className="mt-4 md:mt-0 md:absolute md:right-0 md:bottom-0 flex items-center justify-end gap-1.5">
-              <button
-                type="button"
-                onClick={() => scrollRow('left')}
-                aria-label="Scroll featured projects left"
-                className="p-2 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 transition-colors cursor-pointer"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollRow('right')}
-                aria-label="Scroll featured projects right"
-                className="p-2 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 transition-colors cursor-pointer"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
-          )}
-        </div>
+        <SectionTitle
+          badge="Selected Showcase"
+          title="Featured"
+          highlight="Projects"
+          subtitle="Selected Showcase of Engineered Work & Case Studies"
+        />
 
         {/* Filter Controls Bar */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-8">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-4">
           {/* Category Tabs */}
           <div className="flex flex-wrap items-center gap-2">
             {projectCategories.map((cat) => {
@@ -133,6 +108,35 @@ export const Projects = ({ projects = verifiedProjects }) => {
               className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-slate-900/80 border border-slate-800 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-sky-500/50"
             />
           </div>
+        </div>
+
+        {/* Project Count & Horizontal Scroll Arrows (directly below search filter) */}
+        <div className="flex items-center justify-between gap-4 mb-4">
+          <p className="text-xs sm:text-sm text-slate-400">
+            Showing {filteredProjects.length} featured{' '}
+            {filteredProjects.length === 1 ? 'project' : 'projects'}
+          </p>
+
+          {filteredProjects.length > 0 && (
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => scrollRow('left')}
+                aria-label="Scroll featured projects left"
+                className="p-2 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollRow('right')}
+                aria-label="Scroll featured projects right"
+                className="p-2 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 transition-colors cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Single Horizontal Row Carousel (Matches Business Intelligence Card Design & Dimensions) */}
