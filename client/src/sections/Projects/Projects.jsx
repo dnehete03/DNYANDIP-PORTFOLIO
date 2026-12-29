@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, FolderGit2 } from 'lucide-react';
+import { Search, FolderGit2, ChevronLeft, ChevronRight } from 'lucide-react';
 import SectionTitle from '../../components/ui/SectionTitle';
 import ProjectCard from '../../components/cards/ProjectCard';
 import ProjectModal from '../../components/cards/ProjectModal';
@@ -27,6 +27,7 @@ export const Projects = ({ projects = verifiedProjects }) => {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeModalProject, setActiveModalProject] = useState(null);
+  const rowRef = useRef(null);
 
   const featuredList = projects.filter(
     (project) => project.featured !== false && !isExcelOrPowerBiProject(project)
@@ -51,21 +52,55 @@ export const Projects = ({ projects = verifiedProjects }) => {
     return matchesCategory && matchesSearch;
   });
 
+  const scrollRow = (direction) => {
+    if (!rowRef.current) return;
+    const distance = 360;
+    rowRef.current.scrollBy({
+      left: direction === 'left' ? -distance : distance,
+      behavior: 'smooth',
+    });
+  };
+
   return (
-    <section id="projects" className="py-24 relative overflow-hidden">
+    <section id="projects" className="py-16 md:py-20 relative overflow-hidden">
       {/* Subtle background depth */}
       <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-sky-500/[0.04] rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-[1440px] xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
-        <SectionTitle
-          badge="Selected Showcase"
-          title="Featured"
-          highlight="Projects"
-          subtitle="Engineered Work & Case Studies"
-        />
+        {/* Heading & Horizontal Carousel Navigation Arrows */}
+        <div className="relative mb-10 md:mb-12">
+          <SectionTitle
+            badge="Selected Showcase"
+            title="Featured"
+            highlight="Projects"
+            subtitle="Selected Showcase of Engineered Work & Case Studies"
+            className="!mb-0"
+          />
+
+          {filteredProjects.length > 0 && (
+            <div className="mt-4 md:mt-0 md:absolute md:right-0 md:bottom-0 flex items-center justify-end gap-1.5">
+              <button
+                type="button"
+                onClick={() => scrollRow('left')}
+                aria-label="Scroll featured projects left"
+                className="p-2 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollRow('right')}
+                aria-label="Scroll featured projects right"
+                className="p-2 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 transition-colors cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          )}
+        </div>
 
         {/* Filter Controls Bar */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-12">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-8">
           {/* Category Tabs */}
           <div className="flex flex-wrap items-center gap-2">
             {projectCategories.map((cat) => {
@@ -100,41 +135,46 @@ export const Projects = ({ projects = verifiedProjects }) => {
           </div>
         </div>
 
-        {/* Projects Grid */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
-          <AnimatePresence>
-            {filteredProjects.map((project) => (
-              <motion.div
-                key={project._id || project.id || project.slug}
-                layout
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.3 }}
+        {/* Single Horizontal Row Carousel (Matches Business Intelligence Card Design & Dimensions) */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={selectedCategory}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.22 }}
+          >
+            {filteredProjects.length > 0 ? (
+              <div
+                ref={rowRef}
+                className="flex flex-nowrap items-stretch gap-5 overflow-x-auto pb-3 snap-x snap-mandatory scroll-smooth"
               >
-                <ProjectCard
-                  project={project}
-                  onViewDetails={(p) => setActiveModalProject(p)}
-                />
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
-
-        {filteredProjects.length === 0 && (
-          <div className="text-center py-16 bg-white/[0.02] border border-white/5 rounded-2xl p-8">
-            <FolderGit2 className="w-10 h-10 text-slate-600 mx-auto mb-3" />
-            <h4 className="text-slate-300 font-heading font-semibold text-base">
-              No projects found matching criteria
-            </h4>
-            <p className="text-slate-500 text-xs mt-1">
-              Try adjusting your search query or switching categories.
-            </p>
-          </div>
-        )}
+                {filteredProjects.map((project) => (
+                  <div
+                    key={project._id || project.id || project.slug}
+                    className="flex-none w-[280px] sm:w-[320px] lg:w-[340px] snap-start flex"
+                  >
+                    <ProjectCard
+                      project={project}
+                      compact
+                      onViewDetails={(p) => setActiveModalProject(p)}
+                    />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-14 bg-white/[0.02] border border-white/5 rounded-2xl p-8">
+                <FolderGit2 className="w-10 h-10 text-slate-600 mx-auto mb-3" />
+                <h4 className="text-slate-300 font-heading font-semibold text-base">
+                  No projects found matching criteria
+                </h4>
+                <p className="text-slate-500 text-xs mt-1">
+                  Try adjusting your search query or switching categories.
+                </p>
+              </div>
+            )}
+          </motion.div>
+        </AnimatePresence>
       </div>
 
       {/* Project Case Study Modal */}

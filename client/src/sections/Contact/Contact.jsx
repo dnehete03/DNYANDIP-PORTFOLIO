@@ -23,7 +23,6 @@ export const Contact = ({ profile = personalInfo }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null); // 'success' | 'error' | null
   const [statusMessage, setStatusMessage] = useState('');
-  const [emailDelivered, setEmailDelivered] = useState(true);
 
   const {
     register,
@@ -40,14 +39,9 @@ export const Contact = ({ profile = personalInfo }) => {
     try {
       const response = await sendContactMessageAPI(data);
       if (response && response.success === true && response.data?.id) {
-        const wasEmailSent = response.data.emailSent === true;
-        setEmailDelivered(wasEmailSent);
         setSubmitStatus('success');
         setStatusMessage(
-          response.message ||
-            (wasEmailSent
-              ? 'Thank you! Your message has been saved and dispatched via email.'
-              : 'Your message has been saved securely in the database.')
+          'Thank you for reaching out! Your message has been received successfully. I appreciate your interest and will get back to you soon.'
         );
         reset();
 
@@ -69,9 +63,15 @@ export const Contact = ({ profile = personalInfo }) => {
     } catch (error) {
       console.warn('[Contact Error]:', error);
       setSubmitStatus('error');
+      const status = error.response?.status;
+      const clientSafeMessage =
+        status === 400 || status === 429
+          ? error.response?.data?.message
+          : null;
       setStatusMessage(
-        error.response?.data?.message ||
-          'Could not reach server. Please email directly at ' + profile.email
+        clientSafeMessage ||
+          'Unable to submit your message right now. Please try again shortly or reach out directly at ' +
+            profile.email
       );
     } finally {
       setIsSubmitting(false);
@@ -190,7 +190,7 @@ export const Contact = ({ profile = personalInfo }) => {
                 Send a Message
               </h3>
               <p className="text-slate-400 text-sm mb-6">
-                Your message is securely stored in MongoDB and dispatches an instant notification.
+                Have an inquiry or opportunity? Send a direct message below and I will respond promptly.
               </p>
 
               {/* Status Alert */}
@@ -198,11 +198,7 @@ export const Contact = ({ profile = personalInfo }) => {
                 <div className="mb-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-start gap-3 text-sm">
                   <CheckCircle className="w-5 h-5 shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-semibold">
-                      {emailDelivered
-                        ? 'Message Saved & Email Sent!'
-                        : 'Message Saved to Database'}
-                    </p>
+                    <p className="font-semibold">Message Received</p>
                     <p className="text-xs text-emerald-300/80 mt-0.5">{statusMessage}</p>
                   </div>
                 </div>

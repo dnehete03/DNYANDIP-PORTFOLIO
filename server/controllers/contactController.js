@@ -143,7 +143,7 @@ export const submitContactMessage = async (req, res, next) => {
       console.log(`💾 [Contact Saved to Backup]: Message from "${name}" preserved on disk (ID: ${savedId})`);
     }
 
-    // 5. Email notifications (Message is already safely stored in MongoDB/backup)
+    // 5. Email notification flow (Message is already safely saved in DB/backup)
     const cleanPayload = {
       name: name.trim(),
       email: email.trim().toLowerCase(),
@@ -152,41 +152,23 @@ export const submitContactMessage = async (req, res, next) => {
       message: message.trim(),
     };
 
-    const [notificationOutcome, confirmationOutcome] = await Promise.allSettled([
-      sendContactNotification(cleanPayload),
-      sendSenderConfirmation(cleanPayload),
-    ]);
+    const notificationResult = await sendContactNotification(cleanPayload);
 
-    const notificationResult =
-      notificationOutcome.status === 'fulfilled'
-        ? notificationOutcome.value
-        : { success: false, error: notificationOutcome.reason?.message || 'Unexpected email error' };
+    // Trigger optional confirmation email asynchronously only after notification attempt finishes
+    if (notificationResult?.success) {
+      sendSenderConfirmation(cleanPayload).catch((err) => {
+        console.error('⚠️ [SMTP Confirmation Error]:', err.message);
+      });
+    }
 
-    const confirmationResult =
-      confirmationOutcome.status === 'fulfilled'
-        ? confirmationOutcome.value
-        : { success: false, error: confirmationOutcome.reason?.message || 'Unexpected confirmation error' };
-
-    const emailSent = Boolean(notificationResult?.success);
-    const confirmationSent = Boolean(confirmationResult?.success);
-
-    // 6. Return verified HTTP 201 response reflecting exact storage and email delivery status
+    // 6. Return recruiter-safe HTTP 201 response (never expose DB, SMTP, or internal status to recruiters)
     return res.status(201).json({
       success: true,
-      message: emailSent
-        ? 'Thank you! Your message has been received, saved in MongoDB, and dispatched via email. I will get back to you shortly.'
-        : 'Your message has been saved securely in MongoDB, though the email notification could not be sent right now.',
+      message:
+        'Thank you for reaching out! Your message has been received successfully. I appreciate your interest and will get back to you soon.',
       data: {
         id: savedId,
-        storage: storageMethod,
         createdAt: savedCreatedAt,
-        emailSent,
-        confirmationSent,
-        emailStatus: emailSent
-          ? 'delivered'
-          : notificationResult?.skipped
-          ? 'not_configured'
-          : 'failed',
       },
     });
   } catch (error) {
