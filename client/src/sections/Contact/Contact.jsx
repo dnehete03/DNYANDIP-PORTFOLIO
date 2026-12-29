@@ -91,10 +91,10 @@ export const Contact = ({ profile = personalInfo }) => {
           subtitle="Have a question, MERN Stack or Data Analytics opportunity, or project inquiry? Drop a direct message below."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Left Column: Direct Info Cards */}
-          <div className="lg:col-span-5 space-y-4">
-            <GlassCard className="p-6 md:p-8 space-y-6">
+          <div className="lg:col-span-6 flex">
+            <GlassCard className="p-6 md:p-8 flex flex-col justify-between h-full w-full gap-6">
               <div>
                 <span className="text-xs font-semibold uppercase tracking-wider text-sky-400 font-heading">
                   Get In Touch
@@ -184,8 +184,8 @@ export const Contact = ({ profile = personalInfo }) => {
           </div>
 
           {/* Right Column: Contact Form */}
-          <div className="lg:col-span-7">
-            <GlassCard className="p-7 md:p-10 border-slate-800">
+          <div className="lg:col-span-6 flex">
+            <GlassCard className="p-6 md:p-8 border-slate-800 flex flex-col justify-between h-full w-full">
               <h3 className="text-2xl font-heading font-bold text-white mb-2">
                 Send a Message
               </h3>

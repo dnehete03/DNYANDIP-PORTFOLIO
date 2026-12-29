@@ -34,11 +34,11 @@ export const About = ({ profile = personalInfo }) => {
                 <span>Professional Summary</span>
               </div>
               <h3 className="text-2xl md:text-3xl font-heading font-bold text-white tracking-tight leading-snug">
-                MERN Stack Development &amp; Data-Driven Analytics
+                MERN Stack &amp; Data Analytics
               </h3>
               <p className="mt-4 text-slate-400 text-sm md:text-base leading-relaxed">
                 {profile.about ||
-                  'I am Dnyandip Subhash Nehete, an Integrated MCA graduate (CGPA 8.94/10) from the Institute of Management and Research, Jalgaon, based in Pune, India. I combine MERN Stack development skills (MongoDB, Express.js, React.js, Node.js, REST APIs, and responsive UI engineering) with practical Data Analytics skills across SQL, Python, Power BI, Tableau, and MS Excel, alongside ongoing Data Science with AI & ML training.'}
+                  'I am Dnyandip Subhash Nehete, an Integrated MCA graduate (2026, CGPA 8.94/10) from the Institute of Management and Research, Jalgaon, based in Pune, India. My portfolio focuses on MERN Stack & Data Analytics — combining full-stack development (MongoDB, Express.js, React.js, Node.js, TypeScript, REST APIs) with practical data analytics and visualization (SQL, Python, Power BI, Tableau, and MS Excel).'}
               </p>
               <p className="mt-3 text-slate-400 text-sm md:text-base leading-relaxed">
                 On the software engineering side, I completed a Gen AI &amp; Frontend Internship at DigitalSpring, Pune, built the CodeCraft Projects full-stack marketplace (MERN + TypeScript with JWT auth), and worked as Frontend Developer on the 3PL Supply Chain Control Tower (React, TypeScript, FastAPI, PostgreSQL &amp; RAG chatbot). On the analytics side, I built the Swiggy Sales Analysis Dashboard (197,430 records in MS Excel), Mobile Sales Analysis Dashboard (Power BI &amp; DAX), and CodeCraft Sales Analytics (Power BI), while pursuing Data Science with AI &amp; ML training at Yes Infotech, Pune.
@@ -82,7 +82,7 @@ export const About = ({ profile = personalInfo }) => {
                   <h4 className="text-sm font-heading font-bold text-slate-50 leading-tight">
                     {profile.shortName || profile.name}
                   </h4>
-                  <p className="text-xs text-sky-400 font-medium mt-0.5">MERN Stack &amp; Aspiring Data Analyst</p>
+                  <p className="text-xs text-sky-400 font-medium mt-0.5">MERN Stack &amp; Data Analytics</p>
                   <p className="text-[11px] text-slate-400">{profile.location || 'Pune, India'}</p>
                 </div>
               </div>

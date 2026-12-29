@@ -28,7 +28,7 @@ export const Footer = () => {
                   Dnyandip Nehete
                 </span>
                 <span className="block text-xs text-sky-400 font-medium">
-                  MERN Stack Developer &amp; Data Analyst
+                  MERN Stack &amp; Data Analytics
                 </span>
               </div>
             </div>

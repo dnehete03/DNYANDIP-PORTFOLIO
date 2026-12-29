@@ -549,7 +549,7 @@ export const sendSenderConfirmation = async ({ name, email, company, subject, me
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #050814; color: #f8fafc; padding: 32px; border-radius: 12px; max-width: 600px; margin: 0 auto; border: 1px solid rgba(139, 92, 246, 0.2);">
         <div style="border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 16px; margin-bottom: 20px;">
           <h2 style="color: #a78bfa; margin: 0; font-size: 20px; font-weight: 700;">Thank You for Your Message</h2>
-          <p style="color: #94a3b8; font-size: 13px; margin: 4px 0 0 0;">Dnyandip Nehete — MERN Stack Developer &amp; Aspiring Data Analyst</p>
+          <p style="color: #94a3b8; font-size: 13px; margin: 4px 0 0 0;">Dnyandip Nehete — MERN Stack &amp; Data Analytics</p>
         </div>
 
         <p style="color: #e2e8f0; font-size: 14px; line-height: 1.6;">
@@ -571,7 +571,7 @@ export const sendSenderConfirmation = async ({ name, email, company, subject, me
         <div style="border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 16px; margin-top: 24px;">
           <p style="color: #f1f5f9; font-size: 13px; font-weight: 600; margin: 0;">Warm regards,</p>
           <p style="color: #a78bfa; font-size: 14px; font-weight: 700; margin: 4px 0 2px 0;">Dnyandip Subhash Nehete</p>
-          <p style="color: #64748b; font-size: 12px; margin: 0;">MERN Stack Developer &amp; Aspiring Data Analyst • Pune, Maharashtra, India</p>
+          <p style="color: #64748b; font-size: 12px; margin: 0;">MERN Stack &amp; Data Analytics • Pune, Maharashtra, India</p>
         </div>
       </div>
     `,

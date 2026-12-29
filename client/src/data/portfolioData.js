@@ -8,17 +8,17 @@ export const personalInfo = {
   name: "Dnyandip Subhash Nehete",
   shortName: "Dnyandip Nehete",
   initials: "DN",
-  role: "MERN Stack Developer & Aspiring Data Analyst",
+  role: "MERN Stack & Data Analytics",
   rotatingSubtitles: [
     "MERN Stack Developer",
     "Aspiring Data Analyst",
     "Data Science with AI & ML Trainee",
     "React, Node.js, Power BI & SQL",
   ],
-  subRole: "MERN Stack Developer & Aspiring Data Analyst • MongoDB, Express, React, Node.js, SQL, Python, Power BI & Excel",
+  subRole: "MERN Stack & Data Analytics • MongoDB, Express, React, Node.js, SQL, Python, Power BI & Excel",
   tagline: "Building full-stack MERN web applications and turning raw data into clear business insights with SQL, Python, Power BI, Tableau, and MS Excel.",
   bio: "Integrated MCA graduate (CGPA 8.94/10) and aspiring MERN Stack Developer & Data Analyst with hands-on skills in MongoDB, Express.js, React.js, Node.js, SQL, Python, Power BI, Tableau, and MS Excel. Built full-stack MERN applications and interactive sales dashboards, and currently pursuing Data Science with AI and ML training at Yes Infotech, Pune.",
-  about: "I am Dnyandip Subhash Nehete, an Integrated MCA graduate (CGPA 8.94/10) from the Institute of Management and Research, Jalgaon, based in Pune, India. I combine MERN Stack development skills (MongoDB, Express.js, React.js, Node.js, REST APIs, and responsive UI engineering) with practical Data Analytics skills across SQL, Python, Power BI, Tableau, and MS Excel, alongside ongoing Data Science with AI & ML training.",
+  about: "I am Dnyandip Subhash Nehete, an Integrated MCA graduate (2026, CGPA 8.94/10) from the Institute of Management and Research, Jalgaon, based in Pune, India. My portfolio focuses on MERN Stack & Data Analytics — combining full-stack development (MongoDB, Express.js, React.js, Node.js, TypeScript, REST APIs) with practical data analytics and visualization (SQL, Python, Power BI, Tableau, and MS Excel).",
   location: "Pune, Maharashtra, India",
   address: "D1 403, Kul Ecoloch, Mahalunge, Pune, MH, India 411045",
   email: "dnyandip40@gmail.com",
@@ -84,6 +84,8 @@ export const verifiedSkills = [
 
   // 5. Programming
   { id: 'pr1', name: 'Python (Basic)', category: 'programming', level: 'Basic', icon: 'Terminal', featured: true },
+  { id: 'pr2', name: 'C Programming', category: 'programming', level: 'Certified (A+)', icon: 'Terminal', featured: true },
+  { id: 'pr3', name: 'C++ Programming', category: 'programming', level: 'Certified (A+)', icon: 'Code2', featured: true },
 
   // 6. Data Science and AI (Existing preserved)
   { id: 'ai1', name: 'Machine Learning (Basics)', category: 'data-science-ai', level: 'Learning', icon: 'Brain', featured: true },

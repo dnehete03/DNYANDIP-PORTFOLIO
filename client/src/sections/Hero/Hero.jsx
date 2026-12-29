@@ -259,7 +259,7 @@ export const Hero = ({ profile = personalInfo }) => {
                   className="absolute -top-3.5 left-3 sm:-top-4 sm:left-4 z-30 px-3.5 py-1.5 rounded-full bg-[#101827]/95 border border-slate-700 backdrop-blur-md shadow-lg shadow-black/50 flex items-center gap-2 text-xs font-semibold text-sky-300"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-teal-400" />
-                  <span>MERN &amp; Data Analyst</span>
+                  <span>MERN Stack &amp; Data Analytics</span>
                 </motion.div>
 
                 {/* Floating Bottom Status Badge */}
@@ -285,7 +285,7 @@ export const Hero = ({ profile = personalInfo }) => {
 
                     <img
                       src={profile.avatar || '/images/dnyandip-profile.jpg'}
-                      alt={`${profile.name || 'Dnyandip Subhash Nehete'} - MERN Stack Developer & Aspiring Data Analyst`}
+                      alt={`${profile.name || 'Dnyandip Subhash Nehete'} - MERN Stack & Data Analytics`}
                       className="w-full h-full object-cover object-top scale-[1.04] filter brightness-[1.02] contrast-[1.02] transition-transform duration-700 group-hover:scale-[1.08]"
                       loading="eager"
                     />

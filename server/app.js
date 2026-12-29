@@ -45,6 +45,7 @@ const envOrigins = [process.env.CLIENT_URL, process.env.CORS_ORIGIN]
 
 const allowedOrigins = new Set([
   ...envOrigins,
+  'https://dnyandip-portfolio.vercel.app',
   'https://dnyandip-portfolio-t7bo.vercel.app',
   'http://localhost:3000',
   'http://127.0.0.1:3000',
