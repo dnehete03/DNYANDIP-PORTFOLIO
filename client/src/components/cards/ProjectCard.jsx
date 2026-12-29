@@ -3,29 +3,58 @@ import { motion } from 'framer-motion';
 import { ExternalLink, Github, ArrowUpRight, Layers, Table, BarChart2 } from 'lucide-react';
 import GlassCard from '../ui/GlassCard';
 
-export const ProjectCard = ({ project, onViewDetails }) => {
-  const getCategoryBadge = (category, projectType) => {
-    if (category === 'data-analytics' || category === 'excel-dashboard') {
+export const ProjectCard = ({ project, onViewDetails, compact = false }) => {
+  const isExcel =
+    project.biCategory === 'excel' ||
+    project.isExcelProject === true ||
+    project.projectType?.toLowerCase().includes('excel');
+
+  const isPowerBi =
+    project.biCategory === 'power-bi' ||
+    project.projectType?.toLowerCase().includes('power bi');
+
+  const getCategoryBadge = () => {
+    if (isExcel) {
       return {
-        label: projectType || 'Data Analytics & Dashboards',
+        label: 'MS EXCEL DASHBOARD',
+        icon: Table,
+        color:
+          'text-emerald-300 bg-[#051B11]/95 border-emerald-400/50 shadow-md shadow-black/50',
+      };
+    }
+    if (isPowerBi) {
+      return {
+        label: 'POWER BI DASHBOARD',
+        icon: BarChart2,
+        color:
+          'text-amber-300 bg-[#1B1304]/95 border-amber-400/55 shadow-md shadow-black/50',
+      };
+    }
+    if (project.category === 'data-analytics' || project.category === 'excel-dashboard') {
+      return {
+        label: project.projectType || 'ANALYTICS DASHBOARD',
         icon: BarChart2,
         color: 'text-teal-300 bg-[#0B1424]/90 border-teal-500/35',
       };
     }
     return {
-      label: projectType || 'Web Development',
+      label: project.projectType || 'Web Development',
       icon: Layers,
       color: 'text-sky-300 bg-[#0B1424]/90 border-sky-500/35',
     };
   };
 
-  const badge = getCategoryBadge(project.category, project.projectType);
+  const badge = getCategoryBadge();
   const BadgeIcon = badge.icon;
 
   return (
-    <GlassCard className="group flex flex-col h-full">
+    <GlassCard className="group flex flex-col h-full w-full">
       {/* Thumbnail area */}
-      <div className="relative w-full h-48 md:h-52 overflow-hidden bg-slate-950/80">
+      <div
+        className={`relative w-full overflow-hidden bg-slate-950/80 ${
+          compact ? 'h-36 sm:h-40' : 'h-48 md:h-52'
+        }`}
+      >
         {project.image ? (
           <img
             src={project.image}
@@ -42,15 +71,15 @@ export const ProjectCard = ({ project, onViewDetails }) => {
         )}
 
         {/* Overlay gradient */}
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/15 to-transparent opacity-85" />
 
         {/* Category tag */}
-        <div className="absolute top-3 left-3">
+        <div className="absolute top-3 left-3 max-w-[calc(100%-3.75rem)]">
           <span
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border backdrop-blur-md ${badge.color}`}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide border backdrop-blur-md truncate ${badge.color}`}
           >
-            <BadgeIcon className="w-3.5 h-3.5" />
-            {badge.label}
+            <BadgeIcon className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate">{badge.label}</span>
           </span>
         </div>
 
@@ -84,29 +113,49 @@ export const ProjectCard = ({ project, onViewDetails }) => {
       </div>
 
       {/* Body Content */}
-      <div className="p-5 md:p-6 flex flex-col flex-grow justify-between">
+      <div
+        className={`flex flex-col flex-grow justify-between ${
+          compact ? 'p-4' : 'p-5 md:p-6'
+        }`}
+      >
         <div>
-          <h3 className="text-xl font-heading font-bold text-slate-50 group-hover:text-sky-300 transition-colors line-clamp-1">
+          <h3
+            className={`font-heading font-bold text-slate-50 group-hover:text-sky-300 transition-colors line-clamp-1 ${
+              compact ? 'text-base sm:text-lg' : 'text-xl'
+            }`}
+          >
             {project.title}
           </h3>
-          <p className="mt-2.5 text-slate-400 text-sm line-clamp-2 leading-relaxed">
+          <p
+            className={`text-slate-400 line-clamp-2 leading-relaxed ${
+              compact ? 'mt-1.5 text-xs sm:text-sm' : 'mt-2.5 text-sm'
+            }`}
+          >
             {project.description}
           </p>
 
           {/* Tech tags */}
           {project.techStack && project.techStack.length > 0 && (
-            <div className="mt-4 flex flex-wrap gap-1.5">
-              {project.techStack.slice(0, 4).map((tech, idx) => (
-                <span
-                  key={idx}
-                  className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-white/[0.04] text-slate-300 border border-white/5"
-                >
-                  {tech}
-                </span>
-              ))}
-              {project.techStack.length > 4 && (
+            <div className={`${compact ? 'mt-3' : 'mt-4'} flex flex-wrap gap-1.5`}>
+              {project.techStack.slice(0, compact ? 3 : 4).map((tech, idx) => {
+                const isPrimaryBiTech = idx === 0 && (isExcel || isPowerBi);
+                const techClass = isPrimaryBiTech
+                  ? isExcel
+                    ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35 font-semibold'
+                    : 'bg-amber-500/15 text-amber-300 border-amber-500/35 font-semibold'
+                  : 'bg-white/[0.04] text-slate-300 border-white/5 font-medium';
+                return (
+                  <span
+                    key={idx}
+                    className={`px-2 py-0.5 rounded-md text-[11px] border ${techClass}`}
+                  >
+                    {tech}
+                  </span>
+                );
+              })}
+              {project.techStack.length > (compact ? 3 : 4) && (
                 <span className="px-1.5 py-0.5 rounded-md text-[11px] font-medium bg-white/[0.02] text-slate-400">
-                  +{project.techStack.length - 4}
+                  +{project.techStack.length - (compact ? 3 : 4)}
                 </span>
               )}
             </div>
@@ -114,13 +163,17 @@ export const ProjectCard = ({ project, onViewDetails }) => {
         </div>
 
         {/* Footer trigger */}
-        <div className="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2">
+        <div
+          className={`${
+            compact ? 'mt-3.5 pt-3' : 'mt-5 pt-4'
+          } border-t border-slate-800/80 flex items-center justify-between gap-2`}
+        >
           <button
             type="button"
             onClick={() => onViewDetails(project)}
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-400 hover:text-teal-300 transition-colors group/btn cursor-pointer font-heading"
           >
-            <span>View Details</span>
+            <span>View Project</span>
             <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
           </button>
 

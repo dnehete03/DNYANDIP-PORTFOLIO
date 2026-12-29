@@ -21,6 +21,7 @@ import {
   ShieldCheck,
   Server,
   Code2,
+  Download,
 } from 'lucide-react';
 import Button from '../ui/Button';
 
@@ -71,14 +72,28 @@ export const ProjectModal = ({ project, onClose }) => {
               <div className="flex items-center gap-2">
                 <span
                   className={`text-xs uppercase tracking-wider font-semibold ${
-                    isAnalytics ? 'text-teal-400' : 'text-sky-400'
+                    isExcel
+                      ? 'text-emerald-400'
+                      : project.biCategory === 'power-bi'
+                      ? 'text-amber-400'
+                      : isAnalytics
+                      ? 'text-teal-400'
+                      : 'text-sky-400'
                   }`}
                 >
                   {project.projectType || project.category.replace('-', ' ')}
                 </span>
                 {isAnalytics && (
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-teal-500/15 text-teal-300 border border-teal-500/30">
-                    {isExcel ? 'Interactive Excel Model' : `${project.primaryTool || 'Power BI & DAX'} Dashboard`}
+                  <span
+                    className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${
+                      isExcel
+                        ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                        : project.biCategory === 'power-bi'
+                        ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+                        : 'bg-teal-500/15 text-teal-300 border-teal-500/30'
+                    }`}
+                  >
+                    {isExcel ? 'MS EXCEL' : project.biCategory === 'power-bi' ? 'POWER BI' : (project.primaryTool || 'BI Report')}
                   </span>
                 )}
               </div>
@@ -457,6 +472,16 @@ export const ProjectModal = ({ project, onClose }) => {
               Dnyandip Nehete Portfolio • Data Analytics Showcase
             </span>
             <div className="flex items-center gap-3 ml-auto">
+              {project.pbixUrl && (
+                <a
+                  href={project.pbixUrl}
+                  download
+                >
+                  <Button variant="primary" size="sm" icon={Download}>
+                    Download PBIX
+                  </Button>
+                </a>
+              )}
               {project.githubUrl && (
                 <a
                   href={project.githubUrl}

@@ -24,6 +24,9 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 
+// Trust Render / reverse proxy headers (required for accurate IP & express-rate-limit)
+app.set('trust proxy', 1);
+
 // Security Headers
 app.use(
   helmet({
@@ -31,24 +34,48 @@ app.use(
   })
 );
 
-// CORS
-const clientUrl = process.env.CLIENT_URL || 'http://localhost:3000';
-app.use(
-  cors({
-    origin: [
-      clientUrl,
-      'http://localhost:3000',
-      'http://127.0.0.1:3000',
-      'http://localhost:3001',
-      'http://localhost:5173',
-      'http://127.0.0.1:5173',
-      'http://localhost:5174',
-    ],
-    credentials: true,
-    methods: ['GET', 'POST', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
-  })
-);
+// CORS (supports localhost dev, Render-configured CLIENT_URL(s), and Vercel deployments)
+const normalizeOrigin = (url) => (url || '').trim().replace(/\/+$/, '');
+const envOrigins = [process.env.CLIENT_URL, process.env.CORS_ORIGIN]
+  .filter(Boolean)
+  .flatMap((val) => val.split(','))
+  .map(normalizeOrigin)
+  .filter(Boolean);
+
+const allowedOrigins = new Set([
+  ...envOrigins,
+  'https://dnyandip-portfolio-t7bo.vercel.app',
+  'http://localhost:3000',
+  'http://127.0.0.1:3000',
+  'http://localhost:3001',
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  'http://localhost:5174',
+]);
+
+const vercelPreviewOriginPattern =
+  /^https:\/\/dnyandip-portfolio(?:-[a-z0-9-]+)?\.vercel\.app$/i;
+
+const corsOptions = {
+  origin: (origin, callback) => {
+    // Allow non-browser / same-origin requests with no Origin header
+    if (!origin) return callback(null, true);
+
+    const normalized = normalizeOrigin(origin);
+    if (allowedOrigins.has(normalized) || vercelPreviewOriginPattern.test(normalized)) {
+      return callback(null, true);
+    }
+
+    console.warn(`[CORS Blocked]: Origin not allowed -> ${origin}`);
+    return callback(null, false);
+  },
+  credentials: true,
+  methods: ['GET', 'POST', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+};
+
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 
 // Logging
 if (process.env.NODE_ENV === 'development') {
@@ -85,6 +112,15 @@ const contactLimiter = rateLimit({
   },
 });
 app.use('/api/contact', contactLimiter);
+
+// Root status endpoint
+app.get('/', (req, res) => {
+  res.status(200).json({
+    service: 'Dnyandip Portfolio API',
+    status: 'online',
+    health: '/api/health',
+  });
+});
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {

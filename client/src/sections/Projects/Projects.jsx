@@ -6,22 +6,40 @@ import ProjectCard from '../../components/cards/ProjectCard';
 import ProjectModal from '../../components/cards/ProjectModal';
 import { projectCategories, verifiedProjects } from '../../data/portfolioData';
 
+const isExcelOrPowerBiProject = (project) => {
+  if (project.biCategory === 'excel' || project.biCategory === 'power-bi') {
+    return true;
+  }
+  if (project.isExcelProject === true || project.category === 'excel-dashboard') {
+    return true;
+  }
+  const tool = (project.primaryTool || '').toLowerCase();
+  const type = (project.projectType || '').toLowerCase();
+  return (
+    tool.includes('excel') ||
+    tool.includes('power bi') ||
+    type.includes('excel') ||
+    type.includes('power bi')
+  );
+};
+
 export const Projects = ({ projects = verifiedProjects }) => {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeModalProject, setActiveModalProject] = useState(null);
 
-  const filteredProjects = projects.filter((project) => {
+  const featuredList = projects.filter(
+    (project) => project.featured !== false && !isExcelOrPowerBiProject(project)
+  );
+
+  const filteredProjects = featuredList.filter((project) => {
     const matchesCategory =
       selectedCategory === 'all' ||
-      project.category === selectedCategory ||
       (selectedCategory === 'web-dev' &&
         (project.category === 'web-dev' ||
           project.category === 'fullstack' ||
-          project.category === 'aiml')) ||
-      (selectedCategory === 'data-analytics' &&
-        (project.category === 'data-analytics' ||
-          project.category === 'excel-dashboard'));
+          project.category === 'software-dev' ||
+          project.category === 'aiml'));
 
     const matchesSearch =
       project.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -40,10 +58,10 @@ export const Projects = ({ projects = verifiedProjects }) => {
 
       <div className="max-w-[1440px] xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
         <SectionTitle
-          badge="Featured Projects"
-          title="Engineered Work &"
-          highlight="Case Studies"
-          subtitle="Explore full-stack MERN & web applications alongside Data Analytics & BI dashboard projects."
+          badge="Selected Showcase"
+          title="Featured"
+          highlight="Projects"
+          subtitle="Engineered Work & Case Studies"
         />
 
         {/* Filter Controls Bar */}
@@ -110,14 +128,10 @@ export const Projects = ({ projects = verifiedProjects }) => {
           <div className="text-center py-16 bg-white/[0.02] border border-white/5 rounded-2xl p-8">
             <FolderGit2 className="w-10 h-10 text-slate-600 mx-auto mb-3" />
             <h4 className="text-slate-300 font-heading font-semibold text-base">
-              {selectedCategory === 'data-analytics'
-                ? 'Data Analytics Projects Ready for Upload'
-                : 'No projects found matching criteria'}
+              No projects found matching criteria
             </h4>
             <p className="text-slate-500 text-xs mt-1">
-              {selectedCategory === 'data-analytics'
-                ? 'Curating verified business intelligence models and visual case studies.'
-                : 'Try adjusting your search query or switching categories.'}
+              Try adjusting your search query or switching categories.
             </p>
           </div>
         )}

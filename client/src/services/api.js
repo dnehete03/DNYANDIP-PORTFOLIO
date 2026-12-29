@@ -8,9 +8,24 @@ import {
   verifiedCertifications,
 } from '../data/portfolioData';
 
+const PRODUCTION_API_URL = 'https://dnyandip-portfolio-api.onrender.com/api';
+
+const resolveApiBaseUrl = () => {
+  const raw = (import.meta.env.VITE_API_URL || '').trim();
+
+  // In local dev, keep '/api' so Vite's dev proxy routes to localhost:5001.
+  // In production builds (Vercel), route to the deployed Render API even if VITE_API_URL is unset or '/api'.
+  if (!raw || raw === '/api' || raw === '/api/') {
+    return import.meta.env.PROD ? PRODUCTION_API_URL : '/api';
+  }
+
+  const normalized = raw.replace(/\/+$/, '');
+  return normalized.endsWith('/api') ? normalized : `${normalized}/api`;
+};
+
 const API = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api',
-  timeout: 10000,
+  baseURL: resolveApiBaseUrl(),
+  timeout: 30000,
 });
 
 // ===================== PROFILE =====================
@@ -113,7 +128,9 @@ export const fetchCertifications = async () => {
 
 // ===================== CONTACT =====================
 export const sendContactMessageAPI = async (payload) => {
-  const res = await API.post('/contact', payload);
+  const res = await API.post('/contact', payload, {
+    timeout: 45000,
+  });
   return res.data;
 };
 

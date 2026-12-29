@@ -266,9 +266,9 @@ export const Hero = ({ profile = personalInfo }) => {
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(56,189,248,0.12),transparent_70%)] pointer-events-none" />
 
                     <img
-                      src={profile.avatar || '/images/dnyandip-profile.png'}
-                      alt={`${profile.name || 'Dnyandip Subhash Nehete'} - Aspiring Data Analyst & Data Scientist`}
-                      className="w-full h-full object-cover object-top filter brightness-[1.02] contrast-[1.02] transition-transform duration-700 group-hover:scale-105"
+                      src={profile.avatar || '/images/dnyandip-profile.jpg'}
+                      alt={`${profile.name || 'Dnyandip Subhash Nehete'} - MERN Stack Developer & Aspiring Data Analyst`}
+                      className="w-full h-full object-cover object-top scale-[1.04] filter brightness-[1.02] contrast-[1.02] transition-transform duration-700 group-hover:scale-[1.08]"
                       loading="eager"
                     />
 

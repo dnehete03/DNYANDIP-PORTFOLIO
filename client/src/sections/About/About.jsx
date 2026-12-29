@@ -38,10 +38,10 @@ export const About = ({ profile = personalInfo }) => {
               </h3>
               <p className="mt-4 text-slate-400 text-sm md:text-base leading-relaxed">
                 {profile.about ||
-                  'I am Dnyandip Subhash Nehete, an Integrated MCA graduate (CGPA 8.94/10) from the Institute of Management and Research, Jalgaon, based in Pune, India. I combine full-stack MERN Stack development skills (MongoDB, Express.js, React.js, Node.js, REST APIs, and responsive UI engineering) with practical Data Analytics and Data Science experience across SQL, Python, Power BI, Tableau, and MS Excel.'}
+                  'I am Dnyandip Subhash Nehete, an Integrated MCA graduate (CGPA 8.94/10) from the Institute of Management and Research, Jalgaon, based in Pune, India. I combine MERN Stack development skills (MongoDB, Express.js, React.js, Node.js, REST APIs, and responsive UI engineering) with practical Data Analytics skills across SQL, Python, Power BI, Tableau, and MS Excel, alongside ongoing Data Science with AI & ML training.'}
               </p>
               <p className="mt-3 text-slate-400 text-sm md:text-base leading-relaxed">
-                On the software engineering side, I completed a Gen AI &amp; Frontend Internship at DigitalSpring, Pune and built full-stack applications including CodeCraft Projects (MERN + TypeScript marketplace with JWT auth) and the 3PL Supply Chain Control Tower (React, TypeScript, FastAPI, PostgreSQL &amp; RAG chatbot). On the analytics side, I engineered the Swiggy Sales Analysis Dashboard (197,430 records in Excel) and Mobile Sales Analysis Dashboard (Power BI &amp; DAX), while continuing Data Science with AI &amp; ML training at Yes Infotech, Pune.
+                On the software engineering side, I completed a Gen AI &amp; Frontend Internship at DigitalSpring, Pune, built the CodeCraft Projects full-stack marketplace (MERN + TypeScript with JWT auth), and worked as Frontend Developer on the 3PL Supply Chain Control Tower (React, TypeScript, FastAPI, PostgreSQL &amp; RAG chatbot). On the analytics side, I built the Swiggy Sales Analysis Dashboard (197,430 records in MS Excel), Mobile Sales Analysis Dashboard (Power BI &amp; DAX), and Sales &amp; Orders Analytics Dashboard (Power BI), while pursuing Data Science with AI &amp; ML training at Yes Infotech, Pune.
               </p>
             </div>
 
@@ -72,9 +72,9 @@ export const About = ({ profile = personalInfo }) => {
               <div className="flex items-center gap-3.5 mb-5 pb-5 border-b border-slate-800/80">
                 <div className="relative w-14 h-14 rounded-2xl overflow-hidden border border-sky-500/30 shadow-md shadow-black/40 shrink-0 bg-[#0B111E] p-0.5 bg-gradient-to-tr from-sky-500/30 to-teal-400/30">
                   <img
-                    src={profile.avatar || '/images/dnyandip-profile.png'}
+                    src={profile.avatar || '/images/dnyandip-profile.jpg'}
                     alt={profile.name || 'Dnyandip Subhash Nehete'}
-                    className="w-full h-full object-cover object-top rounded-[14px]"
+                    className="w-full h-full object-cover object-top scale-[1.04] rounded-[14px]"
                     loading="lazy"
                   />
                 </div>
@@ -82,7 +82,7 @@ export const About = ({ profile = personalInfo }) => {
                   <h4 className="text-sm font-heading font-bold text-slate-50 leading-tight">
                     {profile.shortName || profile.name}
                   </h4>
-                  <p className="text-xs text-sky-400 font-medium mt-0.5">MERN Stack &amp; Data Analyst</p>
+                  <p className="text-xs text-sky-400 font-medium mt-0.5">MERN Stack &amp; Aspiring Data Analyst</p>
                   <p className="text-[11px] text-slate-400">{profile.location || 'Pune, India'}</p>
                 </div>
               </div>

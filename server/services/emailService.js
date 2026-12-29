@@ -24,6 +24,9 @@ export const getTransporter = () => {
         user,
         pass,
       },
+      connectionTimeout: 15000,
+      greetingTimeout: 15000,
+      socketTimeout: 20000,
       tls: {
         rejectUnauthorized: true,
       },

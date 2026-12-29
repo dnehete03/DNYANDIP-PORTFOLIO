@@ -20,7 +20,7 @@ export const Experience = ({ experiences = [] }) => {
           subtitle="Hands-on Data Science with AI & ML training alongside Generative AI and Frontend React.js internship experience."
         />
 
-        <div className="relative border-l-2 border-slate-800 ml-4 md:ml-32 space-y-12">
+        <div className="relative border-l-2 border-slate-800 ml-4 md:ml-40 space-y-12">
           {experiences.map((exp, idx) => (
             <motion.div
               key={exp._id || idx}
@@ -34,7 +34,7 @@ export const Experience = ({ experiences = [] }) => {
               <div className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-[#090D16] border-2 border-sky-400 shadow-sm shadow-sky-500/30" />
 
               {/* Date pill for desktop */}
-              <div className="md:absolute md:-left-36 md:top-1 text-xs font-semibold text-sky-400 font-heading mb-2 md:mb-0">
+              <div className="md:absolute md:-left-44 md:top-1 md:w-36 md:text-right leading-snug text-xs font-semibold text-sky-400 font-heading mb-2 md:mb-0">
                 {exp.startDate} — {exp.current ? 'Present' : exp.endDate}
               </div>
 

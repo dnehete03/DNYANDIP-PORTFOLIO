@@ -74,6 +74,7 @@ export const Home = () => {
             role: personalInfo.role,
             bio: personalInfo.bio,
             about: personalInfo.about,
+            avatar: personalInfo.avatar,
             availability: personalInfo.availability,
             github: personalInfo.socials.github,
             linkedin: personalInfo.socials.linkedin,
@@ -97,7 +98,11 @@ export const Home = () => {
                 image: staticMatch.image || dbProj.image,
               };
             });
-            setProjects(enriched);
+            const existingSlugs = new Set(enriched.map((p) => p.slug));
+            const additionalVerified = verifiedProjects.filter(
+              (vp) => !existingSlugs.has(vp.slug)
+            );
+            setProjects([...enriched, ...additionalVerified]);
           }
         }
         if (skillsData.status === 'fulfilled' && Array.isArray(skillsData.value) && skillsData.value.length > 0) {
@@ -105,7 +110,11 @@ export const Home = () => {
             skillsData.value.some((s) => s.category === 'data-analysis') &&
             skillsData.value.some((s) => s.category === 'mern');
           if (hasCombinedSkills) {
-            setSkills(skillsData.value);
+            const existingSkillNames = new Set(skillsData.value.map((s) => s.name));
+            const additionalSkills = verifiedSkills.filter(
+              (vs) => !existingSkillNames.has(vs.name)
+            );
+            setSkills([...skillsData.value, ...additionalSkills]);
           }
         }
         if (expData.status === 'fulfilled' && Array.isArray(expData.value) && expData.value.length > 0) {

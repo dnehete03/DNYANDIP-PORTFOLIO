@@ -17,15 +17,15 @@ export const personalInfo = {
   ],
   subRole: "MERN Stack Developer & Aspiring Data Analyst • MongoDB, Express, React, Node.js, SQL, Python, Power BI & Excel",
   tagline: "Building full-stack MERN web applications and turning raw data into clear business insights with SQL, Python, Power BI, Tableau, and MS Excel.",
-  bio: "Integrated MCA graduate (CGPA 8.94/10) and aspiring MERN Stack Developer & Data Analyst with hands-on experience in MongoDB, Express.js, React.js, Node.js, SQL, Python, Power BI, Tableau, and MS Excel. Built full-stack web applications and interactive sales dashboards, and currently pursuing Data Science with AI and ML training at Yes Infotech, Pune.",
-  about: "I am Dnyandip Subhash Nehete, an Integrated MCA graduate (CGPA 8.94/10) from the Institute of Management and Research, Jalgaon, based in Pune, India. I combine full-stack MERN Stack development skills (MongoDB, Express.js, React.js, Node.js, REST APIs, and responsive UI engineering) with practical Data Analytics and Data Science experience across SQL, Python, Power BI, Tableau, and MS Excel.",
+  bio: "Integrated MCA graduate (CGPA 8.94/10) and aspiring MERN Stack Developer & Data Analyst with hands-on skills in MongoDB, Express.js, React.js, Node.js, SQL, Python, Power BI, Tableau, and MS Excel. Built full-stack MERN applications and interactive sales dashboards, and currently pursuing Data Science with AI and ML training at Yes Infotech, Pune.",
+  about: "I am Dnyandip Subhash Nehete, an Integrated MCA graduate (CGPA 8.94/10) from the Institute of Management and Research, Jalgaon, based in Pune, India. I combine MERN Stack development skills (MongoDB, Express.js, React.js, Node.js, REST APIs, and responsive UI engineering) with practical Data Analytics skills across SQL, Python, Power BI, Tableau, and MS Excel, alongside ongoing Data Science with AI & ML training.",
   location: "Pune, Maharashtra, India",
   address: "D1 403, Kul Ecoloch, Mahalunge, Pune, MH, India 411045",
   email: "dnyandip40@gmail.com",
   phone: "+91 7558385525",
   availability: "Open to Work • Actively Looking for Opportunities",
   isAvailable: true,
-  avatar: "/images/dnyandip-profile.png",
+  avatar: "/images/dnyandip-profile.jpg",
   resumeUrl: "/resume/Dnyandip_Nehete_Resume.pdf",
   languages: ["English", "Hindi", "Marathi"],
   interests: ["Traveling", "Music Enthusiast", "Digital Explorer"],
@@ -74,6 +74,9 @@ export const verifiedSkills = [
   { id: 'ex3', name: 'Slicers', category: 'ms-excel', level: 'Hands-On', icon: 'SlidersHorizontal', featured: true },
   { id: 'ex4', name: 'Map Charts', category: 'ms-excel', level: 'Hands-On', icon: 'MapPin', featured: true },
   { id: 'ex5', name: 'Dashboards', category: 'ms-excel', level: 'Hands-On', icon: 'Layout', featured: true },
+  { id: 'ex6', name: 'VLOOKUP', category: 'ms-excel', level: 'Hands-On', icon: 'Search', featured: true },
+  { id: 'ex7', name: 'HLOOKUP', category: 'ms-excel', level: 'Hands-On', icon: 'Search', featured: true },
+  { id: 'ex8', name: 'XLOOKUP', category: 'ms-excel', level: 'Hands-On', icon: 'Search', featured: true },
 
   // 4. Databases and Querying (SQL, MySQL, PostgreSQL, MongoDB)
   { id: 'db2', name: 'MySQL', category: 'databases', level: 'Hands-On', icon: 'Database', featured: true },
@@ -112,8 +115,40 @@ export const skillCategories = [
 
 export const projectCategories = [
   { id: 'all', label: 'All Projects' },
-  { id: 'data-analytics', label: 'Data Analytics & Dashboards' },
-  { id: 'web-dev', label: 'MERN & Web Development' },
+  { id: 'web-dev', label: 'Software & Web Development' },
+];
+
+export const businessIntelligenceCategories = [
+  {
+    id: 'excel',
+    label: 'Excel',
+    description: 'Excel Dashboards, Sales Analysis, Pivot Tables & Pivot Charts, Lookup Functions, and Excel Data Analysis.',
+    icon: 'Table',
+  },
+  {
+    id: 'power-bi',
+    label: 'Power BI',
+    description: 'Interactive Dashboards, Sales Analytics, DAX Measures, KPI Cards, and Data Visualization.',
+    icon: 'BarChart3',
+  },
+  {
+    id: 'sql',
+    label: 'SQL',
+    description: 'MySQL Projects, SQL Queries, Joins and Subqueries, Database Analysis, and SQL Case Studies.',
+    icon: 'Database',
+  },
+  {
+    id: 'python-eda',
+    label: 'Python Libraries & EDA',
+    description: 'Pandas, NumPy, Matplotlib, Seaborn, and Exploratory Data Analysis.',
+    icon: 'Terminal',
+  },
+  {
+    id: 'ai-ml',
+    label: 'AI / ML',
+    description: 'Machine Learning Projects, Predictive Analytics, AI-Based Projects, and Model Development.',
+    icon: 'Brain',
+  },
 ];
 
 // Verified Projects from Dnyandip's Resumes & Portfolio Assets
@@ -124,8 +159,9 @@ export const verifiedProjects = [
     title: 'Swiggy Sales Analysis Dashboard',
     subtitle: 'Interactive Excel Dashboard using Pivot Tables, Pivot Charts & Slicers',
     category: 'data-analytics',
-    projectType: 'Data Analytics / Business Intelligence',
-    primaryTool: 'Microsoft Excel',
+    biCategory: 'excel',
+    projectType: 'MS EXCEL DASHBOARD',
+    primaryTool: 'MS EXCEL',
     caseStudyLabel: 'Food Delivery Intelligence',
     previewTagLeft: '197,430 Records • 28 Indian States',
     previewTagRight: '7 Pivot Tables',
@@ -143,7 +179,7 @@ export const verifiedProjects = [
       timeframe: 'January 2025 – August 2025',
       fields: ['State', 'City', 'Order Date', 'Restaurant Name', 'Category', 'Dish', 'Food Type (Veg / Non-Veg)', 'Price', 'Rating', 'Rating Count']
     },
-    techStack: ['Excel', 'Pivot Tables', 'Pivot Charts', 'Slicers', 'Filled Map Chart', 'Excel Tables'],
+    techStack: ['MS Excel', 'Pivot Tables', 'Pivot Charts', 'Slicers', 'Filled Map Chart', 'Excel Tables'],
     excelFeatures: [
       'Excel Tables for structured raw data management',
       '7 dynamic Pivot Tables summarising multi-dimensional metrics',
@@ -203,7 +239,7 @@ export const verifiedProjects = [
       { label: 'Restaurants', value: '993 Brands' }
     ],
     image: '/images/swiggy-excel-dashboard.jpg',
-    featured: true,
+    featured: false,
     githubUrl: 'https://github.com/dnehete03/Excel_Dashboard_portfolio/tree/e116fb65a4c7e787c29adb6014d068049678a72e/Dashboard-01',
     liveUrl: '',
     excelFileReady: false,
@@ -215,8 +251,9 @@ export const verifiedProjects = [
     title: 'Mobile Sales Analysis Dashboard',
     subtitle: 'Interactive Power BI & DAX Sales Analytics Dashboard',
     category: 'data-analytics',
-    projectType: 'Data Analytics / Business Intelligence',
-    primaryTool: 'Power BI & DAX',
+    biCategory: 'power-bi',
+    projectType: 'POWER BI DASHBOARD',
+    primaryTool: 'POWER BI',
     caseStudyLabel: 'Mobile Sales Intelligence',
     previewTagLeft: 'Brand, Model, City & Payment Analysis',
     previewTagRight: '4 DAX KPIs • 5 Slicers',
@@ -255,16 +292,77 @@ export const verifiedProjects = [
       'Sales trend and geographic distribution analysis'
     ],
     metrics: [
-      { label: 'KPI Card', value: 'Total Sales' },
-      { label: 'KPI Card', value: 'Total Quantity' },
-      { label: 'KPI Card', value: 'Transactions' },
-      { label: 'KPI Card', value: 'Average Sales' }
+      { label: 'Total Sales', value: '69M' },
+      { label: 'Total Quantity', value: '2K' },
+      { label: 'Transactions', value: '324' },
+      { label: 'Mobile Brands', value: '5' }
     ],
     image: '/images/mobile-sales-dashboard.jpg',
-    featured: true,
+    featured: false,
     githubUrl: 'https://github.com/dnehete03/Data_Analytics_Project_portfolio/tree/4f0d33819f1ebe3aa47a70c758d70c5f0cb763c3/PowerBi-Dashboard_01%20Mobile%20Sales%20Analysis%20Dashboard',
     liveUrl: '',
     order: 2,
+  },
+  {
+    id: 'proj-sales-orders-analytics-powerbi',
+    slug: 'sales-orders-analytics-powerbi-dashboard',
+    title: 'Sales & Orders Analytics Dashboard',
+    subtitle: 'CodeCraft Projects Sales Analytics • Interactive Microsoft Power BI Report',
+    category: 'data-analytics',
+    biCategory: 'power-bi',
+    projectType: 'POWER BI DASHBOARD',
+    primaryTool: 'POWER BI',
+    caseStudyLabel: 'CodeCraft Sales Analytics',
+    architectureHeading: 'Dashboard Features & Interactive Design',
+    isExcelProject: false,
+    description: 'Interactive Microsoft Power BI dashboard built for CodeCraft Projects Sales Analytics, tracking Total Sales (2663K), Total Orders (2K), Total Students (856), and Average Rating (4.42) with category, technology, order status, and recent order breakdowns.',
+    longDescription: 'Built the CodeCraft Projects Sales Analytics report in Microsoft Power BI to monitor academic project sales, student order volume, category revenue distribution, and technology-wise demand. The dashboard surfaces top-level KPI cards alongside monthly revenue trends, category and project-level sales comparisons, order fulfillment status breakdowns, technology performance columns, and an order-level detail table with Year, Category, and Payment Method slicers.',
+    businessObjective: 'Provide clear visibility into CodeCraft Projects sales performance, category and technology demand, order completion statuses, and student purchasing activity through interactive Power BI filtering.',
+    techStack: ['Power BI', 'Data Visualization', 'KPI Cards', 'Interactive Slicers'],
+    excelFeatures: [
+      '4 top-level KPI cards tracking Total Sales (2663K), Total Orders (2K), Total Students (856), and Average Rating (4.42)',
+      'Left-panel interactive slicers for Year (2025, 2026), Category, and Payment Method (Wallet, UPI, Net Banking)',
+      'Built-in Clear all slicers reset button and information toggle for streamlined exploration',
+      'Order-level Recent Orders Details table showing Order ID, Order Date, Student Name, Project Name, Category, Technology, Order Status, and Payment Method'
+    ],
+    chartsAndVisualizations: [
+      { name: 'Monthly Sales Trend', type: 'Area Chart', description: 'Tracks Total Sales across Year-Month timelines to highlight monthly revenue trajectory.' },
+      { name: 'Sales by Category', type: 'Donut Chart', description: 'Breaks down Total Sales by domain, led by Web Development (984K, 36.94%) and AI & Machine Learning (529K, 19.87%).' },
+      { name: 'Total Sales by Project_Name', type: 'Horizontal Bar Chart', description: 'Ranks top-selling projects including Cyber Threat Detection System, AI Medical Image Classifier, and Cloud File Storage Platform.' },
+      { name: 'Total Orders by Order_Status', type: 'Pie Chart', description: 'Visualises order outcome proportions across Completed (80.25%), Failed (10.72%), Pending (5.83%), and Refunded (3.2%).' },
+      { name: 'Total Sales by Technology', type: 'Column Chart', description: 'Compares revenue across technology stacks led by React/Node.js/MongoDB alongside Solidity, PostgreSQL, Stripe, and Power BI/Excel/SQL.' },
+      { name: 'Recent Orders Details', type: 'Detail Table', description: 'Displays transaction-level student order records with project, category, technology, status, and payment method.' }
+    ],
+    interactiveFeatures: [
+      'Year slicer (2025 and 2026 selection)',
+      'Category multi-select slicer (AI & Machine Learning, Blockchain & Web3, Cloud & DevOps, Cybersecurity, etc.)',
+      'Payment Method slicer (Wallet, UPI, Net Banking, etc.)',
+      'Clear all slicers button to reset active report filters in one click'
+    ],
+    keyInsights: [
+      'Total Sales reached 2663K across 2K orders and 856 students, maintaining an Average Rating of 4.42 (2026 view shown).',
+      'Web Development (984K, 36.94%) and AI & Machine Learning (529K, 19.87%) represent the two largest revenue categories.',
+      'Completed orders account for 80.25% (2K) of all tracked orders, compared to 10.72% Failed, 5.83% Pending, and 3.2% Refunded.',
+      'Full-stack React, Node.js, and MongoDB builds lead technology-wise revenue across all listed tech stacks.'
+    ],
+    skillsDemonstrated: [
+      'Microsoft Power BI dashboard design',
+      'Data visualization and visual hierarchy',
+      'KPI card and multi-chart reporting',
+      'Interactive slicing and cross-filtering'
+    ],
+    metrics: [
+      { label: 'Total Sales', value: '2663K' },
+      { label: 'Total Orders', value: '2K' },
+      { label: 'Total Students', value: '856' },
+      { label: 'Average Rating', value: '4.42' }
+    ],
+    image: '/images/codecraft-sales-powerbi-dashboard.png',
+    featured: false,
+    githubUrl: 'https://github.com/dnehete03/Data_Analytics_Project_portfolio/tree/2e7eea6b9e83ec94d7e697832adf3c1c54cba7f7/PowerBI%20_Dashboard_2%20CODECRAFT%20PROJECTS%20%E2%80%93%20SALES%20ANALYTICS',
+    liveUrl: '',
+    pbixUrl: '',
+    order: 6,
   },
   {
     id: 'proj-codecraft-marketplace',
