@@ -583,38 +583,88 @@ export const verifiedEducation = [
   }
 ];
 
-// Verified Certifications & Achievements from Resume
+// Verified Certifications from Resume & Original Certificates
 export const verifiedCertifications = [
-  {
-    title: "IT-FESTA, IMR — Software Exhibition Consolation Prize",
-    issuer: "26th IT-FESTA, IMR",
-    issueDate: "",
-    credentialUrl: "",
-    description: "Consolation Prize in the software exhibition at the 26th IT-FESTA, a national-level technical symposium.",
-    order: 1,
-  },
   {
     title: "Power BI",
     issuer: "SkillCourse",
-    issueDate: "",
-    credentialUrl: "",
-    description: "Completed the course and built a dashboard analysing academic performance across two departments over one year.",
-    order: 2,
+    issueDate: "January 13, 2025",
+    image: "/certificates/power-bi-certificate.png",
+    credentialUrl: "/certificates/power-bi-certificate.pdf",
+    description: "Completed the 30-Days Power BI Micro Course and built a dashboard analysing academic performance across two departments over one year.",
+    order: 1,
   },
   {
     title: "Data Visualization Mastery with Tableau",
     issuer: "GUVI | HCL",
-    issueDate: "",
-    credentialUrl: "",
+    issueDate: "04 January, 2025",
+    image: "/certificates/tableau-certificate.jpg",
+    credentialUrl: "/certificates/tableau-certificate.jpg",
     description: "Completed the workshop on building interactive dashboards.",
     order: 3,
   },
   {
     title: "SQL",
     issuer: "SkillCourse",
-    issueDate: "",
-    credentialUrl: "",
-    description: "Completed practical case studies in SQL, data cleaning, dashboards and presentations.",
+    issueDate: "May 6, 2025",
+    image: "/certificates/sql-certificate.png",
+    credentialUrl: "/certificates/sql-certificate.pdf",
+    description: "Completed the 30-Days SQL Micro Course and practical case studies in SQL, data cleaning, dashboards, and presentations.",
     order: 4,
+  },
+  {
+    title: "Infosys Soft Skills Training Program",
+    issuer: "Infosys BPM Ltd.",
+    issueDate: "Jun 16 – Jul 2, 2025",
+    image: "/certificates/infosys-soft-skills-certificate.jpg",
+    credentialUrl: "/certificates/infosys-soft-skills-certificate.jpg",
+    description: "Participated in the Soft Skills Training conducted by Infosys BPM Ltd. at KCES Institute of Management & Research.",
+    order: 5,
+  },
+  {
+    title: "C Programming Course",
+    issuer: "Softaid Computers",
+    issueDate: "Feb 24, 2022",
+    image: "/certificates/c-programming-certificate.jpg",
+    credentialUrl: "/certificates/c-programming-certificate.jpg",
+    description: "Successfully completed the C-Programming course at Softaid Computers, Jalgaon (Dec 20, 2021 – Feb 24, 2022) with Grade A+.",
+    order: 6,
+  },
+  {
+    title: "C++ Programming Course",
+    issuer: "Softaid Computers",
+    issueDate: "May 9, 2022",
+    image: "/certificates/cpp-programming-certificate.jpg",
+    credentialUrl: "/certificates/cpp-programming-certificate.jpg",
+    description: "Successfully completed the C++ course at Softaid Computers, Jalgaon (Mar 3, 2022 – May 9, 2022) with Grade A+.",
+    order: 7,
   }
+];
+
+// Achievements (populated one by one from verified records & uploaded proofs)
+export const verifiedAchievements = [
+  {
+    id: 'ach-it-festa-imr-software-exhibition',
+    title: 'IT Festa – IMR Software Exhibition',
+    recognition: 'Consolation Prize',
+    issuer: '26th IT-FESTA • KCES IMR, Jalgaon',
+    issueDate: 'Feb 28 – Mar 1, 2025',
+    coverImage: '/certificates/covers/achievement-cover.jpg',
+    image: '/achievements/it-festa-software-exhibition.jpg',
+    proofUrl: '/achievements/it-festa-software-exhibition.jpg',
+    description: 'Consolation Prize in Software Exhibition at the 26th IT-FESTA National Level Technical Symposium, KCES Institute of Management & Research, Jalgaon.',
+    order: 1,
+  },
+  {
+    id: 'ach-sih-2023-internal-hackathon',
+    title: 'Internal Smart India Hackathon 2023',
+    recognition: 'Hackathon Participation',
+    issuer: 'KCES IMR, Jalgaon',
+    issueDate: 'Oct 3 – 5, 2023',
+    coverImage: '/achievements/covers/sih-2023-cover.jpg',
+    image: '/achievements/sih-2023-participation.jpg',
+    proofUrl: '/achievements/sih-2023-participation.jpg',
+    description: 'Participated in the Internal Smart India Hackathon 2023 at KCES Institute of Management & Research, Jalgaon (3rd October – 5th October 2023).',
+    order: 2,
+  },
 ];

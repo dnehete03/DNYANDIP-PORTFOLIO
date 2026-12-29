@@ -135,7 +135,25 @@ export const Home = () => {
         if (certData.status === 'fulfilled' && Array.isArray(certData.value) && certData.value.length > 0) {
           const isSyncedCert = certData.value.some((c) => c.title === 'Power BI');
           if (isSyncedCert) {
-            setCertifications(certData.value);
+            const enrichedCerts = certData.value
+              .filter((dbCert) => !dbCert.title?.toLowerCase().includes('it-festa'))
+              .map((dbCert) => {
+                const staticMatch = verifiedCertifications.find(
+                  (vc) => vc.title === dbCert.title
+                );
+                if (!staticMatch) return dbCert;
+                return {
+                  ...dbCert,
+                  ...staticMatch,
+                  image: staticMatch.image || dbCert.image,
+                  credentialUrl: staticMatch.credentialUrl || dbCert.credentialUrl,
+                };
+              });
+            const existingCertTitles = new Set(enrichedCerts.map((c) => c.title));
+            const additionalCerts = verifiedCertifications.filter(
+              (vc) => !existingCertTitles.has(vc.title)
+            );
+            setCertifications([...enrichedCerts, ...additionalCerts]);
           }
         }
       } catch (err) {

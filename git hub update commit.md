@@ -47,3 +47,8 @@ Step-by-step workflow
    Open Your Live Portfolio.
    
    नवीन changes दिसत आहेत का ते तपास.
+
+   the Achivmemnt not shown is proper attractice plz create your self cover page of card as pn certification becsause not compulsary to Achivmemnt in cover page becoz the Achivmemnt open in new tab so correct is
+
+   add image in cover page not blank
+
