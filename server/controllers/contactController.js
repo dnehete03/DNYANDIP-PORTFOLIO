@@ -143,37 +143,50 @@ export const submitContactMessage = async (req, res, next) => {
       console.log(`💾 [Contact Saved to Backup]: Message from "${name}" preserved on disk (ID: ${savedId})`);
     }
 
-    // 5. Asynchronous email notifications (Message is already safely stored)
-    // Send personal notification to Dnyandip's Gmail inbox
-    sendContactNotification({
+    // 5. Email notifications (Message is already safely stored in MongoDB/backup)
+    const cleanPayload = {
       name: name.trim(),
       email: email.trim().toLowerCase(),
       company: company ? company.trim() : '',
       subject: subject.trim(),
       message: message.trim(),
-    }).catch((err) => {
-      console.error('⚠️ [Notification Dispatch Error]:', err.message);
-    });
+    };
 
-    // Send optional confirmation email to the sender
-    sendSenderConfirmation({
-      name: name.trim(),
-      email: email.trim().toLowerCase(),
-      company: company ? company.trim() : '',
-      subject: subject.trim(),
-      message: message.trim(),
-    }).catch((err) => {
-      console.error('⚠️ [Confirmation Dispatch Error]:', err.message);
-    });
+    const [notificationOutcome, confirmationOutcome] = await Promise.allSettled([
+      sendContactNotification(cleanPayload),
+      sendSenderConfirmation(cleanPayload),
+    ]);
 
-    // 6. Return verified HTTP 201 response with real ID
+    const notificationResult =
+      notificationOutcome.status === 'fulfilled'
+        ? notificationOutcome.value
+        : { success: false, error: notificationOutcome.reason?.message || 'Unexpected email error' };
+
+    const confirmationResult =
+      confirmationOutcome.status === 'fulfilled'
+        ? confirmationOutcome.value
+        : { success: false, error: confirmationOutcome.reason?.message || 'Unexpected confirmation error' };
+
+    const emailSent = Boolean(notificationResult?.success);
+    const confirmationSent = Boolean(confirmationResult?.success);
+
+    // 6. Return verified HTTP 201 response reflecting exact storage and email delivery status
     return res.status(201).json({
       success: true,
-      message: 'Thank you! Your message has been received and securely saved. I will get back to you shortly.',
+      message: emailSent
+        ? 'Thank you! Your message has been received, saved in MongoDB, and dispatched via email. I will get back to you shortly.'
+        : 'Your message has been saved securely in MongoDB, though the email notification could not be sent right now.',
       data: {
         id: savedId,
         storage: storageMethod,
         createdAt: savedCreatedAt,
+        emailSent,
+        confirmationSent,
+        emailStatus: emailSent
+          ? 'delivered'
+          : notificationResult?.skipped
+          ? 'not_configured'
+          : 'failed',
       },
     });
   } catch (error) {

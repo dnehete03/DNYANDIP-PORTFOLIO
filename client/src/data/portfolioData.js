@@ -306,7 +306,7 @@ export const verifiedProjects = [
   {
     id: 'proj-sales-orders-analytics-powerbi',
     slug: 'sales-orders-analytics-powerbi-dashboard',
-    title: 'Sales & Orders Analytics Dashboard',
+    title: 'CodeCraft Sales Analytics',
     subtitle: 'CodeCraft Projects Sales Analytics • Interactive Microsoft Power BI Report',
     category: 'data-analytics',
     biCategory: 'power-bi',

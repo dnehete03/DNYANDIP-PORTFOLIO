@@ -3,6 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import app from './app.js';
 import { connectDB } from './config/db.js';
+import { verifyTransporter } from './services/emailService.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.resolve(__dirname, '.env') });
@@ -13,6 +14,11 @@ const PORT = process.env.PORT || 5001;
 const startServer = async () => {
   // Connect to database
   await connectDB();
+
+  // Verify Gmail SMTP configuration on startup (safe diagnostic, never exposes credentials)
+  verifyTransporter().catch((err) => {
+    console.warn('[Startup SMTP Notice]:', err.message);
+  });
 
   const server = app.listen(PORT, () => {
     console.log(`====================================================`);

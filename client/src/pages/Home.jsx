@@ -75,6 +75,7 @@ export const Home = () => {
             bio: personalInfo.bio,
             about: personalInfo.about,
             avatar: personalInfo.avatar,
+            resumeUrl: personalInfo.resumeUrl,
             availability: personalInfo.availability,
             github: personalInfo.socials.github,
             linkedin: personalInfo.socials.linkedin,

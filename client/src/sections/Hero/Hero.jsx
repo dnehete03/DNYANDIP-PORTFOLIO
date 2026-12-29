@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowRight,
   FileDown,
+  FileText,
   Github,
   Linkedin,
   Mail,
@@ -138,7 +139,7 @@ export const Hero = ({ profile = personalInfo }) => {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.25 }}
-              className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2"
+              className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center lg:justify-start gap-3 pt-2"
             >
               <a href="#projects" className="w-full sm:w-auto">
                 <Button
@@ -146,9 +147,26 @@ export const Hero = ({ profile = personalInfo }) => {
                   size="md"
                   icon={ArrowRight}
                   iconPosition="right"
-                  className="w-full sm:w-auto px-6 py-3"
+                  className="w-full sm:w-auto px-6 py-3 whitespace-nowrap"
                 >
                   View Featured Projects
+                </Button>
+              </a>
+
+              <a
+                href={profile.resumeUrl || '/resume/Dnyandip_Nehete_Resume.pdf'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto"
+              >
+                <Button
+                  variant="secondary"
+                  size="md"
+                  icon={FileText}
+                  iconPosition="left"
+                  className="w-full sm:w-auto px-6 py-3 whitespace-nowrap"
+                >
+                  View Resume
                 </Button>
               </a>
 
@@ -162,7 +180,7 @@ export const Hero = ({ profile = personalInfo }) => {
                   size="md"
                   icon={FileDown}
                   iconPosition="left"
-                  className="w-full sm:w-auto px-6 py-3"
+                  className="w-full sm:w-auto px-6 py-3 whitespace-nowrap"
                 >
                   Download Resume
                 </Button>

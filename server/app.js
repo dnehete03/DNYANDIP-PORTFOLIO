@@ -18,6 +18,7 @@ import profileRoutes from './routes/profileRoutes.js';
 
 import { errorHandler } from './middleware/errorHandler.js';
 import { getDBStatus } from './config/db.js';
+import { isEmailConfigured } from './services/emailService.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -129,6 +130,7 @@ app.get('/api/health', (req, res) => {
     timestamp: new Date().toISOString(),
     environment: process.env.NODE_ENV || 'development',
     database: getDBStatus(),
+    emailConfigured: isEmailConfigured(),
   });
 });
 
