@@ -24,6 +24,7 @@ import CustomCursor from '../components/animations/CustomCursor';
 import GlassCard from '../components/ui/GlassCard';
 import Button from '../components/ui/Button';
 import { fetchProjectBySlug } from '../services/api';
+import { verifiedProjects } from '../data/portfolioData';
 
 export const ProjectDetailsPage = () => {
   const { slug } = useParams();
@@ -34,12 +35,26 @@ export const ProjectDetailsPage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
     const load = async () => {
+      const staticMatch = verifiedProjects.find((vp) => vp.slug === slug);
       try {
         setLoading(true);
         const data = await fetchProjectBySlug(slug);
-        setProject(data);
+        setProject(
+          staticMatch
+            ? {
+                ...data,
+                ...staticMatch,
+                githubUrl: staticMatch.githubUrl || data?.githubUrl,
+                image: staticMatch.image || data?.image,
+              }
+            : data
+        );
       } catch (err) {
-        setError('Project details could not be found.');
+        if (staticMatch) {
+          setProject(staticMatch);
+        } else {
+          setError('Project details could not be found.');
+        }
       } finally {
         setLoading(false);
       }

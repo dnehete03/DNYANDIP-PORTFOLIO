@@ -240,9 +240,9 @@ export const verifiedProjects = [
       { label: 'Total Ratings', value: '5.59 M' },
       { label: 'Restaurants', value: '993 Brands' }
     ],
-    image: '/images/swiggy-excel-dashboard.jpg',
+    image: '/images/swiggy-excel-dashboard.png',
     featured: false,
-    githubUrl: 'https://github.com/dnehete03/Excel_Dashboard_portfolio/tree/e116fb65a4c7e787c29adb6014d068049678a72e/Dashboard-01',
+    githubUrl: 'https://github.com/dnehete03/Data_Analytics_Project_portfolio/tree/2ef643ce8de36d2c8b35bf920804540c392ca4/Dashboard-01',
     liveUrl: '',
     excelFileReady: false,
     order: 1,
